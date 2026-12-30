@@ -102,7 +102,7 @@
     CGFloat padding = 12.0f;
     CGFloat avatarSize = 40.0f;
     CGFloat gap = 8.0f;
-    CGFloat bubbleW = MAX(width - padding * 2.0f - avatarSize - gap, 120.0f);
+    CGFloat bubbleW = MIN(MAX(width - padding * 2.0f - avatarSize - gap, 120.0f), 255.0f);
     CGFloat bubbleH = bubbleW * 85.0f / 255.0f;
     return ceilf(24.0f + bubbleH + 10.0f);
 }
@@ -119,7 +119,7 @@
     CGFloat avatarSize = 40.0f;
     CGFloat gap = 8.0f;
     CGFloat bubbleX = padding + avatarSize + gap;
-    CGFloat bubbleW = MAX(width - padding * 2.0f - avatarSize - gap, 120.0f);
+    CGFloat bubbleW = MIN(MAX(width - padding * 2.0f - avatarSize - gap, 120.0f), 255.0f);
     CGFloat bubbleH = bubbleW * 85.0f / 255.0f;
     CGFloat s = bubbleW / 255.0f;
     CGFloat bubbleY = 24.0f;
