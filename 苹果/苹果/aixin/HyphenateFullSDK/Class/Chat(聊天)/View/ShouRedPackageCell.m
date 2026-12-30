@@ -127,18 +127,27 @@
     self.redPackage.backgroundColor = [UIColor clearColor];
 
     self.cellContentLb.frame = CGRectMake(bubbleX + 16.0f, bubbleY + 14.0f, bubbleW - 32.0f, 42.0f);
-    self.cellContentLb.font = [UIFont boldSystemFontOfSize:16.0f];
+    self.cellContentLb.font = [UIFontMetrics.defaultMetrics scaledFontForFont:[UIFont boldSystemFontOfSize:16.0f]];
+    self.cellContentLb.adjustsFontForContentSizeCategory = YES;
+    self.cellContentLb.minimumScaleFactor = 0.78f;
+    self.cellContentLb.adjustsFontSizeToFitWidth = YES;
     self.cellContentLb.textColor = [UIColor whiteColor];
     self.cellContentLb.numberOfLines = 2;
     self.cellContentLb.lineBreakMode = NSLineBreakByTruncatingTail;
     self.cellContentLb.backgroundColor = [UIColor clearColor];
 
     self.cellSubContentLb.frame = CGRectMake(bubbleX + 16.0f, bubbleY + 56.0f, bubbleW - 32.0f, 16.0f);
-    self.cellSubContentLb.font = [UIFont systemFontOfSize:12.0f];
+    self.cellSubContentLb.font = [UIFontMetrics.defaultMetrics scaledFontForFont:[UIFont systemFontOfSize:12.0f]];
+    self.cellSubContentLb.adjustsFontForContentSizeCategory = YES;
+    self.cellSubContentLb.minimumScaleFactor = 0.75f;
+    self.cellSubContentLb.adjustsFontSizeToFitWidth = YES;
     self.cellSubContentLb.textColor = [UIColor whiteColor];
 
     self.cellPromptLb.frame = CGRectMake(bubbleX + 16.0f, bubbleY + bubbleH - 26.0f, bubbleW - 32.0f, 20.0f);
-    self.cellPromptLb.font = [UIFont systemFontOfSize:11.0f];
+    self.cellPromptLb.font = [UIFontMetrics.defaultMetrics scaledFontForFont:[UIFont systemFontOfSize:11.0f]];
+    self.cellPromptLb.adjustsFontForContentSizeCategory = YES;
+    self.cellPromptLb.minimumScaleFactor = 0.75f;
+    self.cellPromptLb.adjustsFontSizeToFitWidth = YES;
     self.cellPromptLb.textColor = [UIColor colorWithWhite:1.0f alpha:0.85f];
     self.cellPromptLb.lineBreakMode = NSLineBreakByTruncatingTail;
 }
