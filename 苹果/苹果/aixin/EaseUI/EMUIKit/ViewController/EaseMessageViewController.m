@@ -2550,21 +2550,34 @@
 
 - (void)chatToolbarDidChangeFrameToHeight:(CGFloat)toHeight{
     [UIView animateWithDuration:0.3 animations:^{
+        CGRect rect = self.tableView.frame;
         if (self.conversation.type == EMConversationTypeChatRoom) {
-            CGRect rect = self.tableView.frame;
             rect.origin.y = topViewHeight;
-            rect.size.height = self.view.frame.size.height - toHeight-topViewHeight-SCREEN_TabBarFootHeight;
-            self.tableView.frame = rect;
-
-        }else{
-            CGRect rect = self.tableView.frame;
+        } else {
             rect.origin.y = 0;
-            rect.size.height = self.view.frame.size.height - toHeight-SCREEN_TabBarFootHeight;
-            self.tableView.frame = rect;
-
         }
+        rect.size.height = MAX(CGRectGetMinY(self.chatToolbar.frame) - rect.origin.y, 0);
+        self.tableView.frame = rect;
     }];
     [self _scrollViewToBottom:NO];
+}
+
+- (void)viewDidLayoutSubviews
+{
+    [super viewDidLayoutSubviews];
+    if (self.chatToolbar && self.chatToolbar.superview == self.view) {
+        CGFloat toolbarHeight = [EaseChatToolbar defaultHeight];
+        if (self.chatToolbar.frame.size.height <= toolbarHeight + 0.5f) {
+            CGFloat bottomInset = 0.0f;
+            if (@available(iOS 11.0, *)) {
+                bottomInset = self.view.safeAreaInsets.bottom;
+            }
+            CGRect frame = self.chatToolbar.frame;
+            frame.origin.y = self.view.bounds.size.height - toolbarHeight - bottomInset;
+            frame.size.height = toolbarHeight;
+            self.chatToolbar.frame = frame;
+        }
+    }
 }
 
 - (void)inputTextViewWillBeginEditing:(EaseTextView *)inputTextView

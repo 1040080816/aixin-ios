@@ -800,9 +800,15 @@
 {
     CGRect fromFrame = self.frame;
     CGFloat toHeight = self.toolbarView.frame.size.height + bottomHeight;
-    CGRect toFrame = CGRectMake(fromFrame.origin.x, fromFrame.origin.y + (fromFrame.size.height - toHeight), fromFrame.size.width, toHeight);
+    CGFloat superHeight = self.superview ? self.superview.bounds.size.height : [UIScreen mainScreen].bounds.size.height;
+    CGFloat bottomInset = 0.0f;
+    if (@available(iOS 11.0, *)) {
+        bottomInset = self.superview ? self.superview.safeAreaInsets.bottom : 0.0f;
+    }
+    CGFloat originY = superHeight - toHeight - (bottomHeight == 0 ? bottomInset : 0.0f);
+    CGRect toFrame = CGRectMake(fromFrame.origin.x, originY, fromFrame.size.width, toHeight);
     
-    if(bottomHeight == 0 && self.frame.size.height == self.toolbarView.frame.size.height)
+    if (CGRectEqualToRect(self.frame, toFrame))
     {
         return;
     }
