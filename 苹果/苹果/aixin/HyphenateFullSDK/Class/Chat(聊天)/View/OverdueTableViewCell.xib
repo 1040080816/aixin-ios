@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14113" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14088"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="overdue" rowHeight="90" id="KGk-i7-Jjw" customClass="OverdueTableViewCell">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="220"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="219.5"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ku3-L4-ncX">
+                        <rect key="frame" x="10" y="5" width="300" height="209.5"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                    </view>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="红包退回通知" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0Jq-0w-RyU">
+                        <rect key="frame" x="20" y="15" width="280" height="17"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="退款金额:" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lQN-f8-BVD">
+                        <rect key="frame" x="20" y="52" width="280" height="17"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <color key="textColor" red="0.40000000600000002" green="0.40000000600000002" blue="0.40000000600000002" alpha="1" colorSpace="calibratedRGB"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="80f-k6-kJE">
+                        <rect key="frame" x="20" y="74" width="280" height="30"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <view alpha="0.55000000000000004" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7eG-k6-IgF">
+                        <rect key="frame" x="10" y="124" width="300" height="1"/>
+                        <color key="backgroundColor" red="0.80000001190000003" green="0.80000001190000003" blue="0.80000001190000003" alpha="1" colorSpace="calibratedRGB"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="1" id="Z3K-76-U2k"/>
+                        </constraints>
+                    </view>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="退款方式：" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="N8u-km-VJX">
+                        <rect key="frame" x="15" y="140" width="71.5" height="17"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <color key="textColor" red="0.40000000600000002" green="0.40000000600000002" blue="0.40000000600000002" alpha="1" colorSpace="calibratedRGB"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="退款原因：" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="JwC-1R-HM1">
+                        <rect key="frame" x="15" y="172" width="71.5" height="17"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <color key="textColor" red="0.40000000600000002" green="0.40000000600000002" blue="0.40000000600000002" alpha="1" colorSpace="calibratedRGB"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="退回钱包" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="c1T-bh-gqa">
+                        <rect key="frame" x="102" y="140" width="57.5" height="17"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="红包超过24小时未被领取" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bsN-Mb-UiY">
+                        <rect key="frame" x="101.5" y="172" width="160" height="17"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                </subviews>
+                <color key="backgroundColor" red="0.92156862745098034" green="0.92156862745098034" blue="0.92156862745098034" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                <constraints>
+                    <constraint firstItem="ku3-L4-ncX" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="5" id="1tv-lg-ave"/>
+                    <constraint firstItem="bsN-Mb-UiY" firstAttribute="top" secondItem="c1T-bh-gqa" secondAttribute="bottom" constant="15" id="1u1-E4-gVL"/>
+                    <constraint firstItem="lQN-f8-BVD" firstAttribute="centerX" secondItem="H2p-sc-9uM" secondAttribute="centerX" id="31D-qL-2on"/>
+                    <constraint firstAttribute="trailing" secondItem="0Jq-0w-RyU" secondAttribute="trailing" constant="20" id="419-V4-XT3"/>
+                    <constraint firstItem="lQN-f8-BVD" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="20" id="6bw-cr-QsH"/>
+                    <constraint firstItem="JwC-1R-HM1" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="15" id="79m-yk-1vr"/>
+                    <constraint firstItem="0Jq-0w-RyU" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="15" id="Fde-dL-jgz"/>
+                    <constraint firstAttribute="bottom" secondItem="ku3-L4-ncX" secondAttribute="bottom" constant="5" id="Imk-73-cNe"/>
+                    <constraint firstItem="ku3-L4-ncX" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="10" id="Kux-WN-a0V"/>
+                    <constraint firstItem="7eG-k6-IgF" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="10" id="LQo-es-QvQ"/>
+                    <constraint firstItem="N8u-km-VJX" firstAttribute="top" secondItem="7eG-k6-IgF" secondAttribute="bottom" constant="15" id="MQy-KX-qhT"/>
+                    <constraint firstItem="0Jq-0w-RyU" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="20" id="N0j-Ks-wau"/>
+                    <constraint firstItem="lQN-f8-BVD" firstAttribute="top" secondItem="0Jq-0w-RyU" secondAttribute="bottom" constant="20" id="Nek-c1-MIU"/>
+                    <constraint firstItem="80f-k6-kJE" firstAttribute="top" secondItem="lQN-f8-BVD" secondAttribute="bottom" constant="5" id="Owj-PO-Bbx"/>
+                    <constraint firstAttribute="trailing" secondItem="lQN-f8-BVD" secondAttribute="trailing" constant="20" id="PwR-x9-xHr"/>
+                    <constraint firstAttribute="trailing" secondItem="80f-k6-kJE" secondAttribute="trailing" constant="20" id="R0w-hQ-Qqz"/>
+                    <constraint firstItem="c1T-bh-gqa" firstAttribute="top" secondItem="7eG-k6-IgF" secondAttribute="bottom" constant="15" id="TJD-91-tc4"/>
+                    <constraint firstItem="80f-k6-kJE" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="20" id="XFm-O7-jef"/>
+                    <constraint firstItem="bsN-Mb-UiY" firstAttribute="leading" secondItem="JwC-1R-HM1" secondAttribute="trailing" constant="15" id="a2H-05-pDO"/>
+                    <constraint firstAttribute="trailing" secondItem="ku3-L4-ncX" secondAttribute="trailing" constant="10" id="b4O-Rm-fT4"/>
+                    <constraint firstItem="80f-k6-kJE" firstAttribute="centerX" secondItem="H2p-sc-9uM" secondAttribute="centerX" id="ecP-NR-Z9H"/>
+                    <constraint firstItem="c1T-bh-gqa" firstAttribute="leading" secondItem="N8u-km-VJX" secondAttribute="trailing" constant="15" id="l9t-Ta-G6K"/>
+                    <constraint firstAttribute="trailing" secondItem="7eG-k6-IgF" secondAttribute="trailing" constant="10" id="lkI-Sx-oWY"/>
+                    <constraint firstItem="7eG-k6-IgF" firstAttribute="top" secondItem="80f-k6-kJE" secondAttribute="bottom" constant="20" id="mCo-gt-fjo"/>
+                    <constraint firstItem="JwC-1R-HM1" firstAttribute="top" secondItem="N8u-km-VJX" secondAttribute="bottom" constant="15" id="pk2-Oe-d8H"/>
+                    <constraint firstItem="N8u-km-VJX" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="15" id="ubr-Kx-m7K"/>
+                </constraints>
+            </tableViewCellContentView>
+            <connections>
+                <outlet property="bgView" destination="ku3-L4-ncX" id="oHy-dK-jhT"/>
+                <outlet property="cellDetailMsgLb" destination="bsN-Mb-UiY" id="BCE-K1-C8O"/>
+                <outlet property="money" destination="80f-k6-kJE" id="Gqy-ra-rcG"/>
+            </connections>
+            <point key="canvasLocation" x="513" y="-225"/>
+        </tableViewCell>
+    </objects>
+</document>

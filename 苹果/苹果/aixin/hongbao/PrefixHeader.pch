@@ -1,0 +1,231 @@
+//
+//  PrefixHeader.pch
+//  hongbao
+//
+//  Created by luoping on 2017/1/23.
+//  Copyright © 2017年 luoping. All rights reserved.
+//
+
+#ifndef PrefixHeader_pch
+#define PrefixHeader_pch
+
+// Include any system framework and library headers here that should be included in all compilation units.
+// You will also need to set the Prefix Header build setting of one or more of your targets to reference this file.
+
+#endif /* PrefixHeader_pch */
+#ifdef __OBJC__
+#import <UIKit/UIKit.h>
+#import <Foundation/Foundation.h>
+#import <Hyphenate/EMSDKFull.h>
+#import "ChatDemoUIDefine.h"
+#import "MBProgressHUD+NJ.h"
+#import <Masonry/Masonry.h>
+#import "EaseUI.h"
+#import "UIView+Util.h"
+#import "MyTool.h"
+#import "NavView.h"
+#import "EMAlertView.h"
+#import "BaseDefine.h"
+#import "BlockButton.h"
+#import "MJExtension.h"
+#import "DH_EncryptAndDecrypt.h"
+#import <SVProgressHUD/SVProgressHUD.h>
+#import <IQKeyboardManager/IQKeyboardManager.h>
+#import "DHResultModel.h"
+#import "FMDBManager.h"
+#import "DHAppManager.h"
+
+#import "PeopleInfoViewController.h"
+#import "PeopleInfoViewController1.h"
+#import "UITableView+PlaceHolderView.h"
+#import <KVNProgress/KVNProgress.h>
+#import "MyAdapter.h"
+
+#if PROJECT_VERSION_PRO
+//正式服--远程
+#define mainUrl_BaseWeb @"http://103.86.87.163:8085/aixin"
+#define mainUrl_Base @"http://103.86.87.163:8085/aixin"
+#define URLIconString @"http://103.86.87.163:8085"
+
+//环信
+#define EaseMobAppKey @"haoniusoft#yunshejiao"
+#define EaseMobAppApnsCertName_debug @"feiyu_Dev"
+#define EaseMobAppApnsCertName_relese @"feiyu_Pro"
+
+#endif
+
+#if PROJECT_VERSION_DEV
+
+//测试服--本地
+#define mainUrl_BaseWeb @"http://103.86.87.163:8085/aixin"
+#define mainUrl_Base @"http://103.86.87.163:8085/aixin"
+#define URLIconString @"http://103.86.87.163:8085"
+
+//环信
+#define EaseMobAppKey @"haoniusoft#liuye"
+#define EaseMobAppApnsCertName_debug @"feiyu_Dev"
+#define EaseMobAppApnsCertName_relese @"feiyu_Pro"
+
+#endif
+
+#if PROJECT_VERSION_TEST
+
+//测试服--本地
+#define mainUrl_BaseWeb @"http://103.86.87.163:8085/aixin"
+#define mainUrl_Base @"http://103.86.87.163:8085/aixin"
+#define URLIconString @"http://103.86.87.163:8085"
+
+//环信
+#define EaseMobAppKey @"haoniusoft#yunshejiao"
+#define EaseMobAppApnsCertName_debug @"feiyu_Dev"
+#define EaseMobAppApnsCertName_relese @"feiyu_Pro"
+
+#endif
+
+#define AppAesKey @"822e136089a2311b"
+
+#define fir_API_id  @"5bbc48b3959d69166099e786"
+#define fir_API_token  @"87996ba6f421e08a838fcb7ac62cf2e9"
+#define mainUrl_firmBase @"https://fir.im/f8k5"
+
+////测试
+//#define fir_API_id  @"5b715296548b7a06da302605"
+//#define fir_API_token  @"5bf97da475260f76827d31f2b510b6e6"
+//#define mainUrl_firmBase @"https://fir.im/lcnd"
+
+//图片路径
+#define main_ImageURLWithDetail(detailURL) [([detailURL hasPrefix:URLIconString] ? detailURL : [NSString stringWithFormat:@"%@/%@",URLIconString,detailURL]) stringByAddingPercentEncodingWithAllowedCharacters:[NSCharacterSet URLQueryAllowedCharacterSet]]
+
+#define main_BGColor RGB(239,240,244)
+#define main_btnColor RGB(254,37,37)
+#define main_btnColor_gray RGBJ(108)
+
+//typedef NS_ENUM(NSInteger, UITableViewCellSelectionStyle) {
+//    UITableViewCellSelectionStyleNone,
+//    UITableViewCellSelectionStyleBlue,
+//    UITableViewCellSelectionStyleGray,
+//    UITableViewCellSelectionStyleDefault NS_ENUM_AVAILABLE_IOS(7_0)
+//};
+#define main_BGSelected_style UITableViewCellSelectionStyleDefault
+
+#define result_Paramter @"result"
+#define message_Paramter @"msg"
+#define obj_Paramter @"obj"
+
+#define type_applyList @"apply"
+#define type_auditList @"audit"
+
+/**默认计价单位*/
+#define moneyStr_normal @"元"
+
+/**接龙*/
+#define homeType_DZ @"1"
+/**踩雷*/
+#define homeType_CL @"2"
+
+/**个人*/
+#define homePersonalType_peosonal @"1"
+/**官方*/
+#define homePersonalType_official @"0"
+
+#define homeName_DZ @"接龙房间"
+#define homeName_CL @"踩雷房间"
+
+
+//收入类型
+//群收益
+#define objectTypeStr_Group @"1,15,16,2,21,22,23,3,5,6,8,111"
+//代理手续费收益
+#define objectTypeStr_proxyFeeIncome @"42"
+//代理提现手续费
+#define objectTypeStr_withdrawal @"101"
+//推荐代理收益
+#define objectTypeStr_referee @"14"
+
+
+#define SCREEN_WIDTH    ([UIScreen mainScreen].bounds.size.width)
+#define SCREEN_HEIGHT   ([UIScreen mainScreen].bounds.size.height)
+
+#define kScreen_Height   ([UIScreen mainScreen].bounds.size.height)
+#define kScreen_Width    ([UIScreen mainScreen].bounds.size.width)
+
+//NavBar高度
+#define SCREEN_StatuBarHeight (SCREEN_HEIGHT==812||SCREEN_HEIGHT==896?44:20)
+#define SCREEN_NavigationBarHeight (SCREEN_HEIGHT==812||SCREEN_HEIGHT==896?88:64)
+#define SCREEN_TabBarHeight (SCREEN_HEIGHT==812||SCREEN_HEIGHT==896?83:49)
+#define SCREEN_TabBarFootHeight (SCREEN_HEIGHT==812||SCREEN_HEIGHT==896?34:0)
+
+//分享页面回来，跳往搜索页
+#define mainNoti_Share_gotoSearchVC @"Noti_Share_gotoSearchVC"
+
+
+//首页菜单联动去
+#define mainNoti_Home_goto @"Noti_Home_goto"
+//首页菜单联动返回
+#define mainNoti_Home_back @"Noti_Home_back"
+
+//微信登录返回
+#define mainNoti_wechatLoginBlockMethod @"wechatLoginBlockMethod"
+
+//红包结束刷新战绩
+#define mainNoti_HX_reloadIncome @"Noti_HX_reloadIncome"
+
+//升级代理后刷新房间列表
+#define mainNoti_PromotionAgency_ReloadHomeData @"promotionAgencyAfterReload"
+
+//升级代理后删除所有的群消息
+#define mainNoti_PromotionAgency_DeleteAllMsgData @"deleteAllMsgData"
+
+//充值后刷新用户数据
+#define mainNoti_RaloadUserModel @"raloadUserModel"
+
+//充值后刷新用户数据---在主页刷新数据
+#define mainNoti_RaloadUserModel_Main @"raloadUserModel_main"
+
+//充值后刷新用户数据---钱包也
+#define mainNoti_RaloadUserModel_wallet @"raloadUserModel_wallet"
+
+//人数变化时刷新人数显示--大厅里
+#define mainNoti_RaloadHomePeopleNum_hall @"RaloadHomePeopleNum_hall"
+
+//人数变化时刷新人数显示--详情里
+#define mainNoti_RaloadHomePeopleNum_detail @"RaloadHomePeopleNum_detail"
+
+//刷新群数据---人数
+#define mainNoti_HX_reloadGroupNum_home @"Navtitle"
+//刷新群数据---人数
+#define mainNoti_HX_reloadGroupNum_detail @"Navtitle"
+
+
+#pragma mark - NSUserDefaults 实例化
+#define kNotificationCenter [NSNotificationCenter defaultCenter]
+#define DHUserdefaultSET(key,value) [[NSUserDefaults standardUserDefaults] setObject:value forKey:key];[[NSUserDefaults standardUserDefaults] synchronize];
+#define DHUserdefaultGET(key) [[NSUserDefaults standardUserDefaults] objectForKey:key]
+#pragma mark - key
+/**
+ *  当前用户信息
+ */
+#define DHUserdefaultKey_CURRENTUSERINFO @"DHUserdefaultKey_CURRENTUSERINFO"
+/**
+ *  最后一次登录的登录名
+ */
+#define DHUserdefaultKey_LASTLOGINNAME @"DHUserdefaultKey_LASTLOGINNAME"
+/**
+ *  消息免打扰，有值就是免打扰模式
+ */
+#define DHUserdefaultKey_AppPushSet @"DHUserdefaultKey_AppPushSet"
+
+
+#define WS(weakSelf)  __weak __typeof(&*self)weakSelf = self;
+
+//#define URLIconString  @"http://192.168.1.114:8080"
+#define graColor [UIColor colorWithRed:111/255.0 green:111/255.0 blue:111/255.0 alpha:1.0]
+#define SHeight [UIScreen mainScreen].bounds.size.height
+#define SWidth [UIScreen mainScreen].bounds.size.width
+
+#define DefaoutColor [UIColor colorWithRed:238/255.0 green:57/255.0 blue:57/255.0 alpha:1.0]
+#define DefaoutBtnColor [UIColor redColor]
+#define DH_UIColorFromRGB(rgbValue) [UIColor colorWithRed:((float)((rgbValue & 0xFF0000) >> 16))/255.0 green:((float)((rgbValue & 0xFF00) >> 8))/255.0 blue:((float)(rgbValue & 0xFF))/255.0 alpha:1.0]
+
+#endif
+

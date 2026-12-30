@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14460.31" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14460.20"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="RoomCell" rowHeight="78" id="KGk-i7-Jjw" customClass="RoomListCell">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="70"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="69.5"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="E2u-rC-fDL">
+                        <rect key="frame" x="15" y="10" width="50" height="50"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="50" id="3PF-aO-v8Y"/>
+                            <constraint firstAttribute="height" constant="50" id="ztN-uh-rVZ"/>
+                        </constraints>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                <real key="value" value="25"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </imageView>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ej3-BJ-Xzp">
+                        <rect key="frame" x="75" y="10" width="42" height="20"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="20" id="HMS-P8-8QG"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="   " lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="JJz-HY-ib9">
+                        <rect key="frame" x="75" y="38" width="12" height="18"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                        <color key="textColor" red="0.50196081400000003" green="0.50196081400000003" blue="0.50196081400000003" alpha="1" colorSpace="calibratedRGB"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="img_room_suo.png" translatesAutoresizingMaskIntoConstraints="NO" id="36G-zG-9eK">
+                        <rect key="frame" x="291" y="25" width="20" height="20"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="20" id="R5X-78-toe"/>
+                            <constraint firstAttribute="height" constant="20" id="qcL-NY-DOW"/>
+                        </constraints>
+                    </imageView>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Pu1-3Z-m9M">
+                        <rect key="frame" x="0.0" y="69" width="320" height="0.0"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
+                        <color key="backgroundColor" white="0.66666666666666663" alpha="1" colorSpace="calibratedWhite"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="E2u-rC-fDL" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="15" id="6hP-Hc-5Qj"/>
+                    <constraint firstItem="JJz-HY-ib9" firstAttribute="leading" secondItem="E2u-rC-fDL" secondAttribute="trailing" constant="10" id="8IF-IG-1Sf"/>
+                    <constraint firstItem="ej3-BJ-Xzp" firstAttribute="leading" secondItem="E2u-rC-fDL" secondAttribute="trailing" constant="10" id="jgK-4y-pC1"/>
+                    <constraint firstItem="JJz-HY-ib9" firstAttribute="top" secondItem="ej3-BJ-Xzp" secondAttribute="bottom" constant="8" id="rQv-u5-ivN"/>
+                    <constraint firstAttribute="trailing" secondItem="36G-zG-9eK" secondAttribute="trailing" constant="9" id="rvR-9j-BXH"/>
+                    <constraint firstItem="ej3-BJ-Xzp" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="10" id="sVf-2g-x7F"/>
+                    <constraint firstItem="E2u-rC-fDL" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="10" id="wVa-fi-hsw"/>
+                    <constraint firstItem="36G-zG-9eK" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="25" id="xWt-Pp-jOz"/>
+                </constraints>
+            </tableViewCellContentView>
+            <inset key="separatorInset" minX="10" minY="0.0" maxX="0.0" maxY="0.0"/>
+            <connections>
+                <outlet property="icon" destination="E2u-rC-fDL" id="2D2-Jx-X68"/>
+                <outlet property="label1" destination="ej3-BJ-Xzp" id="fjq-Ek-Tks"/>
+                <outlet property="label2" destination="JJz-HY-ib9" id="HeS-zt-4pB"/>
+                <outlet property="suoImg" destination="36G-zG-9eK" id="BVq-lo-RUV"/>
+            </connections>
+            <point key="canvasLocation" x="-76" y="-44"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="img_room_suo.png" width="24" height="24"/>
+    </resources>
+</document>

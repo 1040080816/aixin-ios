@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14460.31" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14460.20"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" rowHeight="127" id="KGk-i7-Jjw" customClass="InfoSetCell">
+            <rect key="frame" x="0.0" y="0.0" width="352" height="80"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" ambiguous="YES" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="352" height="79.5"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CR3-J6-9Qs">
+                        <rect key="frame" x="20" y="0.0" width="42" height="80"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="80" id="lZ7-Ia-Zlk"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <color key="textColor" red="0.20000000000000001" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <imageView userInteractionEnabled="NO" contentMode="right" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" image="xiala" translatesAutoresizingMaskIntoConstraints="NO" id="GVI-hA-WRW">
+                        <rect key="frame" x="326" y="34" width="6" height="10"/>
+                    </imageView>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Yj1-qw-sTy">
+                        <rect key="frame" x="258" y="9" width="60" height="60"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="60" id="Eic-yM-dZ1"/>
+                            <constraint firstAttribute="height" constant="60" id="bgP-7q-g6D"/>
+                        </constraints>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                <real key="value" value="14"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </imageView>
+                </subviews>
+                <constraints>
+                    <constraint firstAttribute="trailing" secondItem="GVI-hA-WRW" secondAttribute="trailing" constant="20" id="3oQ-za-RBC"/>
+                    <constraint firstAttribute="bottom" secondItem="CR3-J6-9Qs" secondAttribute="bottom" id="858-Jb-7Mi"/>
+                    <constraint firstItem="GVI-hA-WRW" firstAttribute="leading" secondItem="Yj1-qw-sTy" secondAttribute="trailing" constant="8" id="Fma-Bb-arh"/>
+                    <constraint firstItem="GVI-hA-WRW" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="HCK-Hw-H9I"/>
+                    <constraint firstItem="CR3-J6-9Qs" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="ODk-gm-QKG"/>
+                    <constraint firstItem="Yj1-qw-sTy" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="XFH-YV-udP"/>
+                    <constraint firstItem="CR3-J6-9Qs" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="20" id="sGX-xf-22j"/>
+                </constraints>
+            </tableViewCellContentView>
+            <inset key="separatorInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+            <connections>
+                <outlet property="headImage" destination="Yj1-qw-sTy" id="t9w-5P-my0"/>
+                <outlet property="titlelabel" destination="CR3-J6-9Qs" id="m0E-P7-6d2"/>
+            </connections>
+            <point key="canvasLocation" x="-230.40000000000001" y="41.379310344827587"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="xiala" width="6" height="10"/>
+    </resources>
+</document>

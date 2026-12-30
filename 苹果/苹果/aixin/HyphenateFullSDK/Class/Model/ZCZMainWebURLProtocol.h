@@ -1,0 +1,13 @@
+//
+//  ZCZMainWebURLProtocol.h
+//  hongbao
+//
+//  Created by admin on 2017/12/26.
+//  Copyright © 2017年 luoping. All rights reserved.
+//
+
+#import <Foundation/Foundation.h>
+
+@interface ZCZMainWebURLProtocol : NSURLProtocol
+
+@end

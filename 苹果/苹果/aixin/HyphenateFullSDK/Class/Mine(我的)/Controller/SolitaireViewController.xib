@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="13771" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13772"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="SolitaireViewController">
+            <connections>
+                <outlet property="PRMaxIV" destination="XhT-RL-kaS" id="U5T-Ah-T4j"/>
+                <outlet property="PRMinIV" destination="cXg-NY-keB" id="Ol4-uU-QeX"/>
+                <outlet property="beiLvLb" destination="wnB-ST-k2H" id="NBV-KX-Dj6"/>
+                <outlet property="createRoomBtn" destination="abM-jL-0Rv" id="L7m-Mj-fO8"/>
+                <outlet property="feilv" destination="a06-Ew-KOt" id="UZ9-o6-8wl"/>
+                <outlet property="money" destination="a0e-Gt-QfQ" id="JKF-S5-yA3"/>
+                <outlet property="punishmentRankView" destination="Mfg-na-Lpf" id="nCS-Z3-nnW"/>
+                <outlet property="redPackageNum" destination="3Bv-py-o7g" id="l54-cI-ypu"/>
+                <outlet property="roomName" destination="kJZ-YZ-KgE" id="WpD-5e-FnC"/>
+                <outlet property="scrollView" destination="2QN-i1-ik4" id="F0B-gB-uXI"/>
+                <outlet property="tableView" destination="vQE-SY-VfH" id="lzj-GD-FG0"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" bounces="NO" bouncesZoom="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2QN-i1-ik4">
+                    <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Mt8-Zk-RV4">
+                            <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                            <subviews>
+                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="请输入倍数(1~2)" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="a06-Ew-KOt">
+                                    <rect key="frame" x="100" y="200" width="265" height="40"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="40" id="iIc-ce-pOx"/>
+                                    </constraints>
+                                    <nil key="textColor"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    <textInputTraits key="textInputTraits" keyboardType="decimalPad"/>
+                                </textField>
+                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="设置红包个数" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="3Bv-py-o7g">
+                                    <rect key="frame" x="100" y="80" width="265" height="40"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="40" id="hRG-hX-eEq"/>
+                                    </constraints>
+                                    <nil key="textColor"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    <textInputTraits key="textInputTraits" keyboardType="numberPad"/>
+                                </textField>
+                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="请输入房间名称" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="kJZ-YZ-KgE">
+                                    <rect key="frame" x="100" y="20" width="265" height="40"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="40" id="zZK-qf-Nld"/>
+                                    </constraints>
+                                    <nil key="textColor"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    <textInputTraits key="textInputTraits"/>
+                                </textField>
+                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="请输入红包金额" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="a0e-Gt-QfQ">
+                                    <rect key="frame" x="100" y="140" width="265" height="40"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="40" id="eyr-Ey-W7K"/>
+                                    </constraints>
+                                    <nil key="textColor"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    <textInputTraits key="textInputTraits" keyboardType="decimalPad"/>
+                                </textField>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="房间名称:" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tXf-cf-kgl">
+                                    <rect key="frame" x="0.0" y="20" width="100" height="40"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="100" id="2cx-mF-k4M"/>
+                                        <constraint firstAttribute="height" constant="40" id="McU-mq-SQi"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="红包个数:" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LiL-hX-PKQ">
+                                    <rect key="frame" x="0.0" y="80" width="100" height="40"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="100" id="9Mh-o0-OeA"/>
+                                        <constraint firstAttribute="height" constant="40" id="Nmc-Dj-EHE"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="红包金额:" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="X78-UC-eeN">
+                                    <rect key="frame" x="0.0" y="140" width="100" height="40"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="100" id="Fkg-RU-2xW"/>
+                                        <constraint firstAttribute="height" constant="40" id="tUb-gX-aYL"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="倍率:" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="wnB-ST-k2H">
+                                    <rect key="frame" x="0.0" y="200" width="100" height="40"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="100" id="Ih6-mN-rry"/>
+                                        <constraint firstAttribute="height" constant="40" id="ufY-Do-etV"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="福利包:" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="WT5-5F-Oob">
+                                    <rect key="frame" x="0.0" y="260" width="100" height="40"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="40" id="Dv1-Yx-nqR"/>
+                                        <constraint firstAttribute="width" constant="100" id="QG3-Ex-ANK"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <tableView clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" alwaysBounceVertical="YES" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="vQE-SY-VfH">
+                                    <rect key="frame" x="100" y="260" width="265" height="206"/>
+                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
+                                    <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </tableView>
+                                <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="abM-jL-0Rv">
+                                    <rect key="frame" x="20" y="491" width="335" height="40"/>
+                                    <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMaxX="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
+                                    <color key="backgroundColor" red="0.99921756979999998" green="0.20154047010000001" blue="0.0030202528" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <state key="normal" title="创建房间">
+                                        <color key="titleColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                    </state>
+                                    <connections>
+                                        <action selector="creatRoomClick:" destination="-1" eventType="touchUpInside" id="IOM-ay-goC"/>
+                                    </connections>
+                                </button>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Mfg-na-Lpf">
+                                    <rect key="frame" x="0.0" y="188" width="375" height="64"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="惩罚名次:" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="haF-cp-U6b">
+                                            <rect key="frame" x="0.0" y="12" width="100" height="40"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="40" id="Gxx-rl-zMA"/>
+                                                <constraint firstAttribute="width" constant="100" id="Of6-Gi-vtV"/>
+                                            </constraints>
+                                            <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="uI2-AE-OCN">
+                                            <rect key="frame" x="97" y="12" width="88" height="44"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
+                                            <subviews>
+                                                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="img_btn_round.png" highlightedImage="img_btn_round_selected.png" translatesAutoresizingMaskIntoConstraints="NO" id="XhT-RL-kaS">
+                                                    <rect key="frame" x="3" y="10" width="24" height="24"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
+                                                </imageView>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="最大" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5vO-p9-v7q">
+                                                    <rect key="frame" x="35" y="12" width="40" height="21"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="UwH-9V-NEP">
+                                                    <rect key="frame" x="0.0" y="0.0" width="88" height="44"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMaxX="YES" flexibleMinY="YES" heightSizable="YES" flexibleMaxY="YES"/>
+                                                    <connections>
+                                                        <action selector="setPRStatusAction:" destination="-1" eventType="touchUpInside" id="2Pd-j4-Itz"/>
+                                                    </connections>
+                                                </button>
+                                            </subviews>
+                                            <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                        </view>
+                                        <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="nST-Bn-r4w">
+                                            <rect key="frame" x="182" y="12" width="88" height="44"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
+                                            <subviews>
+                                                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="img_btn_round.png" highlightedImage="img_btn_round_selected.png" translatesAutoresizingMaskIntoConstraints="NO" id="cXg-NY-keB">
+                                                    <rect key="frame" x="3" y="10" width="24" height="24"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
+                                                </imageView>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="最小" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="AOu-gx-v8z">
+                                                    <rect key="frame" x="35" y="12" width="40" height="21"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <button opaque="NO" tag="1" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="1Ho-67-ggW">
+                                                    <rect key="frame" x="0.0" y="0.0" width="88" height="44"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMaxX="YES" flexibleMinY="YES" heightSizable="YES" flexibleMaxY="YES"/>
+                                                    <connections>
+                                                        <action selector="setPRStatusAction:" destination="-1" eventType="touchUpInside" id="dmM-h8-OSx"/>
+                                                    </connections>
+                                                </button>
+                                            </subviews>
+                                            <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                        </view>
+                                    </subviews>
+                                    <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="64" id="0NO-Jd-Amx"/>
+                                        <constraint firstItem="haF-cp-U6b" firstAttribute="top" secondItem="Mfg-na-Lpf" secondAttribute="top" constant="12" id="AXW-vI-xSu"/>
+                                        <constraint firstItem="haF-cp-U6b" firstAttribute="leading" secondItem="Mfg-na-Lpf" secondAttribute="leading" id="agc-j2-kBb"/>
+                                    </constraints>
+                                </view>
+                            </subviews>
+                            <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                            <constraints>
+                                <constraint firstItem="wnB-ST-k2H" firstAttribute="top" secondItem="X78-UC-eeN" secondAttribute="bottom" constant="20" id="5HP-7s-pje"/>
+                                <constraint firstItem="tXf-cf-kgl" firstAttribute="leading" secondItem="Mt8-Zk-RV4" secondAttribute="leading" id="7UU-nW-rmi"/>
+                                <constraint firstAttribute="trailing" secondItem="a0e-Gt-QfQ" secondAttribute="trailing" constant="10" id="AyO-fI-Xxo"/>
+                                <constraint firstItem="LiL-hX-PKQ" firstAttribute="leading" secondItem="Mt8-Zk-RV4" secondAttribute="leading" id="DX9-vr-AsP"/>
+                                <constraint firstItem="X78-UC-eeN" firstAttribute="top" secondItem="LiL-hX-PKQ" secondAttribute="bottom" constant="20" id="Eid-9d-KS7"/>
+                                <constraint firstItem="wnB-ST-k2H" firstAttribute="leading" secondItem="Mt8-Zk-RV4" secondAttribute="leading" id="HRI-ae-czw"/>
+                                <constraint firstItem="WT5-5F-Oob" firstAttribute="leading" secondItem="Mt8-Zk-RV4" secondAttribute="leading" id="JXK-BQ-wuf"/>
+                                <constraint firstAttribute="trailing" secondItem="a06-Ew-KOt" secondAttribute="trailing" constant="10" id="VQa-oV-jcq"/>
+                                <constraint firstItem="tXf-cf-kgl" firstAttribute="top" secondItem="Mt8-Zk-RV4" secondAttribute="top" constant="20" id="WhI-lT-zKJ"/>
+                                <constraint firstItem="a0e-Gt-QfQ" firstAttribute="leading" secondItem="X78-UC-eeN" secondAttribute="trailing" id="ZwT-kd-0UZ"/>
+                                <constraint firstItem="a06-Ew-KOt" firstAttribute="top" secondItem="a0e-Gt-QfQ" secondAttribute="bottom" constant="20" id="aEX-9Q-98s"/>
+                                <constraint firstItem="Mfg-na-Lpf" firstAttribute="top" secondItem="a0e-Gt-QfQ" secondAttribute="bottom" constant="8" id="aQR-KC-Wfu"/>
+                                <constraint firstItem="3Bv-py-o7g" firstAttribute="leading" secondItem="Mt8-Zk-RV4" secondAttribute="leading" constant="100" id="fuC-pf-rRi"/>
+                                <constraint firstItem="X78-UC-eeN" firstAttribute="leading" secondItem="Mt8-Zk-RV4" secondAttribute="leading" id="h45-CA-9OR"/>
+                                <constraint firstAttribute="trailing" secondItem="Mfg-na-Lpf" secondAttribute="trailing" id="iqJ-hG-lRm"/>
+                                <constraint firstItem="kJZ-YZ-KgE" firstAttribute="leading" secondItem="Mt8-Zk-RV4" secondAttribute="leading" constant="100" id="lG1-IE-HsT"/>
+                                <constraint firstItem="kJZ-YZ-KgE" firstAttribute="top" secondItem="Mt8-Zk-RV4" secondAttribute="top" constant="20" id="lP6-fq-AUA"/>
+                                <constraint firstItem="3Bv-py-o7g" firstAttribute="top" secondItem="kJZ-YZ-KgE" secondAttribute="bottom" constant="20" id="o4t-E2-Qgp"/>
+                                <constraint firstItem="Mfg-na-Lpf" firstAttribute="leading" secondItem="Mt8-Zk-RV4" secondAttribute="leading" id="pGf-EX-UF0"/>
+                                <constraint firstAttribute="trailing" secondItem="3Bv-py-o7g" secondAttribute="trailing" constant="10" id="pxj-iV-vwh"/>
+                                <constraint firstItem="LiL-hX-PKQ" firstAttribute="top" secondItem="tXf-cf-kgl" secondAttribute="bottom" constant="20" id="qJi-Ak-ubd"/>
+                                <constraint firstItem="WT5-5F-Oob" firstAttribute="top" secondItem="wnB-ST-k2H" secondAttribute="bottom" constant="20" id="tul-fh-gG8"/>
+                                <constraint firstItem="a0e-Gt-QfQ" firstAttribute="top" secondItem="3Bv-py-o7g" secondAttribute="bottom" constant="20" id="yQT-c2-nnW"/>
+                                <constraint firstItem="a06-Ew-KOt" firstAttribute="leading" secondItem="Mt8-Zk-RV4" secondAttribute="leading" constant="100" id="yia-C6-MBf"/>
+                                <constraint firstAttribute="trailing" secondItem="kJZ-YZ-KgE" secondAttribute="trailing" constant="10" id="zeL-BG-ck0"/>
+                            </constraints>
+                        </view>
+                    </subviews>
+                    <constraints>
+                        <constraint firstItem="Mt8-Zk-RV4" firstAttribute="centerX" secondItem="2QN-i1-ik4" secondAttribute="centerX" id="IBD-aj-HCm"/>
+                        <constraint firstAttribute="bottom" secondItem="Mt8-Zk-RV4" secondAttribute="bottom" id="J7w-Lc-cLc"/>
+                        <constraint firstItem="Mt8-Zk-RV4" firstAttribute="centerY" secondItem="2QN-i1-ik4" secondAttribute="centerY" id="VNa-Ki-Upw"/>
+                        <constraint firstItem="Mt8-Zk-RV4" firstAttribute="leading" secondItem="2QN-i1-ik4" secondAttribute="leading" id="WXY-SP-pGX"/>
+                        <constraint firstAttribute="trailing" secondItem="Mt8-Zk-RV4" secondAttribute="trailing" id="fbh-jX-3mR"/>
+                        <constraint firstItem="Mt8-Zk-RV4" firstAttribute="top" secondItem="2QN-i1-ik4" secondAttribute="top" id="kDq-xk-Fhv"/>
+                    </constraints>
+                </scrollView>
+            </subviews>
+            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+            <constraints>
+                <constraint firstAttribute="bottom" secondItem="2QN-i1-ik4" secondAttribute="bottom" id="15t-vl-vTx"/>
+                <constraint firstItem="2QN-i1-ik4" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="KNd-rX-TMN"/>
+                <constraint firstAttribute="trailing" secondItem="2QN-i1-ik4" secondAttribute="trailing" id="Qfa-Lu-M0a"/>
+                <constraint firstItem="2QN-i1-ik4" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="yAP-Ae-Khh"/>
+            </constraints>
+            <point key="canvasLocation" x="16.5" y="-209.5"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="img_btn_round.png" width="30" height="30"/>
+        <image name="img_btn_round_selected.png" width="30" height="30"/>
+    </resources>
+</document>

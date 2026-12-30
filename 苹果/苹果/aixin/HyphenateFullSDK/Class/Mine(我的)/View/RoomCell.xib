@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="11762" systemVersion="16C67" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="11757"/>
+        <capability name="Constraints to layout margins" minToolsVersion="6.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="roomcell" id="KGk-i7-Jjw" customClass="RoomCell">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="90"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="89"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="有效积分-3.png" translatesAutoresizingMaskIntoConstraints="NO" id="T7E-Cb-VLB">
+                        <rect key="frame" x="10" y="10" width="300" height="79"/>
+                    </imageView>
+                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lOG-M2-mhW">
+                        <rect key="frame" x="213" y="10" width="93" height="63"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="63" id="7Wg-1p-nyZ"/>
+                            <constraint firstAttribute="width" constant="93" id="Ccd-e7-wCs"/>
+                        </constraints>
+                        <state key="normal" title="购买">
+                            <color key="titleColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                        </state>
+                        <connections>
+                            <action selector="buyClick:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="7HX-4K-8Xo"/>
+                        </connections>
+                    </button>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="一小时房卡" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zkR-ak-hZM">
+                        <rect key="frame" x="28" y="23" width="76.5" height="20"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="20" id="8mE-JW-aUq"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                        <color key="textColor" red="0.36061158776283264" green="0.36459857225418091" blue="0.37286409735679626" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="80金币" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="AGn-Me-oF6">
+                        <rect key="frame" x="98" y="43" width="100" height="20"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="100" id="57a-hC-hVc"/>
+                            <constraint firstAttribute="height" constant="20" id="9eC-ik-4zk"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <color key="textColor" red="0.96496528387069702" green="0.96240073442459106" blue="0.86644798517227173" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text=" 高先生娱乐" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2Jc-Lr-Cqr">
+                        <rect key="frame" x="30" y="68" width="290" height="21"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="21" id="jrh-4k-kPN"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="9"/>
+                        <color key="textColor" red="0.50196081400000003" green="0.50196081400000003" blue="0.50196081400000003" alpha="1" colorSpace="calibratedRGB"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="AGn-Me-oF6" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leadingMargin" constant="90" id="3ec-vH-EbU"/>
+                    <constraint firstItem="T7E-Cb-VLB" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="10" id="3tP-s0-IdK"/>
+                    <constraint firstAttribute="trailing" secondItem="lOG-M2-mhW" secondAttribute="trailing" constant="14" id="78B-kJ-kAA"/>
+                    <constraint firstItem="zkR-ak-hZM" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="topMargin" constant="15" id="DgQ-Da-Qqv"/>
+                    <constraint firstAttribute="bottom" secondItem="2Jc-Lr-Cqr" secondAttribute="bottom" id="MhQ-x4-2pA"/>
+                    <constraint firstItem="T7E-Cb-VLB" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="10" id="Rb2-PW-3tY"/>
+                    <constraint firstItem="lOG-M2-mhW" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="10" id="Ttw-PT-hQk"/>
+                    <constraint firstItem="2Jc-Lr-Cqr" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="30" id="Vi9-rh-3nX"/>
+                    <constraint firstAttribute="trailing" secondItem="T7E-Cb-VLB" secondAttribute="trailing" constant="10" id="Zwp-gh-MTh"/>
+                    <constraint firstAttribute="bottom" secondItem="T7E-Cb-VLB" secondAttribute="bottom" id="aDd-FM-yLm"/>
+                    <constraint firstAttribute="trailing" secondItem="2Jc-Lr-Cqr" secondAttribute="trailing" id="ie4-bf-Rxi"/>
+                    <constraint firstItem="zkR-ak-hZM" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leadingMargin" constant="20" id="pUU-Zi-irA"/>
+                    <constraint firstItem="AGn-Me-oF6" firstAttribute="top" secondItem="zkR-ak-hZM" secondAttribute="bottom" id="zfR-gd-h4v"/>
+                </constraints>
+            </tableViewCellContentView>
+            <connections>
+                <outlet property="bgImage" destination="T7E-Cb-VLB" id="Lpo-MP-YR8"/>
+                <outlet property="buy" destination="lOG-M2-mhW" id="fGN-rn-Jbg"/>
+                <outlet property="fangka" destination="zkR-ak-hZM" id="2EE-ob-ee1"/>
+                <outlet property="jinbi" destination="AGn-Me-oF6" id="LEk-VP-KLO"/>
+                <outlet property="sign" destination="2Jc-Lr-Cqr" id="9JL-hN-brb"/>
+            </connections>
+            <point key="canvasLocation" x="-5" y="19"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="有效积分-3.png" width="356" height="105"/>
+    </resources>
+</document>

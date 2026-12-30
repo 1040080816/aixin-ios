@@ -1,0 +1,6 @@
+framework module XLsn0wLoop {
+  umbrella header "XLsn0wLoop-umbrella.h"
+
+  export *
+  module * { export * }
+}

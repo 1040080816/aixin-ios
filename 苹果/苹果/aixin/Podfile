@@ -1,0 +1,33 @@
+source 'https://github.com/CocoaPods/Specs.git'
+platform :ios, ‘8.0’
+use_frameworks!
+
+target 'hongbao' do
+    pod 'SDWebImage'
+    pod 'AFNetworking' 
+    pod 'JSONModel'
+    pod 'Masonry'
+    
+    #数据库
+    pod 'FMDB'
+    
+    pod 'UMCCommon'
+    pod 'UMCShare/UI'
+    pod 'UMCShare/Social/ReducedWeChat'
+    pod 'UMCShare/Social/ReducedQQ'
+#    pod 'UMCShare/Social/ReducedQQ'
+#    pod ‘UMengUShare/Social/WeChat'
+#    pod ‘UMengUShare/Social/QQ'
+#    pod ‘UMengUShare/Social/Sina'
+    pod 'XLsn0wLoop'
+    pod 'ZXingObjC', '~> 3.0'
+    pod 'ZYCornerRadius', git:'https://github.com/liuzhiyi1992/ZYCornerRadius.git',tag:'0.9.1'
+    pod 'KVNProgress'
+    pod "YHPlaceHolderView"
+    
+    pod 'SVProgressHUD'
+    
+    #键盘管理
+    pod 'IQKeyboardManager'
+    
+end

@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="13771" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina3_5" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13772"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ComplaintsViewController">
+            <connections>
+                <outlet property="btn1" destination="Sc4-GG-Bix" id="8bv-WX-Btg"/>
+                <outlet property="btn2" destination="ofO-Eh-IDw" id="JUN-2Z-sO7"/>
+                <outlet property="btn3" destination="ued-8j-qO7" id="GXk-ee-P7j"/>
+                <outlet property="btn4" destination="SlM-R1-abR" id="Rbn-18-V0o"/>
+                <outlet property="btn5" destination="q8T-AG-byT" id="CDL-su-7zD"/>
+                <outlet property="icon1" destination="8Q8-EI-Md1" id="Ftq-c5-dAW"/>
+                <outlet property="icon2" destination="g4S-0m-K5j" id="WY6-Ac-fNI"/>
+                <outlet property="icon3" destination="PhO-HV-vCg" id="xB4-Dg-lg3"/>
+                <outlet property="icon4" destination="Qkc-r9-UjI" id="Ui8-Hl-aWz"/>
+                <outlet property="icon5" destination="tid-3E-lDs" id="w0i-OW-YIt"/>
+                <outlet property="sureBtn" destination="s6n-9K-fIh" id="Eii-GY-gCA"/>
+                <outlet property="tf1" destination="Irt-63-2dm" id="AuR-SQ-qMZ"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="dui2.png" translatesAutoresizingMaskIntoConstraints="NO" id="8Q8-EI-Md1">
+                    <rect key="frame" x="15" y="15" width="20" height="20"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="20" id="AYP-7a-vHY"/>
+                        <constraint firstAttribute="height" constant="20" id="ZDF-Mc-OLH"/>
+                    </constraints>
+                </imageView>
+                <button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Sc4-GG-Bix" userLabel="Button1">
+                    <rect key="frame" x="0.0" y="0.0" width="320" height="50"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="50" id="kUC-r7-F56"/>
+                    </constraints>
+                    <color key="tintColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                    <state key="normal">
+                        <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                    </state>
+                    <connections>
+                        <action selector="BtnClick:" destination="-1" eventType="touchUpInside" id="BtB-ca-yjX"/>
+                    </connections>
+                </button>
+                <button opaque="NO" tag="2" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ofO-Eh-IDw" userLabel="Button2">
+                    <rect key="frame" x="0.0" y="50" width="320" height="50"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="50" id="OlC-QR-ajc"/>
+                    </constraints>
+                    <color key="tintColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                    <state key="normal">
+                        <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                    </state>
+                    <connections>
+                        <action selector="BtnClick:" destination="-1" eventType="touchUpInside" id="DL2-Ad-cY2"/>
+                    </connections>
+                </button>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="传播色情、暴力、暴动等不良信息" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Wkk-3H-QES">
+                    <rect key="frame" x="55" y="50" width="230" height="50"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                    <color key="textColor" red="0.20000000300000001" green="0.20000000300000001" blue="0.20000000300000001" alpha="1" colorSpace="calibratedRGB"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="dui2.png" translatesAutoresizingMaskIntoConstraints="NO" id="g4S-0m-K5j">
+                    <rect key="frame" x="15" y="65" width="20" height="20"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="20" id="DuV-Do-x6J"/>
+                        <constraint firstAttribute="width" constant="20" id="shH-U5-4cK"/>
+                    </constraints>
+                </imageView>
+                <button opaque="NO" tag="3" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ued-8j-qO7" userLabel="Button3">
+                    <rect key="frame" x="0.0" y="100" width="320" height="50"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="50" id="E0T-Wy-ZV3"/>
+                    </constraints>
+                    <color key="tintColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                    <state key="normal">
+                        <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                    </state>
+                    <connections>
+                        <action selector="BtnClick:" destination="-1" eventType="touchUpInside" id="upH-3y-UA7"/>
+                    </connections>
+                </button>
+                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="dui2.png" translatesAutoresizingMaskIntoConstraints="NO" id="PhO-HV-vCg">
+                    <rect key="frame" x="15" y="115" width="20" height="20"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="20" id="H04-GL-Ehv"/>
+                        <constraint firstAttribute="width" constant="20" id="YG8-ZD-4af"/>
+                    </constraints>
+                </imageView>
+                <button opaque="NO" tag="4" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SlM-R1-abR" userLabel="Button4">
+                    <rect key="frame" x="0.0" y="150" width="320" height="50"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="50" id="hSU-aP-WO3"/>
+                    </constraints>
+                    <color key="tintColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                    <state key="normal">
+                        <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                    </state>
+                    <connections>
+                        <action selector="BtnClick:" destination="-1" eventType="touchUpInside" id="EEv-yh-nZR"/>
+                    </connections>
+                </button>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="盗用别人头像和资料、伪装他人身份" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tqr-c8-wMU">
+                    <rect key="frame" x="55" y="150" width="245" height="50"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                    <color key="textColor" red="0.20000000300000001" green="0.20000000300000001" blue="0.20000000300000001" alpha="1" colorSpace="calibratedRGB"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="dui2.png" translatesAutoresizingMaskIntoConstraints="NO" id="Qkc-r9-UjI">
+                    <rect key="frame" x="15" y="165" width="20" height="20"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="20" id="2cz-2a-a1q"/>
+                        <constraint firstAttribute="width" constant="20" id="oMJ-Ug-dsC"/>
+                    </constraints>
+                </imageView>
+                <button opaque="NO" tag="5" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="q8T-AG-byT">
+                    <rect key="frame" x="0.0" y="200" width="320" height="50"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="50" id="TCk-Nw-JOq"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                    <color key="tintColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                    <state key="normal">
+                        <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                    </state>
+                    <connections>
+                        <action selector="BtnClick:" destination="-1" eventType="touchUpInside" id="nLF-jg-La5"/>
+                    </connections>
+                </button>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="其他" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="NhJ-3H-7rL">
+                    <rect key="frame" x="55" y="200" width="31" height="50"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="50" id="602-x8-L6s"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                    <color key="textColor" red="0.20000000300000001" green="0.20000000300000001" blue="0.20000000300000001" alpha="1" colorSpace="calibratedRGB"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="dui2.png" translatesAutoresizingMaskIntoConstraints="NO" id="tid-3E-lDs">
+                    <rect key="frame" x="15" y="215" width="20" height="20"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="20" id="CJd-Ei-yMn"/>
+                        <constraint firstAttribute="height" constant="20" id="LaR-a2-ko3"/>
+                    </constraints>
+                </imageView>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="发布垃圾广告、恶意信息、诱骗信息" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="czz-fA-cWq">
+                    <rect key="frame" x="55" y="0.0" width="245" height="50"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                    <color key="textColor" red="0.20000000300000001" green="0.20000000300000001" blue="0.20000000300000001" alpha="1" colorSpace="calibratedRGB"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="交谈中使用辱骂、恐吓、威胁等言论" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fro-r1-TmI">
+                    <rect key="frame" x="55" y="100" width="245" height="50"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                    <color key="textColor" red="0.20000000300000001" green="0.20000000300000001" blue="0.20000000300000001" alpha="1" colorSpace="calibratedRGB"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" text="详细描述下要投诉的原因" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="Irt-63-2dm">
+                    <rect key="frame" x="15" y="265" width="290" height="100"/>
+                    <color key="backgroundColor" red="0.99629539251327515" green="0.99809449911117554" blue="0.87714070081710815" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="100" id="EMr-bL-rfy"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                    <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                </textView>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="s6n-9K-fIh">
+                    <rect key="frame" x="20" y="385" width="280" height="40"/>
+                    <color key="backgroundColor" red="0.99921756979999998" green="0.20154047010000001" blue="0.0030202528" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <constraints>
+                        <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="40" id="7Q7-ub-UXG"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <state key="normal" title="确定投诉">
+                        <color key="titleColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                    </state>
+                    <connections>
+                        <action selector="sureBtn:" destination="-1" eventType="touchUpInside" id="BQx-hx-pf0"/>
+                    </connections>
+                </button>
+            </subviews>
+            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <constraints>
+                <constraint firstItem="tid-3E-lDs" firstAttribute="top" secondItem="SlM-R1-abR" secondAttribute="bottom" constant="15" id="0Pe-Sw-kjH"/>
+                <constraint firstItem="SlM-R1-abR" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="1NO-aR-nBV"/>
+                <constraint firstAttribute="trailing" secondItem="Irt-63-2dm" secondAttribute="trailing" constant="15" id="5wh-it-0VP"/>
+                <constraint firstItem="NhJ-3H-7rL" firstAttribute="leading" secondItem="tid-3E-lDs" secondAttribute="trailing" constant="20" id="8tt-Mi-Io0"/>
+                <constraint firstItem="tqr-c8-wMU" firstAttribute="leading" secondItem="Qkc-r9-UjI" secondAttribute="trailing" constant="20" id="ADG-O8-UFE"/>
+                <constraint firstItem="fro-r1-TmI" firstAttribute="top" secondItem="Wkk-3H-QES" secondAttribute="bottom" id="BZi-jI-h28"/>
+                <constraint firstItem="czz-fA-cWq" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="DqS-QK-K4Q"/>
+                <constraint firstItem="PhO-HV-vCg" firstAttribute="top" secondItem="ofO-Eh-IDw" secondAttribute="bottom" constant="15" id="FCj-jf-NfO"/>
+                <constraint firstItem="ofO-Eh-IDw" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="GUL-AS-I6x"/>
+                <constraint firstItem="SlM-R1-abR" firstAttribute="top" secondItem="fro-r1-TmI" secondAttribute="bottom" id="JpD-Xx-JMl"/>
+                <constraint firstItem="ofO-Eh-IDw" firstAttribute="top" secondItem="czz-fA-cWq" secondAttribute="bottom" id="K9O-u8-6fT"/>
+                <constraint firstItem="tid-3E-lDs" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="15" id="Lk5-sy-Igm"/>
+                <constraint firstItem="q8T-AG-byT" firstAttribute="top" secondItem="SlM-R1-abR" secondAttribute="bottom" id="MQM-hG-hAN"/>
+                <constraint firstAttribute="trailing" secondItem="ued-8j-qO7" secondAttribute="trailing" id="MsI-do-I2E"/>
+                <constraint firstItem="s6n-9K-fIh" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="20" id="N62-xF-BvA"/>
+                <constraint firstItem="fro-r1-TmI" firstAttribute="leading" secondItem="PhO-HV-vCg" secondAttribute="trailing" constant="20" id="NnG-ql-tUZ"/>
+                <constraint firstItem="Wkk-3H-QES" firstAttribute="top" secondItem="czz-fA-cWq" secondAttribute="bottom" id="PuD-I0-bCc"/>
+                <constraint firstItem="Qkc-r9-UjI" firstAttribute="top" secondItem="ued-8j-qO7" secondAttribute="bottom" constant="15" id="Smi-tS-GJJ"/>
+                <constraint firstItem="ued-8j-qO7" firstAttribute="top" secondItem="ofO-Eh-IDw" secondAttribute="bottom" id="Ufe-4D-uUJ"/>
+                <constraint firstItem="s6n-9K-fIh" firstAttribute="top" secondItem="Irt-63-2dm" secondAttribute="bottom" constant="20" id="Uo2-bF-OXr"/>
+                <constraint firstItem="ofO-Eh-IDw" firstAttribute="top" secondItem="Sc4-GG-Bix" secondAttribute="bottom" id="Wag-HF-pTA"/>
+                <constraint firstItem="Sc4-GG-Bix" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="aLN-Ob-BcE"/>
+                <constraint firstItem="SlM-R1-abR" firstAttribute="top" secondItem="ued-8j-qO7" secondAttribute="bottom" id="alg-ZD-DLA"/>
+                <constraint firstItem="NhJ-3H-7rL" firstAttribute="top" secondItem="tqr-c8-wMU" secondAttribute="bottom" id="bJw-OQ-u8x"/>
+                <constraint firstAttribute="trailing" secondItem="Sc4-GG-Bix" secondAttribute="trailing" id="dgr-Vq-AuN"/>
+                <constraint firstItem="czz-fA-cWq" firstAttribute="leading" secondItem="8Q8-EI-Md1" secondAttribute="trailing" constant="20" id="exz-pP-12K"/>
+                <constraint firstAttribute="trailing" secondItem="s6n-9K-fIh" secondAttribute="trailing" constant="20" id="fM2-Kl-acu"/>
+                <constraint firstItem="Irt-63-2dm" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="15" id="fQb-nz-Eic"/>
+                <constraint firstItem="ued-8j-qO7" firstAttribute="top" secondItem="Wkk-3H-QES" secondAttribute="bottom" id="fSe-Ur-JUE"/>
+                <constraint firstItem="8Q8-EI-Md1" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="15" id="g1R-tP-8sB"/>
+                <constraint firstItem="Wkk-3H-QES" firstAttribute="leading" secondItem="g4S-0m-K5j" secondAttribute="trailing" constant="20" id="hoZ-YP-XFy"/>
+                <constraint firstItem="q8T-AG-byT" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="jCa-tg-Mfh"/>
+                <constraint firstItem="ued-8j-qO7" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="jaE-nM-Ztg"/>
+                <constraint firstAttribute="trailing" secondItem="SlM-R1-abR" secondAttribute="trailing" id="ktj-sf-LuI"/>
+                <constraint firstItem="PhO-HV-vCg" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="15" id="lAH-Bk-AZs"/>
+                <constraint firstItem="Irt-63-2dm" firstAttribute="top" secondItem="NhJ-3H-7rL" secondAttribute="bottom" constant="15" id="lDo-jN-txN"/>
+                <constraint firstItem="tqr-c8-wMU" firstAttribute="top" secondItem="fro-r1-TmI" secondAttribute="bottom" id="oF6-bA-At7"/>
+                <constraint firstAttribute="trailing" secondItem="q8T-AG-byT" secondAttribute="trailing" id="oL0-pq-xwX"/>
+                <constraint firstItem="Sc4-GG-Bix" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="oc8-aR-fMm"/>
+                <constraint firstItem="g4S-0m-K5j" firstAttribute="top" secondItem="Sc4-GG-Bix" secondAttribute="bottom" constant="15" id="rBX-9c-Yck"/>
+                <constraint firstItem="Qkc-r9-UjI" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="15" id="rob-F1-asv"/>
+                <constraint firstItem="q8T-AG-byT" firstAttribute="top" secondItem="tqr-c8-wMU" secondAttribute="bottom" id="sn6-nO-Y9t"/>
+                <constraint firstItem="8Q8-EI-Md1" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" constant="15" id="wKA-M2-0Nn"/>
+                <constraint firstItem="g4S-0m-K5j" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="15" id="wsU-gv-3pL"/>
+                <constraint firstAttribute="trailing" secondItem="ofO-Eh-IDw" secondAttribute="trailing" id="zv9-sl-3JS"/>
+            </constraints>
+            <point key="canvasLocation" x="25.5" y="52.5"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="dui2.png" width="23" height="23"/>
+    </resources>
+</document>

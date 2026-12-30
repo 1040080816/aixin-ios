@@ -1,0 +1,22 @@
+//
+//  ChatViewController2.h
+//  hongbao
+//
+//  Created by luoping on 2017/3/1.
+//  Copyright © 2017年 luoping. All rights reserved.
+//
+
+#import "EaseMessageViewController.h"
+#import "FaRedPackageCell.h"
+#import "ShouRedPackageCell.h"
+#import "RoomDetailVC.h"
+@interface ChatViewController2 : EaseMessageViewController<EaseMessageViewControllerDelegate, EaseMessageViewControllerDataSource,IconDelegate,RadRedPackageDelegate>
+@property (nonatomic,copy)NSString *titleName;
+@property (nonatomic,copy)NSString *roomId;
+@property (nonatomic,copy)NSString *roomMasterName;
+@property (nonatomic,copy)NSString *addTime;
+@property (nonatomic,copy)NSString *notices;
+//好友数组
+@property (nonatomic,strong)NSArray *contactsSource;
++(id)sharedManager;
+@end

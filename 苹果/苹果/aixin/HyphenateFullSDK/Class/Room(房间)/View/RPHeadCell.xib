@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14113" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14088"/>
+        <capability name="Constraints to layout margins" minToolsVersion="6.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="RPheadCell" id="KGk-i7-Jjw" customClass="RPHeadCell">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="260"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="259.5"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="img_my_red_bg.png" translatesAutoresizingMaskIntoConstraints="NO" id="XZl-jT-qo5">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="75"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="75" id="k5d-BL-31U"/>
+                        </constraints>
+                    </imageView>
+                    <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="defaoutUser.png" translatesAutoresizingMaskIntoConstraints="NO" id="PPr-Pe-RKa">
+                        <rect key="frame" x="130" y="43" width="60" height="60"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="60" id="RkV-eo-HC5"/>
+                            <constraint firstAttribute="width" constant="60" id="kdv-nd-Ceu"/>
+                        </constraints>
+                    </imageView>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="会飞的叶子" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ODS-iG-vUB">
+                        <rect key="frame" x="10" y="123" width="300" height="21"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="21" id="F22-Pd-Hwf"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <color key="textColor" red="0.20389500260353088" green="0.2039368748664856" blue="0.20389232039451599" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1.23" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bIM-ZE-yYi">
+                        <rect key="frame" x="10" y="164" width="294" height="54"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="54" id="ItB-ck-1Wz"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="30"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="ad" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ekk-Bq-ULR">
+                        <rect key="frame" x="16" y="207" width="288" height="42"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="42" id="dmN-lJ-kuK"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <color key="textColor" red="0.29803922770000002" green="0.29803922770000002" blue="0.29803922770000002" alpha="1" colorSpace="calibratedRGB"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                </subviews>
+                <color key="backgroundColor" red="1" green="0.98073309659957886" blue="0.95961004495620728" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                <constraints>
+                    <constraint firstItem="XZl-jT-qo5" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="821-dD-XqM"/>
+                    <constraint firstItem="ODS-iG-vUB" firstAttribute="top" secondItem="PPr-Pe-RKa" secondAttribute="bottom" constant="20" id="Afj-4b-6kg"/>
+                    <constraint firstAttribute="trailing" secondItem="XZl-jT-qo5" secondAttribute="trailing" id="BX5-DS-8Z1"/>
+                    <constraint firstItem="XZl-jT-qo5" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="RLD-BL-Uzr"/>
+                    <constraint firstItem="ODS-iG-vUB" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="10" id="W6C-Ju-q4v"/>
+                    <constraint firstAttribute="trailingMargin" secondItem="Ekk-Bq-ULR" secondAttribute="trailing" id="X8B-AV-VtN"/>
+                    <constraint firstItem="Ekk-Bq-ULR" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leadingMargin" id="ZC3-bC-Sof"/>
+                    <constraint firstAttribute="trailing" secondItem="ODS-iG-vUB" secondAttribute="trailing" constant="10" id="aaK-Q1-96E"/>
+                    <constraint firstItem="Ekk-Bq-ULR" firstAttribute="top" secondItem="bIM-ZE-yYi" secondAttribute="bottom" constant="-11" id="eaa-VF-q6L"/>
+                    <constraint firstItem="PPr-Pe-RKa" firstAttribute="centerX" secondItem="XZl-jT-qo5" secondAttribute="centerX" id="hob-i8-P0h"/>
+                    <constraint firstItem="bIM-ZE-yYi" firstAttribute="top" secondItem="ODS-iG-vUB" secondAttribute="bottom" constant="20" id="hoc-C6-SxY"/>
+                    <constraint firstItem="PPr-Pe-RKa" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="43" id="kJo-LG-bsZ"/>
+                    <constraint firstAttribute="trailingMargin" secondItem="bIM-ZE-yYi" secondAttribute="trailing" id="vIO-8C-6qU"/>
+                    <constraint firstItem="bIM-ZE-yYi" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="10" id="vJN-oE-HxH"/>
+                </constraints>
+            </tableViewCellContentView>
+            <inset key="separatorInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+            <connections>
+                <outlet property="iconImg" destination="PPr-Pe-RKa" id="QE6-YW-jcd"/>
+                <outlet property="label1" destination="Ekk-Bq-ULR" id="lRg-ur-NWX"/>
+                <outlet property="money" destination="bIM-ZE-yYi" id="YpD-L9-YBz"/>
+                <outlet property="msg" destination="Ekk-Bq-ULR" id="FYs-ap-lDc"/>
+                <outlet property="userName" destination="ODS-iG-vUB" id="ESD-ph-5HD"/>
+            </connections>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="defaoutUser.png" width="192" height="192"/>
+        <image name="img_my_red_bg.png" width="750" height="123"/>
+    </resources>
+</document>

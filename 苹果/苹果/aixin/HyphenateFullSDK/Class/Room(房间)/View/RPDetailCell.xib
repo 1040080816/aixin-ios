@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="13771" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13772"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="RPDetailCell" rowHeight="68" id="KGk-i7-Jjw" customClass="RPDetailCell">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="60"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="59.5"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="defaoutUser.png" translatesAutoresizingMaskIntoConstraints="NO" id="mho-9K-LnB">
+                        <rect key="frame" x="10" y="10" width="40" height="40"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="40" id="DCm-OT-afJ"/>
+                            <constraint firstAttribute="width" constant="40" id="e35-Be-xm0"/>
+                        </constraints>
+                    </imageView>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Y9E-IA-hrS">
+                        <rect key="frame" x="60" y="10" width="42" height="21"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="21" id="LM3-cZ-okR"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2b6-3L-Lbi">
+                        <rect key="frame" x="60" y="31" width="37.5" height="20"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="20" id="WdB-EH-9TJ"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                        <color key="textColor" red="0.50196081400000003" green="0.50196081400000003" blue="0.50196081400000003" alpha="1" colorSpace="calibratedRGB"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="受到惩罚.png" translatesAutoresizingMaskIntoConstraints="NO" id="qgs-2r-jtm">
+                        <rect key="frame" x="152.5" y="12" width="87" height="35"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="35" id="fjq-mZ-jSS"/>
+                            <constraint firstAttribute="width" constant="87" id="leP-v0-3xI"/>
+                        </constraints>
+                    </imageView>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0.07元" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="s5e-pg-4wo">
+                        <rect key="frame" x="259.5" y="20" width="50.5" height="19.5"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                </subviews>
+                <color key="backgroundColor" red="0.99654394388198853" green="0.97681134939193726" blue="0.95568889379501343" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                <constraints>
+                    <constraint firstAttribute="trailing" secondItem="s5e-pg-4wo" secondAttribute="trailing" constant="10" id="9rw-yz-RsV"/>
+                    <constraint firstItem="2b6-3L-Lbi" firstAttribute="top" secondItem="Y9E-IA-hrS" secondAttribute="bottom" id="BPv-kv-DoS"/>
+                    <constraint firstItem="Y9E-IA-hrS" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="10" id="GaQ-OG-xXD"/>
+                    <constraint firstItem="Y9E-IA-hrS" firstAttribute="leading" secondItem="mho-9K-LnB" secondAttribute="trailing" constant="10" id="UWU-Y0-fDi"/>
+                    <constraint firstAttribute="bottom" secondItem="s5e-pg-4wo" secondAttribute="bottom" constant="20" id="bS3-zk-7AT"/>
+                    <constraint firstItem="qgs-2r-jtm" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="12" id="hFE-6c-bRv"/>
+                    <constraint firstItem="s5e-pg-4wo" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="20" id="mCH-8a-eV6"/>
+                    <constraint firstItem="s5e-pg-4wo" firstAttribute="leading" secondItem="qgs-2r-jtm" secondAttribute="trailing" constant="20" id="pu5-3U-5OG"/>
+                    <constraint firstItem="mho-9K-LnB" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="10" id="pxB-12-LEE"/>
+                    <constraint firstItem="mho-9K-LnB" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="10" id="rBf-Ou-HZb"/>
+                    <constraint firstItem="2b6-3L-Lbi" firstAttribute="leading" secondItem="mho-9K-LnB" secondAttribute="trailing" constant="10" id="z9N-uQ-G0I"/>
+                </constraints>
+            </tableViewCellContentView>
+            <connections>
+                <outlet property="bgVIew" destination="qgs-2r-jtm" id="re7-Jv-IGQ"/>
+                <outlet property="iconImag" destination="mho-9K-LnB" id="DQ0-xF-DI7"/>
+                <outlet property="money" destination="s5e-pg-4wo" id="GPt-Lm-vgn"/>
+                <outlet property="name" destination="Y9E-IA-hrS" id="c8p-1Q-BAt"/>
+                <outlet property="time" destination="2b6-3L-Lbi" id="Qcp-4i-sv4"/>
+            </connections>
+            <point key="canvasLocation" x="20" y="91"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="defaoutUser.png" width="192" height="192"/>
+        <image name="受到惩罚.png" width="139" height="39"/>
+    </resources>
+</document>

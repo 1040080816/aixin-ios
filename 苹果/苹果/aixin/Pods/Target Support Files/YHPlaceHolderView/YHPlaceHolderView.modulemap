@@ -1,0 +1,6 @@
+framework module YHPlaceHolderView {
+  umbrella header "YHPlaceHolderView-umbrella.h"
+
+  export *
+  module * { export * }
+}

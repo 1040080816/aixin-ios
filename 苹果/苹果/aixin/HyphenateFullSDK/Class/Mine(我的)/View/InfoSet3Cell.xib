@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="13771" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13772"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="InfoSet3Cell" rowHeight="83" id="KGk-i7-Jjw" customClass="InfoSet3Cell">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="45"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="44.5"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="声音" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aDA-Il-tHE">
+                        <rect key="frame" x="16" y="6" width="35" height="31"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Qe9-gN-6xt">
+                        <rect key="frame" x="261" y="6" width="51" height="31"/>
+                        <connections>
+                            <action selector="SwitchClick:" destination="KGk-i7-Jjw" eventType="valueChanged" id="0xt-02-Yhy"/>
+                        </connections>
+                    </switch>
+                </subviews>
+                <constraints>
+                    <constraint firstAttribute="trailing" secondItem="Qe9-gN-6xt" secondAttribute="trailing" constant="10" id="31q-B9-lea"/>
+                    <constraint firstItem="Qe9-gN-6xt" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="6" id="7NV-wO-vSY"/>
+                    <constraint firstAttribute="bottom" secondItem="aDA-Il-tHE" secondAttribute="bottom" constant="7.5" id="ITz-Dh-GLz"/>
+                    <constraint firstItem="aDA-Il-tHE" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="6" id="P6F-dy-ohI"/>
+                    <constraint firstItem="aDA-Il-tHE" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="16" id="dkL-C7-SEQ"/>
+                </constraints>
+            </tableViewCellContentView>
+            <inset key="separatorInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+            <connections>
+                <outlet property="stch" destination="Qe9-gN-6xt" id="prg-dv-E2T"/>
+                <outlet property="title" destination="aDA-Il-tHE" id="2AX-2h-AQY"/>
+            </connections>
+            <point key="canvasLocation" x="-1" y="-12"/>
+        </tableViewCell>
+    </objects>
+</document>

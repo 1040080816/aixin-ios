@@ -1,0 +1,17 @@
+本工程已把测试、开发、生产三套接口地址统一改为：
+接口：http://103.86.87.163:8085/aixin
+图标：http://103.86.87.163:8085
+
+方式一：Mac 本地打包
+1. 安装 Xcode，打开 苹果/苹果/aixin/hongbao.xcworkspace
+2. 选择 hongbao target 和 Signing & Capabilities，配置 Apple 开发者 Team 或自动签名
+3. 选择 Any iOS Device (arm64)，Product -> Archive
+4. 在 Organizer 中选择 Distribute App，导出 IPA 或上传 TestFlight
+
+方式二：GitHub Actions 打包未签名 IPA
+1. 把解压后的内容作为一个 GitHub 仓库的根目录上传（确保 .github/workflows/build-ios.yml 在仓库根目录）
+2. 打开仓库的 Actions 页面，选择“Build iOS unsigned IPA”，点击 Run workflow
+3. 等待 macOS runner 构建完成，下载 aixin-unsigned-ipa 产物
+4. 解压产物得到 aixin-unsigned.ipa，用全能签等工具签名安装
+
+注意：这个压缩包是 Xcode 源码工程，不是已签名 IPA。

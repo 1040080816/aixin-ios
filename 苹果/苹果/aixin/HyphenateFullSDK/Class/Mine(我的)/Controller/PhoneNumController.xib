@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="13771" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13772"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="PhoneNumController">
+            <connections>
+                <outlet property="btn1" destination="PMo-TH-SUa" id="YI7-0L-0Jl"/>
+                <outlet property="phoneNunLab" destination="Pax-a5-qVK" id="cJj-72-Djs"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="221.png" translatesAutoresizingMaskIntoConstraints="NO" id="HpJ-y7-bc6">
+                    <rect key="frame" x="153" y="30" width="70" height="74"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="70" id="Kyc-KH-CGn"/>
+                        <constraint firstAttribute="height" constant="74" id="XK7-mv-6gx"/>
+                    </constraints>
+                </imageView>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Pax-a5-qVK">
+                    <rect key="frame" x="0.0" y="129" width="375" height="0.0"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="更换手机号后，个人信息不变，下次登录可以用新的手机号直接登录" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="icM-K9-jPc">
+                    <rect key="frame" x="50" y="154" width="275" height="33.5"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                    <color key="textColor" red="0.40000000600000002" green="0.40000000600000002" blue="0.40000000600000002" alpha="1" colorSpace="calibratedRGB"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PMo-TH-SUa">
+                    <rect key="frame" x="10" y="597" width="355" height="45"/>
+                    <color key="backgroundColor" red="1" green="0.0" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="45" id="tU4-jL-JwI"/>
+                    </constraints>
+                    <state key="normal" title="更换手机号">
+                        <color key="titleColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                    </state>
+                    <connections>
+                        <action selector="changeIphone:" destination="-1" eventType="touchUpInside" id="vFX-H6-v9F"/>
+                    </connections>
+                </button>
+            </subviews>
+            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <constraints>
+                <constraint firstItem="Pax-a5-qVK" firstAttribute="top" secondItem="HpJ-y7-bc6" secondAttribute="bottom" constant="25" id="05N-LH-d0i"/>
+                <constraint firstAttribute="trailing" secondItem="Pax-a5-qVK" secondAttribute="trailing" id="NBF-6a-Kdh"/>
+                <constraint firstItem="icM-K9-jPc" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="50" id="O7c-WN-PBr"/>
+                <constraint firstAttribute="trailing" secondItem="PMo-TH-SUa" secondAttribute="trailing" constant="10" id="PTB-Vw-3Oz"/>
+                <constraint firstItem="HpJ-y7-bc6" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" constant="30" id="RC7-4T-KXC"/>
+                <constraint firstItem="icM-K9-jPc" firstAttribute="top" secondItem="Pax-a5-qVK" secondAttribute="bottom" constant="25" id="bAe-8u-BMX"/>
+                <constraint firstAttribute="trailing" secondItem="icM-K9-jPc" secondAttribute="trailing" constant="50" id="e1e-g9-Rut"/>
+                <constraint firstAttribute="bottom" secondItem="PMo-TH-SUa" secondAttribute="bottom" constant="25" id="gWm-SG-d3H"/>
+                <constraint firstItem="PMo-TH-SUa" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="10" id="hyM-7H-VbF"/>
+                <constraint firstItem="HpJ-y7-bc6" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="mLj-an-jYl"/>
+                <constraint firstItem="Pax-a5-qVK" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="oWr-ra-KBF"/>
+            </constraints>
+            <point key="canvasLocation" x="42" y="118"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="221.png" width="140" height="144"/>
+    </resources>
+</document>

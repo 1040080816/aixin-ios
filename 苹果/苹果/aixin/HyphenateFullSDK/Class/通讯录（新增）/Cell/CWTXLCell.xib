@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14460.31" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14460.20"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" id="KGk-i7-Jjw" customClass="CWTXLCell">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="50"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" ambiguous="YES" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="49.5"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="defaoutUser" translatesAutoresizingMaskIntoConstraints="NO" id="Y2D-An-hmN">
+                        <rect key="frame" x="15" y="5" width="40" height="40"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="40" id="Vjp-2V-jol"/>
+                            <constraint firstAttribute="width" constant="40" id="bvl-rv-O2i"/>
+                        </constraints>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                <real key="value" value="0.0"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </imageView>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tIb-7A-Z46">
+                        <rect key="frame" x="68" y="21" width="42" height="11"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="11" id="LN7-Av-uHl"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <color key="textColor" red="0.20000000000000001" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="calibratedRGB"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <button hidden="YES" opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="goh-20-kbe">
+                        <rect key="frame" x="237" y="5" width="78" height="40"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="40" id="JO9-Fj-9mn"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <inset key="contentEdgeInsets" minX="10" minY="0.0" maxX="10" maxY="0.0"/>
+                        <state key="normal" title="添加好友">
+                            <color key="titleColor" red="0.99607843137254903" green="0.3411764705882353" blue="0.36470588235294116" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        </state>
+                        <connections>
+                            <action selector="addMEthod:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="YfZ-5z-PQi"/>
+                        </connections>
+                    </button>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="tIb-7A-Z46" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="21" id="LJG-er-EgE"/>
+                    <constraint firstAttribute="bottom" secondItem="Y2D-An-hmN" secondAttribute="bottom" constant="5" id="aZO-0Y-gEP"/>
+                    <constraint firstItem="goh-20-kbe" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="b8o-Ij-uOa"/>
+                    <constraint firstItem="tIb-7A-Z46" firstAttribute="leading" secondItem="Y2D-An-hmN" secondAttribute="trailing" constant="13" id="iah-oZ-tA5"/>
+                    <constraint firstAttribute="trailing" secondItem="goh-20-kbe" secondAttribute="trailing" constant="5" id="kke-hv-eWf"/>
+                    <constraint firstItem="Y2D-An-hmN" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="5" id="mQo-r0-9bo"/>
+                    <constraint firstItem="Y2D-An-hmN" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="15" id="oW8-8t-9Wi"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="aW0-zy-SZf"/>
+            <connections>
+                <outlet property="addBtn" destination="goh-20-kbe" id="USw-v8-NH2"/>
+                <outlet property="icon" destination="Y2D-An-hmN" id="RNX-8G-Bio"/>
+                <outlet property="titleLB" destination="tIb-7A-Z46" id="7tQ-Xt-H1n"/>
+            </connections>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="defaoutUser" width="60" height="60"/>
+    </resources>
+</document>

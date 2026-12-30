@@ -1,0 +1,1165 @@
+//
+//  RoomDetailVC.m
+//  hongbao
+//
+//  Created by luoping on 2017/3/4.
+//  Copyright © 2017年 luoping. All rights reserved.
+//
+
+#import "RoomDetailVC.h"
+#import "ContactView.h"
+#import "ExitCell.h"
+#import "AddFViewController.h"
+#import "DeleteViewController.h"
+#import "MyAPI.h"
+#import "RoomViewController.h"
+#import "ShareView.h"
+#import <UMShare/UMShare.h>
+#import <UShareUI/UShareUI.h>
+
+#import "RoomHeadTableViewCell.h"
+#import "EQViewController.h"
+#import "UserProfileViewController.h"
+#import "UserProfileManager.h"
+#import "RoomViewController.h"
+#import "GroupSettingViewController.h"
+
+#import "SolitaireViewController.h"
+#import "ZCZCreateCLHomeController.h"
+#import "ZCZCreateJLHomeController.h"
+
+#import "ZCZHomeListModel.h"
+
+#import "ZCZShareModel.h"
+
+
+
+@interface RoomDetailVC ()<UITableViewDelegate,UITableViewDataSource,EMGroupManagerDelegate>{
+    EMGroup *_group;
+    BOOL _isOwner;
+    UISwitch *_pushSwitch;
+    UISwitch *_blockSwitch;
+}
+@property (strong, nonatomic) UIScrollView *scrollView;
+@property (strong, nonatomic) UIButton *addButton;
+@property (strong, nonatomic) UIButton *deletleButton;
+@property (nonatomic,strong)UITableView *tableView;
+@property (nonatomic,strong)NSMutableArray *dataSource;
+
+@property (strong, nonatomic) UILongPressGestureRecognizer *longPress;
+@property (nonatomic,assign)int kColOfRow;
+@property (nonatomic,assign)int kContactSize;
+//分享界面的视图
+@property (nonatomic,strong)UIView *bgView;
+@property (nonatomic,strong)UIView *bgView1;
+@property (nonatomic,strong)ShareView *hdView;
+
+//房主详情信息
+@property (nonatomic,copy)NSString *roomMasterNickName;
+@property (nonatomic,copy)NSString *roomHead;
+// 通知的高度
+@property (nonatomic,assign)CGFloat Hight;
+@property (nonatomic,strong)UILabel *label1;
+//scrollView数据
+@property (nonatomic,strong)NSDictionary *dic;
+//
+@property (nonatomic,assign)BOOL showAddButton;
+//scroView
+@property (nonatomic,assign)NSArray *arrayContentView;
+//
+@property (strong, nonatomic) ContactView *selectedContact;
+//群
+@property (strong, nonatomic) EMGroup *chatGroup;
+@property (nonatomic, strong) NSString *cursor;
+@property (nonatomic,strong)NSMutableArray* dataArray;
+//删除是否加载
+@property (nonatomic,assign)BOOL isLoadData;
+//删除是否加载
+@property (nonatomic,assign)BOOL isLoadDis;
+
+
+@property (nonatomic,strong) ZCZHomeListModel *homeListModel;
+
+@property (nonatomic,strong) ZCZPeopleHXModel *peopleModel;//群主对象
+
+@property (weak, nonatomic) IBOutlet UISwitch *stch;
+
+
+@property (nonatomic,strong)  ZCZShareModel *shareModel;
+@end
+
+
+@implementation RoomDetailVC
+- (void)registerNotifications {
+    [self unregisterNotifications];
+    [[EMClient sharedClient].groupManager addDelegate:self delegateQueue:nil];
+}
+
+- (void)unregisterNotifications {
+    [[EMClient sharedClient].groupManager removeDelegate:self];
+}
+
+- (void)dealloc {
+    NSLog(@"是否只当");
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+    [self unregisterNotifications];
+}
+- (instancetype)initWithGroup:(EMGroup *)chatGroup
+{
+    
+    self = [super init];
+    if (self) {
+        // Custom initialization
+        _chatGroup = chatGroup;
+        _group = _chatGroup;
+        _dataSource = [NSMutableArray array];
+        
+        [self registerNotifications];
+    }
+    return self;
+}
+
+- (instancetype)initWithGroupId:(NSString *)chatGroupId
+{
+    EMGroup *chatGroup = nil;
+    NSArray *groupArray = [[EMClient sharedClient].groupManager getJoinedGroups];
+    for (EMGroup *group in groupArray) {
+        if ([group.groupId isEqualToString:chatGroupId]) {
+            chatGroup = group;
+            break;
+        }
+    }
+    
+    _homeListModel = [ZCZHomeListModel mj_objectWithKeyValues:[MyTool getHomeMsgFromHomeId:chatGroupId]];
+    
+    if (chatGroup == nil) {
+        chatGroup = [EMGroup groupWithId:chatGroupId];
+    }
+    
+    self = [self initWithGroup:chatGroup];
+    if (self) {
+        //
+    }
+    
+    return self;
+}
+- (NSMutableArray *)dataArray
+{
+    if (_dataArray == nil) {
+        _dataArray = [NSMutableArray array];
+    }
+    
+    return _dataArray;
+}
+
+-(UITableView *)tableView{
+    if (_tableView == nil) {
+        
+        _tableView = [[UITableView alloc]initWithFrame:CGRectMake(0, 0, self.view.width, self.view.height) style:UITableViewStylePlain];
+        
+    }
+    return _tableView;
+}
+-(NSArray *)contactsSource{
+    if (_contactsSource == nil) {
+        _contactsSource = [NSArray array];
+    }
+    return  _contactsSource;
+}
+-(NSArray *)arrayContentView{
+    if (_arrayContentView == nil) {
+        _arrayContentView = [NSArray array];
+    }
+    return _arrayContentView;
+}
+-(ShareView *)hdView{
+    if (nil == _hdView){
+        _hdView = [[ShareView alloc]initWithFrame:CGRectMake(0, self.view.height, self.view.width, self.view.height*0.326)];
+        _hdView.backgroundColor = [UIColor whiteColor];
+        [_hdView  createShareViewWithSEL:@selector(shareClick:) WithVC:self];
+        [self.view addSubview:_hdView];
+    }
+    return _hdView;
+    
+}
+-(NSMutableArray *)dataSource{
+    if (_dataSource == nil) {
+        _dataSource = [NSMutableArray array];
+    }
+    return _dataSource;
+}
+
+-(void)viewWillAppear:(BOOL)animated{
+    [super viewWillAppear:animated];
+    _homeListModel = [ZCZHomeListModel mj_objectWithKeyValues:[MyTool getHomeMsgFromHomeId:_homeListModel.huanxinGroupId]];
+    [self.tableView reloadData];
+}
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+     self.view.backgroundColor = [UIColor whiteColor];
+    _peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:_homeListModel.userId]];
+    self.cursor = @"";
+     [self fetchChatroomInfo];
+    self.isLoadData = YES;
+    self.isLoadDis = YES;
+    [self configUI];
+}
+
+- (void)pushSwitchChanged:(id)sender
+{
+    if (_group.isPushNotificationEnabled) {
+        [self changeHomeMsgIsEnablePush:@"0"];
+        
+  
+    }else{
+        [self changeHomeMsgIsEnablePush:@"1"];
+        
+
+    }
+
+
+
+}
+
+
+#pragma mark - private
+
+- (void)enablePush:(BOOL)isEnable
+{
+    
+    WS(weakSelf)
+    [[EMClient sharedClient].groupManager updatePushServiceForGroup:_homeListModel.huanxinGroupId isPushEnabled:isEnable completion:^(EMGroup *aGroup, EMError *aError) {
+        
+        
+        if (!aError) {
+//            [weakSelf showHint:NSLocalizedString(@"group.setting.success", @"set success")];
+        }
+        else{
+            [weakSelf showHint:NSLocalizedString(@"group.setting.fail", @"set failure")];
+        }
+    }];
+}
+
+- (void)saveAction:(id)sender
+{
+    if (_blockSwitch.isOn != _group.isBlocked) {
+        __weak typeof(self) weakSelf = self;
+        [self showHudInView:self.view hint:NSLocalizedString(@"group.setting.save", @"set properties")];
+        if (_blockSwitch.isOn) {
+            [[EMClient sharedClient].groupManager blockGroup:_group.groupId completion:^(EMGroup *aGroup, EMError *aError) {
+                [weakSelf hideHud];
+                if (aError) {
+                    [weakSelf showHint:NSLocalizedString(@"group.setting.fail", @"set failure")];
+                } else {
+                    [weakSelf showHint:NSLocalizedString(@"group.setting.success", @"set success")];
+                }
+            }];
+        }
+        else{
+            [[EMClient sharedClient].groupManager unblockGroup:_group.groupId completion:^(EMGroup *aGroup, EMError *aError) {
+                [weakSelf hideHud];
+                if (aError) {
+                    [weakSelf showHint:NSLocalizedString(@"group.setting.fail", @"set failure")];
+                } else {
+                    [weakSelf showHint:NSLocalizedString(@"group.setting.success", @"set success")];
+                }
+            }];
+        }
+    }
+    
+//    if (_pushSwitch.isOn != _group.isPushNotificationEnabled) {
+//        [self enablePush:_pushSwitch.isOn];
+//    }
+}
+
+-(void)configUI{
+    __weak typeof(self) weakSelf = self;
+    if ([UIScreen mainScreen].bounds.size.height<= 568.000000) {
+        self.kColOfRow  = 4;
+    }else{
+        self.kColOfRow  = 5;
+    }
+    self.kContactSize  = (self.view.width -20 )/ self.kColOfRow;
+    self.view.backgroundColor = [UIColor whiteColor];
+    self.navigationItem.title = [NSString stringWithFormat:@"%@(%d)",self.titleName,(int)(self.chatGroup.occupantsCount)];
+     _tableView = [[UITableView alloc]initWithFrame:CGRectMake(0, 0, kScreen_Width, kScreen_Height-64) style:UITableViewStylePlain];
+    _tableView.delegate = self;
+    _tableView.dataSource = self;
+   
+    [_tableView registerNib:[UINib nibWithNibName:@"ExitCell" bundle:nil] forCellReuseIdentifier:@"ExitCell"];
+    [_tableView registerNib:[UINib nibWithNibName:@"RoomHeadTableViewCell" bundle:nil] forCellReuseIdentifier:@"RoomHeadTableViewCell"];
+     _tableView.tableFooterView = [[UIView alloc] initWithFrame:CGRectZero];
+    [self.view addSubview:_tableView];
+    UIView *v = [[UIView alloc] initWithFrame:CGRectZero];
+    [_tableView setTableFooterView:v];
+//    UIButton *addButton1 = [[UIButton alloc] initWithFrame:CGRectMake(0, 0, 21, 21)];
+//    [addButton1 setImage:[UIImage imageNamed:@"icon-12"] forState:UIControlStateNormal];
+//    [addButton1 addTarget:self action:@selector(addFriendAction1) forControlEvents:UIControlEventTouchUpInside];
+//    UIBarButtonItem *addFriendItem1 = [[UIBarButtonItem alloc] initWithCustomView:addButton1];
+//     self.navigationItem.rightBarButtonItems = @[addFriendItem1];
+
+    [[NSNotificationCenter defaultCenter]addObserver:self selector:@selector(newAction1:) name:@"notice" object:nil];
+    [[NSNotificationCenter defaultCenter]addObserver:self selector:@selector(newAction2:) name:@"setroomname" object:nil];
+    _tableView.backgroundColor = [UIColor colorWithRed:235/255.0 green:240/255.0 blue:243/255.0 alpha:1.0];
+     _tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
+     NSString *newPeople = [NSString stringWithFormat:@"%@newPeople",self.roomId];
+    [[NSNotificationCenter defaultCenter]addObserver:self selector:@selector(newPeople) name:newPeople object:nil];
+    
+    [[NSNotificationCenter defaultCenter]addObserver:self selector:@selector(Navtitle) name:mainNoti_HX_reloadGroupNum_detail object:nil];
+                               dispatch_queue_t queue = dispatch_queue_create("isFriend", DISPATCH_QUEUE_CONCURRENT);
+    //使用异步函数封装三个任务
+  
+    dispatch_async(queue, ^{
+        EMError *error = nil;
+        
+        weakSelf.contactsSource = [[EMClient sharedClient].contactManager getContactsFromServerWithError:&error];
+
+    });
+}
+//房间人员发送变化
+-(void)newPeople{
+    self.navigationItem.title = [NSString stringWithFormat:@"%@(%d)",self.titleName,(int)(self.chatGroup.occupantsCount)];
+    self.isLoadDis = NO;
+    [self fetchChatroomInfo];
+}
+-(void)Navtitle{
+    self.navigationItem.title = [NSString stringWithFormat:@"%@(%d)",self.titleName,(int)(self.chatGroup.occupantsCount)];
+    self.isLoadData = NO;
+    [self fetchChatroomInfo];
+}
+//分享点击事件
+-(void)addFriendAction1{
+    if (self.bgView1 == nil) {
+        [self createGraView];
+        [self createBtnView];
+    }
+
+}
+
+//创建分享界面
+-(void)createGraView{
+    UIView *bgView = [[UIView alloc]initWithFrame:CGRectMake(0, 0, self.view.width, self.view.height*0.674)];
+    bgView.backgroundColor  =[UIColor blackColor];
+    bgView.alpha = 0.5;
+    self.bgView = bgView;
+    UITapGestureRecognizer *singleTap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(fingerTapped:)];
+    [bgView addGestureRecognizer:singleTap];
+    [self.view addSubview:bgView];
+    UIView *bgView1 = [[UIView alloc]initWithFrame:CGRectMake(0, self.view.height*0.674, self.view.width, self.view.height*0.326)];
+    bgView1.backgroundColor  =[UIColor whiteColor];
+    self.bgView1 = bgView1;
+    [self.view addSubview:bgView1];
+    
+    
+}
+-(void)shareClick:(UIButton *)btn{
+    switch (btn.tag-100) {
+        case 0:
+            if (![[UMSocialManager defaultManager] isInstall:UMSocialPlatformType_WechatTimeLine]){
+                [self setupAlertController:@"微信"];
+                [self cancleClick];
+            }else{
+                [self shareTextToPlatformType:UMSocialPlatformType_WechatTimeLine];
+            }
+            break;
+        case 1:
+            if (![[UMSocialManager defaultManager] isInstall:UMSocialPlatformType_Qzone]){
+                [self setupAlertController:@"QQ"];
+                [self cancleClick];
+            }else{
+                
+                [self shareTextToPlatformType:UMSocialPlatformType_Qzone];
+            }
+            break;
+        case 2:
+            if (![[UMSocialManager defaultManager] isInstall:UMSocialPlatformType_WechatSession]){
+                [self setupAlertController:@"微信"];
+                [self cancleClick];
+            }else{
+                [self shareTextToPlatformType:UMSocialPlatformType_WechatSession];
+            }
+            break;
+        case 3:
+            if (![[UMSocialManager defaultManager] isInstall:UMSocialPlatformType_QQ]){
+                [self setupAlertController:@"QQ"];
+                [self cancleClick];
+            }else{
+                [self shareTextToPlatformType:UMSocialPlatformType_QQ ];
+            }
+            break;
+        case 4:
+            break;
+        case 5:
+            [self cancleClick];
+            break;
+        default:
+            break;
+    }
+}
+#pragma mark - 设置弹出提示语
+- (void)setupAlertController:(NSString *)type {
+    [KVNProgress showErrorWithStatus:[NSString stringWithFormat:@"尚未安装%@，请安装%@后重试",type,type]];
+    
+}
+
+- (void)shareTextToPlatformType:(UMSocialPlatformType)platformType
+{
+    //设置文本
+    NSString *title = @"";
+    if ([MyTool JudgeIsEmpty:self.roomPd]) {
+         title = [NSString stringWithFormat:@"房间号为:%@",self.roomId];
+    }else{
+         title = [NSString stringWithFormat:@"房间号为:%@ 房间密码为:%@",self.roomId,self.roomPd];
+    }
+    NSString *content = @"";
+    if ([self.roomType isEqualToString:homeName_CL]) {
+        content = [NSString stringWithFormat:@"%@%@ %@个包 倍率为:%@ ",self.bagMoney,moneyStr_normal,self.bagAcount,self.multiple];;
+    }else{
+        content = [NSString stringWithFormat:@"%@%@ %@个包",self.bagMoney,moneyStr_normal,self.bagAcount];;
+    }
+    UMSocialMessageObject *messageObject = [UMSocialMessageObject messageObject];
+    UMShareWebpageObject *shareObject = [UMShareWebpageObject shareObjectWithTitle:title descr:content thumImage:[UIImage imageNamed:@"iTunesArtwork"]];
+    
+    shareObject.webpageUrl= @"http://a.app.qq.com/o/simple.jsp?pkgname=com.haoniu.qhb";
+    
+    //分享消息对象设置分享内容对象
+    
+    messageObject.shareObject= shareObject;
+    
+    [[UMSocialManager defaultManager] shareToPlatform:platformType messageObject:messageObject currentViewController:self completion:^(id result,NSError *error) {
+        
+        if(error) {
+            
+            UMSocialLogInfo(@"************Share fail with error %@*********",error);
+            
+        }else{
+            
+            if([result isKindOfClass:[UMSocialShareResponse class]]) {
+                
+                UMSocialShareResponse *resp = result;
+                
+                //分享结果消息
+                
+                UMSocialLogInfo(@"response message is %@",resp.message);
+                
+                //第三方原始返回的数据
+                
+                UMSocialLogInfo(@"response originalResponse data is %@",resp.originalResponse);
+                
+            }else{
+                
+                UMSocialLogInfo(@"response data is %@",result);
+                
+            }
+            
+        }
+        
+    }];
+
+}
+-(void)cancleClick{
+    [self.bgView removeFromSuperview];
+    [self.bgView1 removeFromSuperview];
+    self.bgView = nil;
+    self.bgView1 = nil;
+    [UIView animateWithDuration:0.2 animations:^{
+        self.hdView.y = self.view.height;
+        
+    }];
+    
+}
+-(void)createBtnView{
+     __weak typeof(self) weakSelf = self;
+    [self.view bringSubviewToFront:self.hdView];
+    [UIView animateWithDuration:0.2 animations:^{
+       
+        weakSelf.hdView.y = self.view.height*0.674;
+        
+    }];
+}
+//单机取消灰色页面
+-(void)fingerTapped:(UITapGestureRecognizer *)gestureRecognizer{
+    [self.bgView removeFromSuperview];
+    [self.bgView1 removeFromSuperview];
+    self.bgView = nil;
+    self.bgView1 = nil;
+     __weak typeof(self) weakSelf = self;
+    [UIView animateWithDuration:0.2 animations:^{
+       
+        weakSelf.hdView.y = self.view.height;
+        
+    }];
+    
+}
+-(void)newAction1:(NSNotification*)not{
+    self.navigationItem.title = [NSString stringWithFormat:@"%@(%d)",self.titleName,(int)(self.chatGroup.occupantsCount)];
+    self.notices = not.userInfo[@"value"];
+    self.isLoadData = NO;
+    [self fetchChatroomInfo];
+}
+-(void)newAction2:(NSNotification*)not{
+     self.titleName = not.userInfo[@"value"];
+   self.navigationItem.title = [NSString stringWithFormat:@"%@(%d)",self.titleName,(int)(self.chatGroup.occupantsCount)];
+    [self.tableView reloadData];
+}
+
+
+#pragma mark - 人数改变时：：：刷新群的样式
+- (void)fetchChatroomInfo
+
+{
+    __weak typeof(self) weakSelf = self;
+    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^(){
+        EMError *error = nil;
+        EMGroup *group = [[EMClient sharedClient].groupManager fetchGroupInfo:weakSelf.chatGroup.groupId includeMembersList:YES error:&error];
+    
+        if (!error) {
+            weakSelf.chatGroup = group;
+            EMConversation *conversation = [[EMClient sharedClient].chatManager getConversation:group.groupId type:EMConversationTypeChatRoom createIfNotExist:YES];
+            if ([group.groupId isEqualToString:conversation.conversationId]) {
+                NSMutableDictionary *ext = [NSMutableDictionary dictionaryWithDictionary:conversation.ext];
+                [ext setObject:group.groupId forKey:@"subject"];
+                [ext setObject:[NSNumber numberWithBool:group.isPublic] forKey:@"isPublic"];
+                conversation.ext = ext;
+            }
+            dispatch_async(dispatch_get_main_queue(), ^{
+                [weakSelf reloadDataSource];
+            });
+        }
+        else{
+//            dispatch_async(dispatch_get_main_queue(), ^{
+//                [weakSelf showHint:NSLocalizedString(@"group.fetchInfoFail", @"failed to get the group details, please try again later")];
+//                [weakSelf hideHud];
+//            });
+        }
+    });
+   
+}
+
+- (void)reloadDataSource
+{
+    [self.dataSource removeAllObjects];
+    [self.dataSource addObjectsFromArray:self.chatGroup.occupants];
+    
+     __weak typeof(self) weakSelf = self;
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [weakSelf refreshScrollView];
+        if (weakSelf.isLoadData) {
+             [weakSelf scrollViewData];
+        }
+        
+        [weakSelf hideHud];
+    });
+     self.navigationItem.title = [NSString stringWithFormat:@"%@(%d)",self.titleName,(int)(self.chatGroup.occupantsCount)];
+}
+- (void)didReceiveMemoryWarning {
+    [super didReceiveMemoryWarning];
+   
+}
+
+- (UIScrollView *)scrollView
+{
+    if (_scrollView == nil) {
+        _scrollView = [[UIScrollView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width - 20, self.kContactSize)];
+        _scrollView.tag = 0;
+        
+        //添加好友
+//        _addButton = [[UIButton alloc] initWithFrame:CGRectMake(0, 0, self.kContactSize - 10, self.kContactSize - 10)];
+//        _addButton.accessibilityIdentifier = @"add_member";
+//        [_addButton setImage:[UIImage imageNamed:@"addF"] forState:UIControlStateNormal];
+//
+//        [_addButton addTarget:self action:@selector(addContact:) forControlEvents:UIControlEventTouchUpInside];
+        //删除好友
+        _deletleButton = [[UIButton alloc] initWithFrame:CGRectMake(0, 0, self.kContactSize - 10, self.kContactSize - 10)];
+        [_deletleButton setImage:[UIImage imageNamed:@"delF"] forState:UIControlStateNormal];
+        [_deletleButton addTarget:self action:@selector(deleteRoom) forControlEvents:UIControlEventTouchUpInside];
+        
+        _longPress = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(deleteContactBegin:)];
+        
+        _longPress.minimumPressDuration = 0.5;
+    }
+    
+    return _scrollView;
+}
+-(void)deleteContactBegin:(UIButton *)btn{
+    
+}
+
+//添加好友的点击事件
+- (void)addContact:(id)sender
+{   AddFViewController *vc = [AddFViewController new];
+    vc.chatroomId = self.chatroomId;
+    vc.roomMasterName = self.roomMasterName;
+    vc.roomType = self.roomType;
+    [self.navigationController pushViewController:vc animated:YES];
+}
+//删除好友的点击事件
+-(void)deleteRoom{
+    DeleteViewController *vc = [DeleteViewController new];
+    NSMutableArray *array1 = [self.dataSource copy];
+    vc.homeListModel = self.homeListModel;
+    vc.dataSource = array1;
+    vc.dic = self.dic;
+    vc.roomMasterName = self.roomMasterName;
+    vc.chatroomId = self.chatroomId;
+    vc.roomType = self.roomType;
+    [self.navigationController pushViewController:vc animated:YES];
+}
+
+#pragma mark - 刷新ScrollView
+- (void)refreshScrollView
+{
+     if ([UIScreen mainScreen].bounds.size.height<= 568.000000) {
+          self.kColOfRow  = 4;
+     }else{
+         self.kColOfRow  = 5;
+     }
+    NSString *usernameId = self.userModel.userid;
+    [self.scrollView.subviews makeObjectsPerformSelector:@selector(removeFromSuperview)];
+    [self.scrollView removeGestureRecognizer:_longPress];
+    [self.deletleButton removeFromSuperview];
+    
+    BOOL showAddButton = NO;
+    
+    if ([self.userModel.userid isEqualToString:self.peopleModel.userid]) {
+        [self.scrollView addGestureRecognizer:_longPress];
+        [self.scrollView addSubview:self.deletleButton];
+        showAddButton = YES;
+    }
+    else{
+        showAddButton = YES;
+    }
+    int tmp = ([self.dataSource count] + 1) % self.kColOfRow;
+    int row = (int)([self.dataSource count] + 1) / self.kColOfRow;
+    if (![self.homeListModel.userId isEqualToString:self.userModel.userid]) {
+        tmp = ([self.dataSource count]) % self.kColOfRow;
+        row = (int)([self.dataSource count]) / self.kColOfRow;
+    }
+
+    row += tmp == 0 ? 0 : 1;
+    self.scrollView.tag = row;
+    self.scrollView.frame = CGRectMake(10, 0, self.tableView.frame.size.width - 20, row * self.kContactSize);
+    self.scrollView.contentSize = CGSizeMake(self.scrollView.frame.size.width, row * self.kContactSize);
+    self.showAddButton = showAddButton;
+    int i = 0;
+    int j = 0;
+    BOOL isEnd = NO;
+    for (i = 0; i < row; i++) {
+        for (j = 0; j < self.kColOfRow; j++) {
+            NSInteger index = i * self.kColOfRow + j;
+            if (index < [self.dataSource count]) {
+                NSString *usernameId = [self.dataSource objectAtIndex:index];
+                ContactView *contactView = [[ContactView alloc] initWithFrame:CGRectMake(j * self.kContactSize, i * self.kContactSize, self.kContactSize, self.kContactSize)];
+                contactView.tag =  i * self.kColOfRow + j;
+                contactView.index = i * self.kColOfRow + j;
+                ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:usernameId]];
+             
+                contactView.label1.text = peopleModel.nickname;
+                if ([usernameId isEqualToString:@"admin"]) {
+                    contactView.remark = @"群主";
+                    [contactView.imageView setImage:[UIImage imageNamed:@"icon"]];
+                    [contactView setImage:[UIImage imageNamed:@"icon"]];
+                
+                }else{
+                    if ([peopleModel.userid isEqualToString:self.peopleModel.userid]) {
+                        contactView.remark = @"群主";
+                    }
+                    [contactView.imageView sd_setImageWithURL:[NSURL URLWithString:main_ImageURLWithDetail(peopleModel.avatarUrl)] placeholderImage:[UIImage imageNamed:@"defaoutUser"]];
+                }
+                
+//                UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(iconAction:)];
+//                [contactView addGestureRecognizer:tap];
+                [self.scrollView addSubview:contactView];
+            }
+            else{
+                if(showAddButton && index == self.dataSource.count)
+                {
+                    self.deletleButton.frame = CGRectMake(j * self.kContactSize + 5, i *self. kContactSize + 10, self.kContactSize - 10, self.kContactSize - 10);
+                    
+                }
+            }
+        }
+        if (isEnd) {
+            break;
+        }
+    }
+    
+    [self.tableView reloadData];
+    
+    
+}
+#pragma mark ScrollView加载事件
+-(void)scrollViewData{
+    [self ScrollViewLoadData];
+}
+-(void)ScrollViewLoadData{
+    NSLog(@"scrollView的长度%lu",(unsigned long)self.scrollView.subviews.count);
+    int index = 0;
+    for (ContactView *view1 in self.scrollView.subviews) {
+        if ([view1 isKindOfClass:[ContactView class]]) {
+            NSString *username = [self.dataSource objectAtIndex:index];
+            
+            
+            ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:username]];
+            [view1.imageView sd_setImageWithURL:[NSURL URLWithString:main_ImageURLWithDetail(peopleModel.avatarUrl)] placeholderImage:[UIImage imageNamed:@"defaoutUser"]];
+            view1.label1.text = peopleModel.nickname;
+            if ([peopleModel.userid isEqualToString:self.peopleModel.userid]) {
+                view1.remark = @"群主";
+            }
+            index += 1;
+        }
+    }
+}
+//点击头像的点击事件
+-(void)iconAction:(UITapGestureRecognizer *)tap{
+    NSString *username = self.userModel.userid;
+     NSString *username1 = [self.dataSource objectAtIndex:tap.view.tag];
+    
+    if ([username1 isEqualToString:username]) {
+//        PeopleInfoViewController1 *vc= [[PeopleInfoViewController1 alloc]init];
+//        vc.username = username;
+//        vc.isSelf = YES;
+//        [self.navigationController pushViewController:vc animated:YES];
+
+    }else{
+        
+    BOOL isFriend = NO;
+        for (NSString *str in self.contactsSource) {
+            if ([username1 isEqualToString:str]) {
+                isFriend = YES;
+//                PeopleInfoViewController1 *vc= [[PeopleInfoViewController1 alloc]init];
+//                vc.username = str;
+//                vc.isSelf = NO;
+//                [self.navigationController pushViewController:vc animated:YES];
+                break;
+            }
+        }
+        if (isFriend == NO) {
+//            PeopleInfoViewController *vc= [[PeopleInfoViewController alloc]init];
+//            vc.username = username1;
+//            [self.navigationController pushViewController:vc animated:YES];
+        }
+    }
+   
+}
+#pragma mark - Table view data source
+
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
+{
+    // Return the number of sections.
+    return 2;
+}
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
+{
+    if (section == 0) {
+        return 2;
+    }else{
+        return 4;
+    }
+    
+}
+
+
+- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    int row = (int)indexPath.row;
+    if (indexPath.section == 0) {
+        if (row == 0) {
+            return 50;
+        }else{
+            return self.scrollView.frame.size.height + 20;
+        }
+    }else{
+        if (row == 5) {
+            return 80;
+        }else {
+            return 50;
+        }
+  
+    }
+    return 0;
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    if (indexPath.section == 0) {
+        static NSString *CellIdentifier = @"Cell";
+        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+        
+        if (cell == nil) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:CellIdentifier];
+        }
+        cell.selectionStyle = UITableViewCellSelectionStyleNone;
+        if (indexPath.row == 0){
+            cell.textLabel.text = @"房间成员";
+            cell.textLabel.font = [UIFont systemFontOfSize:16];
+            cell.accessoryType = UITableViewCellAccessoryNone;
+            UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
+            line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
+            [cell addSubview:line1];
+            cell.detailTextLabel.text = [NSString stringWithFormat:@"%lu人",(unsigned long)self.chatGroup.occupantsCount];
+            return cell;
+        }else{
+            cell.selectionStyle = main_BGSelected_style;
+            [cell.contentView addSubview:self.scrollView];
+            cell.textLabel.text = @"";
+            cell.detailTextLabel.text = @"";
+            return  cell;
+        }
+    }else if (indexPath.section == 1){
+        static NSString *CellIdentifier = @"Cell";
+        
+        UITableViewCell *cell = [_tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+        
+        if (cell == nil) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:CellIdentifier];
+        }
+        cell.selectionStyle = UITableViewCellSelectionStyleNone;
+        
+        if(indexPath.row == 0){
+            cell.textLabel.text = @"房间名称";
+             cell.textLabel.font = [UIFont systemFontOfSize:16];
+            UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
+            line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
+            [cell addSubview:line1];
+            cell.detailTextLabel.text = self.titleName;
+            cell.accessoryType = UITableViewCellAccessoryNone;
+            return cell;
+        }  if(indexPath.row == 1){
+            cell.textLabel.text = @"房间号";
+              cell.textLabel.font = [UIFont systemFontOfSize:16];
+            UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width,1)];
+            line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
+            [cell addSubview:line1];
+            cell.detailTextLabel.text = _homeListModel.id;
+            cell.accessoryType = UITableViewCellAccessoryNone;
+            return cell;
+            
+        }else if (indexPath.row == 2){
+            cell.textLabel.text = @"玩法说明";
+              cell.textLabel.font = [UIFont systemFontOfSize:16];
+            UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
+            line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
+            [cell addSubview:line1];
+            
+            cell.detailTextLabel.text = @"";
+            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            return cell;
+        }
+        
+        WS(weakSelf)
+        if(indexPath.row == 3){
+            ExitCell *cell = [_tableView dequeueReusableCellWithIdentifier:@"ExitCell" forIndexPath:indexPath];
+            if(cell == nil){
+                cell = [[ExitCell alloc]initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"ExitCell"];
+            }
+            if (![self.userModel.userid isEqualToString:self.homeListModel.userId]) {
+                [cell.btn setTitle:@"退出群组" forState:UIControlStateNormal];
+            }else{
+                 [cell.btn setTitle:@"解散群组" forState:UIControlStateNormal];
+            }
+            cell.backCount = ^{
+                [weakSelf exitRoom];
+            };
+            cell.separatorInset = UIEdgeInsetsMake(0, 0, 0, 0);
+            cell.selectionStyle = main_BGSelected_style;
+            return cell;
+        }
+    }
+    return [[UITableViewCell alloc]init];
+    
+}
+
+#pragma mark - Table view delegate------选择方法--群公告等
+
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
+    if (indexPath.section == 0) {
+//        if (indexPath.row == 0) {
+//            RoomNoticeVC *changingController = [[RoomNoticeVC alloc] init];
+//
+//            changingController.homeListModel = _homeListModel;
+//
+//            changingController.addTime = self.addTime;
+//            changingController.roomMasterName = self.roomMasterNickName;
+//            changingController.roomHead = self.roomHead;
+//            changingController.chatroomId = self.chatroomId;
+//            changingController.titleName = self.titleName;
+//            changingController.LabelString = self.notices;
+//            changingController.roomName = self.roomMasterName;
+//            changingController.roomType = self.roomType;
+//            [self.navigationController pushViewController:changingController animated:YES];
+//        }
+    }else  if (indexPath.section == 1) {
+        if (indexPath.row == 2) {
+            //            http://192.168.1.183:8080/api/frontBase/user/howToPlay?type=1
+            NSString *urlStr = nil;
+            if ([_homeListModel.type isEqualToString:@"1"]) {
+                urlStr = [NSString stringWithFormat:@"%@%@?type=1",mainUrl_Base,@"/api/frontBase/user/howToPlay"];
+            }else{
+                urlStr = [NSString stringWithFormat:@"%@%@?type=2",mainUrl_Base,@"/api/frontBase/user/howToPlay"];
+            }
+            EQViewController *vc = [[EQViewController alloc]init];
+            vc.url = urlStr;
+            vc.navTitle = @"玩法说明";
+            [self.navigationController pushViewController: vc animated:YES];
+        }else if (indexPath.row == 3) {
+            
+//            if ( [_homeListModel.type isEqualToString:homeType_CL]) {
+//                ZCZCreateCLHomeController *vc = [ZCZCreateCLHomeController new];
+//                vc.homeListModel = _homeListModel;
+//                [self.navigationController pushViewController:vc animated:YES];
+//            }else{
+//                ZCZCreateJLHomeController *vc = [ZCZCreateJLHomeController new];
+//                vc.homeListModel = _homeListModel;
+//                [self.navigationController pushViewController:vc animated:YES];
+//            }
+            
+            //            SolitaireViewController *vc = [SolitaireViewController new];
+            //            vc.homeListModel = _homeListModel;
+            //            [self.navigationController pushViewController:vc animated:YES];
+        }else if (indexPath.row == 4){
+            //        GroupSettingViewController *settingController = [[GroupSettingViewController alloc] initWithGroup:_chatGroup];
+            //        [self.navigationController pushViewController:settingController animated:YES];
+        }
+    }
+}
+
+
+-(UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section{
+    if (section == 1) {
+        UIView *view1 = [[UIView alloc]initWithFrame:CGRectMake(0, 0, self.view.width, 20)];
+        view1.backgroundColor = [UIColor colorWithRed:235/255.0 green:240/255.0 blue:243/255.0 alpha:1.0];
+        return view1;
+    }else{
+        return [[UIView alloc]initWithFrame:CGRectZero];
+    }
+    
+}
+-(CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section{
+    if (section == 1) {
+        return 20;
+    }else{
+        return 0;
+    }
+}
+
+#pragma mark - 退出或者解散的方法
+-(void)exitRoom{
+
+    __weak typeof(self) weakself = self;
+    //退出房间
+    if (![self.userModel.userid isEqualToString:self.homeListModel.userId]) {
+              [self showHudInView:self.view hint:@"正在退出房间"];
+//        [MyAPI AppDelCustomerWithRoomId:self.chatroomId  WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+//            [weakself hideHud];
+//            NSDictionary *dic = (NSDictionary *)json;
+//            NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
+//            NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+//            NSLog(@"---------%@",dic);
+//            if ([result isEqualToString:@"0"]){
+//                   [weakself.navigationController popToRootViewControllerAnimated:NO];
+//            }else{
+//                [weakself hideHud];
+//                [MBProgressHUD showError:message];
+//            }
+//        } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
+//            [weakself hideHud];
+//            [MBProgressHUD showError:@"退出失败，请稍后重试"];
+//        }];
+        [MyAPI AppDelCustomerWithRoomId:self.chatroomId  WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+            DHResultModel * retmodel = [DHResultModel dh_setModelByData:json];
+            if (retmodel.retSuccess) {
+                [weakself.navigationController popToRootViewControllerAnimated:NO];
+            }else{
+                [SVProgressHUD showInfoWithStatus:retmodel.retMsg];
+            }
+        } WithFailure:^(NSError * _Nonnull error) {
+            [SVProgressHUD showErrorWithStatus:@"退出房间失败"];
+        }];
+    }else{
+        [self showHudInView:self.view hint:@"正在解散群租"];
+        //解散群租
+        [MyAPI AppDelAllCustomerWithRoomId:self.chatroomId  WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+            [weakself hideHud];
+            NSDictionary *dic = (NSDictionary *)json;
+            NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
+            NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+            NSLog(@"---------%@",dic);
+            if ([result isEqualToString:@"0"]){
+                [weakself.navigationController popToRootViewControllerAnimated:NO];
+            }else{
+                [weakself hideHud];
+                [MBProgressHUD showError:message];
+            }
+        } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
+            [weakself hideHud];
+            [MBProgressHUD showError:@"退出失败，请稍后重试"];
+        }];
+    }
+}
+
+#pragma mark - 改变房间消息是否可以推送
+-(void)changeHomeMsgIsEnablePush:(NSString *)status{
+    [self showHudInView:self.view hint:nil];
+    WS(weakSelf)
+    [MyAPI AppChangeHomeMsgIsEnablePushWithHuanxinGroupId:_homeListModel.huanxinGroupId withStatus:status WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+  
+        NSDictionary *dic = (NSDictionary *)json;
+        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
+        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        NSLog(@"---------%@",dic);
+        
+        if ([result isEqualToString:@"0"]){
+            
+            
+      
+
+            
+            
+//            if ( [weakSelf.homeListModel.msgStatus isEqualToString:@"0"]) {
+//                weakSelf.homeListModel.msgStatus = @"1";
+//            }else{
+//                weakSelf.homeListModel.msgStatus = @"0";
+//            }
+            
+            
+            [MyTool saveHomeMsg:weakSelf.homeListModel AndHomeId:weakSelf.homeListModel.huanxinGroupId];
+            
+            //保存存在本地的屏蔽群消息的信息
+//            if ([weakSelf.homeListModel.msgStatus isEqualToString:@"0"]) {
+//                NSMutableArray *homeIdArr = [NSMutableArray arrayWithArray:[MyTool getAddHomeMessageIsEnable]];
+//                NSString *homeId = weakSelf.homeListModel.huanxinGroupId;
+//                [homeIdArr addObject:homeId];
+//
+//                [MyTool saveAddHomeMessageIsEnableData:homeIdArr];
+//            }else{
+//
+//                NSMutableArray *homeIdArr = [NSMutableArray arrayWithArray:[MyTool getAddHomeMessageIsEnable]];
+//
+//
+//                int index = 0;
+//                for (int i = 0; i<homeIdArr.count; i++) {
+//                    NSString *homeId = homeIdArr[i];
+//                    if ([weakSelf.homeListModel.huanxinGroupId isEqualToString:homeId]) {
+//                        index = i;
+//                        break;
+//                    }
+//                }
+//                [homeIdArr removeObjectAtIndex:index];
+//                [MyTool saveAddHomeMessageIsEnableData:homeIdArr];
+//            }
+            NSMutableArray *homeIdArr = [NSMutableArray arrayWithArray:[MyTool getAddHomeMessageIsEnable]];
+            
+            
+            int index = 0;
+            for (int i = 0; i<homeIdArr.count; i++) {
+                NSString *homeId = homeIdArr[i];
+                if ([weakSelf.homeListModel.huanxinGroupId isEqualToString:homeId]) {
+                    index = i;
+                    break;
+                }
+            }
+            [homeIdArr removeObjectAtIndex:index];
+            [MyTool saveAddHomeMessageIsEnableData:homeIdArr];
+            
+            if (_pushSwitch.isOn == _group.isPushNotificationEnabled) {
+                [weakSelf enablePush:!_pushSwitch.isOn];
+            }
+            [weakSelf hideHud];
+        }else{
+            [weakSelf hideHud];
+            [MBProgressHUD showError:message];
+            
+        }
+    } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
+        [weakSelf hideHud];
+        [MBProgressHUD showError:@"退出失败，请稍后重试"];
+    }];
+}
+
+
+#pragma mark - UM分享页面
+-(void)showShareView{
+    
+    
+    _shareModel = [ZCZShareModel new];
+    _shareModel.title = @"爱信红包";
+    _shareModel.desc = [NSString stringWithFormat:@"房间:%@,房间号:%@,欢迎加入!",_homeListModel.name,_homeListModel.id];
+    _shareModel.thumbs = nil;
+    
+    //客户要求必须是域名
+    _shareModel.shareUrl = [NSString stringWithFormat:@"http://www.koio4.cn/weiliao/api/frontBase/userShare/scheme?roomId=%@",_homeListModel.id];
+    
+    
+    [UMSocialUIManager setPreDefinePlatforms:@[@(UMSocialPlatformType_WechatSession),@(UMSocialPlatformType_WechatTimeLine)]];
+    
+    
+    [UMSocialUIManager showShareMenuViewInWindowWithPlatformSelectionBlock:^(UMSocialPlatformType platformType, NSDictionary *userInfo) {
+        
+        
+        NSLog(@"%@",userInfo);
+        
+        
+        [self shareWebPageToPlatformType:platformType];
+        
+    }];
+    
+}
+
+- (void)shareWebPageToPlatformType:(UMSocialPlatformType)platformType
+{
+    if (_shareModel) {
+        //创建分享消息对象
+        UMSocialMessageObject *messageObject = [UMSocialMessageObject messageObject];
+        
+        
+        NSString* thumbURL =  _shareModel.thumbs;
+        
+        if (![thumbURL containsString:@"http"]) {
+            thumbURL = main_ImageURLWithDetail(thumbURL);
+        }
+        UIImage *shareImage = nil;
+        if ([MyTool isNULL:_shareModel.thumbs]) {
+            shareImage = [UIImage imageNamed:@"icon"];
+        }else{
+            shareImage = [UIImage imageWithData:[NSData dataWithContentsOfURL:[NSURL URLWithString:thumbURL]]];
+        }
+        
+        UMShareWebpageObject *shareObject = [UMShareWebpageObject shareObjectWithTitle:_shareModel.title descr:_shareModel.desc thumImage:shareImage];
+        //设置网页地址
+        shareObject.webpageUrl = _shareModel.shareUrl;
+        
+        //分享消息对象设置分享内容对象
+        messageObject.shareObject = shareObject;
+        
+        //调用分享接口
+        [[UMSocialManager defaultManager] shareToPlatform:platformType messageObject:messageObject currentViewController:self completion:^(id data, NSError *error) {
+            if (error) {
+                UMSocialLogInfo(@"************Share fail with error %@*********",error);
+            }else{
+                if ([data isKindOfClass:[UMSocialShareResponse class]]) {
+                    UMSocialShareResponse *resp = data;
+                    //分享结果消息
+                    UMSocialLogInfo(@"response message is %@",resp.message);
+                    //第三方原始返回的数据
+                    UMSocialLogInfo(@"response originalResponse data is %@",resp.originalResponse);
+                    
+                }else{
+                    UMSocialLogInfo(@"response data is %@",data);
+                }
+            }
+            //                [self showPrompt:error.domain];
+        }];
+        
+    }
+    
+    //    }
+}
+
+
+@end
