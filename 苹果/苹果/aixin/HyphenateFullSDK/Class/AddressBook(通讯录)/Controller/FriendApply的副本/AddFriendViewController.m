@@ -224,8 +224,7 @@
 }
 
 -(void)searchMethod{
-    
-    
+    [self searchAction];
 }
 
 - (void)didReceiveMemoryWarning
@@ -365,6 +364,12 @@
 - (void)searchAction
 {
     [_textField resignFirstResponder];
+    NSString *keyword = [_textField.text stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    if (keyword.length == 0) {
+        [MBProgressHUD showError:@"请输入账号/手机号"];
+        return;
+    }
+    _textField.text = keyword;
     [self loadData];
     
 }
