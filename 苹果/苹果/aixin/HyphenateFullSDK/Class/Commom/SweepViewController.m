@@ -10,9 +10,9 @@
 #import "PersonalDetailsViewController.h"
 #import "MyAPI.h"
 #import "ChatViewController2.h"
-#import "SGQRCodeAlbumManager.h"
+#import "ZXingWrapper.h"
 
-@interface SweepViewController () <SGQRCodeAlbumManagerDelegate>
+@interface SweepViewController () <UIImagePickerControllerDelegate, UINavigationControllerDelegate>
 @property (nonatomic, strong) UIButton *cwAlbumButton;
 @property (nonatomic, assign) BOOL cwQRHandled;
 @end
@@ -173,20 +173,95 @@
 
 - (void)cw_chooseFromAlbum
 {
-    [SGQRCodeAlbumManager sharedManager].delegate = self;
-    [[SGQRCodeAlbumManager sharedManager] SG_readQRCodeFromAlbumWithCurrentController:self];
+    // 直接使用系统相册选择器，避免 PHPhotoLibrary 权限为“受限”时无法弹出
+    UIImagePickerController *picker = [[UIImagePickerController alloc] init];
+    picker.sourceType = UIImagePickerControllerSourceTypePhotoLibrary;
+    picker.allowsEditing = NO;
+    picker.delegate = self;
+    [self presentViewController:picker animated:YES completion:nil];
 }
 
-#pragma mark - SGQRCodeAlbumManagerDelegate
+#pragma mark - UIImagePickerControllerDelegate
 
-- (void)QRCodeAlbumManagerDidCancelWithImagePickerController:(SGQRCodeAlbumManager *)albumManager
+- (void)imagePickerControllerDidCancel:(UIImagePickerController *)picker
 {
-    [self cw_resumeScanning];
+    [picker dismissViewControllerAnimated:YES completion:^{
+        [self cw_resumeScanning];
+    }];
 }
 
-- (void)QRCodeAlbumManager:(SGQRCodeAlbumManager *)albumManager didFinishPickingMediaWithResult:(NSString *)result
+- (void)imagePickerController:(UIImagePickerController *)picker didFinishPickingMediaWithInfo:(NSDictionary<NSString *, id> *)info
 {
+    UIImage *image = info[UIImagePickerControllerOriginalImage];
+    [picker dismissViewControllerAnimated:YES completion:^{
+        [self cw_decodeQRFromImage:image];
+    }];
+}
+
+#pragma mark - 相册图片识别
+
+- (void)cw_decodeQRFromImage:(UIImage *)image
+{
+    if (image == nil) {
+        [self cw_resumeScanning];
+        [SVProgressHUD showInfoWithStatus:@"未选择图片"];
+        return;
+    }
+    // 先用 ZXing 识别，整屏截图、带白边/圆角的群二维码更稳
+    __block NSString *result = nil;
+    [ZXingWrapper recognizeImage:image block:^(ZXBarcodeFormat barcodeFormat, NSString *str) {
+        if (str.length > 0) {
+            result = str;
+        }
+    }];
+    if (result.length == 0) {
+        result = [self cw_cidDetectorResultFromImage:image];
+    }
+    if (result.length == 0) {
+        result = [self cw_cidDetectorResultFromImage:[self cw_scaleImage:image maxSide:1400.0f]];
+    }
+    if (result.length == 0) {
+        [self cw_resumeScanning];
+        [SVProgressHUD showInfoWithStatus:@"未识别到二维码，请重新选择清晰的图片"];
+        return;
+    }
+    NSLog(@"cw album qr result=%@", result);
     [self cw_handleQRString:result];
+}
+
+- (NSString *)cw_cidDetectorResultFromImage:(UIImage *)image
+{
+    if (image == nil || image.CGImage == nil) {
+        return nil;
+    }
+    CIDetector *detector = [CIDetector detectorOfType:CIDetectorTypeQRCode context:nil options:@{CIDetectorAccuracy: CIDetectorAccuracyHigh}];
+    NSArray *features = [detector featuresInImage:[CIImage imageWithCGImage:image.CGImage]];
+    for (id obj in features) {
+        if ([obj isKindOfClass:[CIQRCodeFeature class]]) {
+            CIQRCodeFeature *feature = (CIQRCodeFeature *)obj;
+            if (feature.messageString.length > 0) {
+                return feature.messageString;
+            }
+        }
+    }
+    return nil;
+}
+
+- (UIImage *)cw_scaleImage:(UIImage *)image maxSide:(CGFloat)maxSide
+{
+    CGFloat w = image.size.width;
+    CGFloat h = image.size.height;
+    CGFloat max = MAX(w, h);
+    if (max <= maxSide || max <= 0) {
+        return image;
+    }
+    CGFloat scale = maxSide / max;
+    CGSize size = CGSizeMake(w * scale, h * scale);
+    UIGraphicsBeginImageContextWithOptions(size, NO, 1.0f);
+    [image drawInRect:CGRectMake(0, 0, size.width, size.height)];
+    UIImage *newImage = UIGraphicsGetImageFromCurrentImageContext();
+    UIGraphicsEndImageContext();
+    return newImage;
 }
 
 - (void)cw_resumeScanning
@@ -212,7 +287,14 @@
     [timer invalidate];
     timer = nil;
 
-    NSDictionary *dict = [MyTool dictionaryWithJsonString:[DH_EncryptAndDecrypt decryptWithContent:stringValue key:AppAesKey]];
+    NSString *trimmed = [stringValue stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    NSString *decrypted = [DH_EncryptAndDecrypt decryptWithContent:trimmed key:AppAesKey];
+    NSDictionary *dict = [MyTool dictionaryWithJsonString:decrypted];
+    if (![dict isKindOfClass:[NSDictionary class]] || dict.count == 0) {
+        // 兼容直接以明文 JSON 生成的二维码
+        dict = [MyTool dictionaryWithJsonString:trimmed];
+    }
+    NSLog(@"cw qr raw=%@ decrypted=%@ dict=%@", trimmed, decrypted, dict);
     if (![dict isKindOfClass:[NSDictionary class]] || dict.count == 0) {
         self.cwQRHandled = NO;
         [self cw_resumeScanning];
