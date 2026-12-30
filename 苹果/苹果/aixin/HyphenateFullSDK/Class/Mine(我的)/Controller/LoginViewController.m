@@ -270,7 +270,6 @@
                     //设置自动登陆
                     [[EMClient sharedClient].options setIsAutoLogin:YES];
                     [MBProgressHUD showSuccess:@"登录成功" toView:weakself.view];
-                    [weakself.navigationController popViewControllerAnimated:YES];
                     //切换到主界面
                     [[ApplyViewController shareController] loadDataSourceFromLocalDB];
                     MainViewController *mainController = [[MainViewController alloc] init];

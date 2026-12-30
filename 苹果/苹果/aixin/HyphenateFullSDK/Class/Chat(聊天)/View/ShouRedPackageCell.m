@@ -18,6 +18,11 @@ static CGFloat cw_contentSizeScale(void)
     return 1.0f;
 }
 
+@interface ShouRedPackageCell ()
+@property (nonatomic, strong) UIView *cwDimView;
+@property (nonatomic, assign) BOOL cwOpened;
+@end
+
 @implementation ShouRedPackageCell
 @synthesize bubbleView = _bubbleView;
 - (void)awakeFromNib {
@@ -65,11 +70,11 @@ static CGFloat cw_contentSizeScale(void)
     }];
     
     if ([dict[@"type"] isKindOfClass:[NSNull class]]) {
-        self.redPackage.image=[UIImage imageNamed:@"hongbao_ylqy"];
+        [self cw_setRedPacketOpened:YES];
     }
     else
     {
-        self.redPackage.image=[UIImage imageNamed:@"hongbao_ylqy"];
+        [self cw_setRedPacketOpened:YES];
     }
 }
 
@@ -85,21 +90,21 @@ static CGFloat cw_contentSizeScale(void)
     
     if ([dict[@"type"] isKindOfClass:[NSNull class]]) {
         if (![MyTool isObjectNULL:dict[@"isclick"]]) {
-            self.redPackage.image=[UIImage imageNamed:@"hongbao_ylqy"];
+            [self cw_setRedPacketOpened:YES];
         }
         else
         {
-            self.redPackage.image=[UIImage imageNamed:@"hongbao_wlq"];
+            [self cw_setRedPacketOpened:NO];
         }
     }
     else
     {
         if (![MyTool isObjectNULL:dict[@"isclick"]]) {
             
-            self.redPackage.image=[UIImage imageNamed:@"hongbao_ylqy"];
+            [self cw_setRedPacketOpened:YES];
             
         }else{
-            self.redPackage.image=[UIImage imageNamed:@"hongbao_wlq"];
+            [self cw_setRedPacketOpened:NO];
         }
     }
 }
@@ -113,7 +118,7 @@ static CGFloat cw_contentSizeScale(void)
     CGFloat avatarSize = 40.0f;
     CGFloat gap = 8.0f;
     CGFloat maxBubbleW = width - padding * 2.0f - avatarSize - gap;
-    CGFloat bubbleW = MIN(MAX(255.0f * width / 390.0f * cw_contentSizeScale(), 180.0f), maxBubbleW);
+    CGFloat bubbleW = MIN(MAX(230.0f * width / 390.0f * cw_contentSizeScale(), 170.0f), maxBubbleW);
     CGFloat bubbleH = bubbleW * 85.0f / 255.0f;
     return ceilf(24.0f + bubbleH + 10.0f);
 }
@@ -131,7 +136,7 @@ static CGFloat cw_contentSizeScale(void)
     CGFloat gap = 8.0f;
     CGFloat bubbleX = padding + avatarSize + gap;
     CGFloat maxBubbleW = width - padding * 2.0f - avatarSize - gap;
-    CGFloat bubbleW = MIN(MAX(255.0f * width / 390.0f * cw_contentSizeScale(), 180.0f), maxBubbleW);
+    CGFloat bubbleW = MIN(MAX(230.0f * width / 390.0f * cw_contentSizeScale(), 170.0f), maxBubbleW);
     CGFloat bubbleH = bubbleW * 85.0f / 255.0f;
     CGFloat s = bubbleW / 255.0f;
     CGFloat bubbleY = 24.0f;
@@ -151,17 +156,18 @@ static CGFloat cw_contentSizeScale(void)
     self.nameLabel.numberOfLines = 1;
 
     self.redPackage.frame = CGRectMake(bubbleX, bubbleY, bubbleW, bubbleH);
+    self.cwDimView.frame = self.redPackage.bounds;
     self.redPackage.contentMode = UIViewContentModeScaleToFill;
     self.redPackage.backgroundColor = [UIColor clearColor];
 
     self.cellContentLb.frame = CGRectMake(bubbleX + 10.0f * s, bubbleY + 7.0f * s, bubbleW - 70.0f * s, 52.0f * s);
-    self.cellContentLb.font = [UIFont boldSystemFontOfSize:MIN(MAX(18.0f * s, 14.0f), 28.0f)];
+    self.cellContentLb.font = [UIFont boldSystemFontOfSize:MIN(MAX(20.0f * s, 15.0f), 30.0f)];
     self.cellContentLb.minimumScaleFactor = 0.7f;
     self.cellContentLb.adjustsFontSizeToFitWidth = YES;
     self.cellContentLb.textColor = [UIColor whiteColor];
     self.cellContentLb.numberOfLines = 2;
     self.cellContentLb.lineBreakMode = NSLineBreakByTruncatingTail;
-    self.cellContentLb.textAlignment = NSTextAlignmentLeft;
+    self.cellContentLb.textAlignment = NSTextAlignmentCenter;
     self.cellContentLb.backgroundColor = [UIColor clearColor];
 
     self.cellSubContentLb.frame = CGRectMake(bubbleX + 11.0f * s, bubbleY + 38.0f * s, bubbleW - 22.0f * s, 16.0f * s);
@@ -178,6 +184,20 @@ static CGFloat cw_contentSizeScale(void)
     self.cellPromptLb.textColor = [UIColor colorWithWhite:0.33f alpha:1.0f];
     self.cellPromptLb.textAlignment = NSTextAlignmentLeft;
     self.cellPromptLb.lineBreakMode = NSLineBreakByTruncatingTail;
+}
+
+- (void)cw_setRedPacketOpened:(BOOL)opened
+{
+    self.cwOpened = opened;
+    self.redPackage.image = [UIImage imageNamed:@"hongbao_wlq"];
+    if (self.cwDimView == nil) {
+        self.cwDimView = [[UIView alloc] initWithFrame:self.redPackage.bounds];
+        self.cwDimView.backgroundColor = [UIColor colorWithWhite:0.0f alpha:0.38f];
+        self.cwDimView.userInteractionEnabled = NO;
+        [self.redPackage addSubview:self.cwDimView];
+    }
+    self.cwDimView.frame = self.redPackage.bounds;
+    self.cwDimView.hidden = !opened;
 }
 
 - (void)layoutSubviews

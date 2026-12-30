@@ -30,5 +30,6 @@
 @property (strong, nonatomic) EaseBubbleView *bubbleView;
 @property (nonatomic,strong)NSIndexPath *indexPath;
 -(void)fuzhi:(id<IMessageModel>)model WithIndexPath:(NSIndexPath *)indexPath;
+- (void)cw_setRedPacketOpened:(BOOL)opened;
 + (CGFloat)cw_heightForWidth:(CGFloat)width;
 @end

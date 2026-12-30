@@ -467,6 +467,9 @@
 
 #pragma mark - 查询一组昵称
 +(NSURLSessionDataTask*)AppgetNickNamesWithNames:(NSString *)names WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE{
+    if ([MyTool isObjectNULL:names]) {
+        return nil;
+    }
     NSMutableDictionary *params = [[NSMutableDictionary alloc]initWithObjectsAndKeys:names,@"ids",nil];
     
     NSLog(@"---%@",params);

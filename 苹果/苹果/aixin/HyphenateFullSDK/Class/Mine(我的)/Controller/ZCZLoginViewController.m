@@ -101,7 +101,6 @@
                         //自动登陆默认是关闭的
                         //设置自动登陆
                         [[EMClient sharedClient].options setIsAutoLogin:YES];
-                        [weakself.navigationController popViewControllerAnimated:YES];
                         //切换到主界面
                         [[ApplyViewController shareController] loadDataSourceFromLocalDB];
                         MainViewController *mainController = [[MainViewController alloc] init];

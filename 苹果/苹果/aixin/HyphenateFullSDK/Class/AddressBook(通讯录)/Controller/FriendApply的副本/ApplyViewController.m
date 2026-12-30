@@ -330,6 +330,9 @@ static ApplyViewController *controller = nil;
 }
 
 -(void)loadData{
+    if (self.nickArray.count == 0) {
+        return;
+    }
     NSString *ids = nil;
     for (int i = 0; i<self.nickArray.count; i++) {
         

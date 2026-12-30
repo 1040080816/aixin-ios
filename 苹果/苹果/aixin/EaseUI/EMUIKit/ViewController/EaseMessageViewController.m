@@ -1585,10 +1585,10 @@
                 
                 if (![MyTool isObjectNULL:redModel.isclick]) {
                     
-                    sendCell.redPackage.image=[UIImage imageNamed:@"hongbao_ylqy"];
+                    [sendCell cw_setRedPacketOpened:YES];
                     
                 }else{
-                    sendCell.redPackage.image=[UIImage imageNamed:@"hongbao_wlq"];
+                    [sendCell cw_setRedPacketOpened:NO];
                 }
                 
                 [sendCell.iconImage sd_setImageWithURL:[NSURL URLWithString:main_ImageURLWithDetail(redModel.headImg)] placeholderImage:[UIImage imageNamed:@"defaoutUser"]];
@@ -1687,10 +1687,10 @@
                 
                 if (![MyTool isObjectNULL:redModel.isclick]) {
                     
-                    sendCell.redPackage.image=[UIImage imageNamed:@"whongbao_ylqy"];
+                    [sendCell cw_setRedPacketOpened:YES];
                     
                 }else{
-                    sendCell.redPackage.image=[UIImage imageNamed:@"hongbao_wlqzy"];
+                    [sendCell cw_setRedPacketOpened:NO];
                 }
                 
                 sendCell.selectionStyle = UITableViewCellSelectionStyleNone;
