@@ -161,10 +161,10 @@ static CGFloat cw_contentSizeScale(void)
 
     self.cellContentLb.frame = CGRectMake(bubbleX + 60.0f * s, bubbleY + 7.0f * s, bubbleW - 70.0f * s, 52.0f * s);
     self.cellContentLb.font = [UIFont boldSystemFontOfSize:MIN(MAX(28.0f * s, 20.0f), 44.0f)];
-    self.cellContentLb.minimumScaleFactor = 0.7f;
+    self.cellContentLb.minimumScaleFactor = 0.5f;
     self.cellContentLb.adjustsFontSizeToFitWidth = YES;
     self.cellContentLb.textColor = [UIColor whiteColor];
-    self.cellContentLb.numberOfLines = 2;
+    self.cellContentLb.numberOfLines = 1;
     self.cellContentLb.lineBreakMode = NSLineBreakByTruncatingTail;
     self.cellContentLb.textAlignment = NSTextAlignmentCenter;
     self.cellContentLb.backgroundColor = [UIColor clearColor];
