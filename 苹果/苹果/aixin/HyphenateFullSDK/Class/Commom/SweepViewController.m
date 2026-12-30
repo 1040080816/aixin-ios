@@ -80,11 +80,18 @@
 
 - (void)setupCamera
 {
-    // Device
+    AVAuthorizationStatus status = [AVCaptureDevice authorizationStatusForMediaType:AVMediaTypeVideo];
+    if (status == AVAuthorizationStatusDenied || status == AVAuthorizationStatusRestricted) { [SVProgressHUD showInfoWithStatus:@请在系统设置中允许相机权限]; return; }
+    if (status == AVAuthorizationStatusNotDetermined) {
+        __weak typeof(self) weakSelf = self;
+        [AVCaptureDevice requestAccessForMediaType:AVMediaTypeVideo completionHandler:^(BOOL granted) { dispatch_async(dispatch_get_main_queue(), ^{ if (granted) [weakSelf setupCamera]; else [SVProgressHUD showInfoWithStatus:@请允许相机权限后扫码]; }); }];
+        return;
+    }
     _device = [AVCaptureDevice defaultDeviceWithMediaType:AVMediaTypeVideo];
-    
-    // Input
-    _input = [AVCaptureDeviceInput deviceInputWithDevice:self.device error:nil];
+    if (!_device) { [SVProgressHUD showErrorWithStatus:@当前设备无法使用相机]; return; }
+    NSError *cameraError = nil;
+    _input = [AVCaptureDeviceInput deviceInputWithDevice:self.device error:&cameraError];
+    if (!_input || cameraError) { [SVProgressHUD showErrorWithStatus:@相机启动失败]; return; }
     
     // Output
     _output = [[AVCaptureMetadataOutput alloc]init];
