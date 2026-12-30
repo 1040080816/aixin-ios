@@ -179,8 +179,9 @@ static CGFloat cw_contentSizeScale(void)
 
     self.cellPromptLb.frame = CGRectMake(bubbleX + 12.0f * s, bubbleY + 63.0f * s, bubbleW - 24.0f * s, 22.0f * s);
     self.cellPromptLb.font = [UIFont systemFontOfSize:MIN(MAX(18.0f * s, 13.0f), 26.0f)];
-    self.cellPromptLb.minimumScaleFactor = 0.75f;
+    self.cellPromptLb.minimumScaleFactor = 0.5f;
     self.cellPromptLb.adjustsFontSizeToFitWidth = YES;
+    self.cellPromptLb.numberOfLines = 1;
     self.cellPromptLb.textColor = [UIColor colorWithWhite:0.33f alpha:1.0f];
     self.cellPromptLb.textAlignment = NSTextAlignmentCenter;
     self.cellPromptLb.lineBreakMode = NSLineBreakByTruncatingTail;

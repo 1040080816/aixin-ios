@@ -408,9 +408,9 @@
     
     [self.view addSubview:self.gragView];
     [self.gragView addSubview:self.redPackageView];
-    CGFloat rpWidth = SWidth * 0.88f;
+    CGFloat rpWidth = SWidth * 0.76f;
     CGFloat rpHeight = rpWidth * 868.0f / 650.0f;
-    CGFloat rpMaxHeight = SHeight - 160.0f;
+    CGFloat rpMaxHeight = SHeight * 0.62f;
     if (rpHeight > rpMaxHeight) {
         rpHeight = rpMaxHeight;
         rpWidth = rpHeight * 650.0f / 868.0f;
