@@ -14,6 +14,7 @@
 #import "ChineseString.h"
 #import "pinyin.h"
 #import "CWKEFUViewController.h"
+#import "ApplyViewController.h"
 
 @interface CWTXLViewController ()<UITableViewDelegate,UITableViewDataSource,UITextFieldDelegate>
 {
@@ -47,9 +48,9 @@
     
     _nameArr=[NSMutableArray array];
     
-    _titleArr=[NSMutableArray arrayWithObjects:@"我的上级",@"群主",@"人工充值客服",@"游戏问题客服",nil];
+    _titleArr=[NSMutableArray arrayWithObjects:@"申请与通知",@"我的上级",@"群主",@"人工充值客服",@"游戏问题客服",nil];
     
-    _imageArr=[NSMutableArray arrayWithObjects:@"wodeshangji",@"qunzhu",@"rengongcz",@"youxiwenti",nil];
+    _imageArr=[NSMutableArray arrayWithObjects:@"tongxunl",@"wodeshangji",@"qunzhu",@"rengongcz",@"youxiwenti",nil];
         
     self.view.backgroundColor=DH_Color_UIColorFromRGB(0xF7F7F7);
     [self createView];
@@ -453,17 +454,21 @@
 {
     if (indexPath.section==0) {
         if (indexPath.row==0) {
+            ApplyViewController *vc = [ApplyViewController shareController];
+            [self.navigationController pushViewController:vc animated:YES];
+        }
+        else if (indexPath.row==1) {
             CWKEFUViewController* kefu=[[CWKEFUViewController alloc] init];
             kefu.title=@"我的上级";
             [self.navigationController pushViewController:kefu animated:YES];
         }
-        else if (indexPath.row==1)
+        else if (indexPath.row==2)
         {
             CWKEFUViewController* kefu=[[CWKEFUViewController alloc] init];
             kefu.title=@"群主";
             [self.navigationController pushViewController:kefu animated:YES];
         }
-        else if (indexPath.row==2)
+        else if (indexPath.row==3)
         {
             CWKEFUViewController* kefu=[[CWKEFUViewController alloc] init];
             kefu.title=@"人工充值客服";
