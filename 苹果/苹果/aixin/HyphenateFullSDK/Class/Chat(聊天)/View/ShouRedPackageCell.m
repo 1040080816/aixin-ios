@@ -8,6 +8,16 @@
 
 #import "ShouRedPackageCell.h"
 
+
+static CGFloat cw_contentSizeScale(void)
+{
+    if (@available(iOS 11.0, *)) {
+        CGFloat scaled = [[UIFontMetrics defaultMetrics] scaledValueForValue:17.0f];
+        return MIN(MAX(scaled / 17.0f, 0.85f), 1.5f);
+    }
+    return 1.0f;
+}
+
 @implementation ShouRedPackageCell
 @synthesize bubbleView = _bubbleView;
 - (void)awakeFromNib {
@@ -103,7 +113,7 @@
     CGFloat avatarSize = 40.0f;
     CGFloat gap = 8.0f;
     CGFloat maxBubbleW = width - padding * 2.0f - avatarSize - gap;
-    CGFloat bubbleW = MIN(MAX(255.0f * width / 390.0f, 180.0f), maxBubbleW);
+    CGFloat bubbleW = MIN(MAX(255.0f * width / 390.0f * cw_contentSizeScale(), 180.0f), maxBubbleW);
     CGFloat bubbleH = bubbleW * 85.0f / 255.0f;
     return ceilf(24.0f + bubbleH + 10.0f);
 }
@@ -121,7 +131,7 @@
     CGFloat gap = 8.0f;
     CGFloat bubbleX = padding + avatarSize + gap;
     CGFloat maxBubbleW = width - padding * 2.0f - avatarSize - gap;
-    CGFloat bubbleW = MIN(MAX(255.0f * width / 390.0f, 180.0f), maxBubbleW);
+    CGFloat bubbleW = MIN(MAX(255.0f * width / 390.0f * cw_contentSizeScale(), 180.0f), maxBubbleW);
     CGFloat bubbleH = bubbleW * 85.0f / 255.0f;
     CGFloat s = bubbleW / 255.0f;
     CGFloat bubbleY = 24.0f;
@@ -133,7 +143,7 @@
     self.iconImage.backgroundColor = [UIColor clearColor];
 
     self.nameLabel.frame = CGRectMake(bubbleX, 4.0f, bubbleW, 18.0f);
-    self.nameLabel.font = [UIFont systemFontOfSize:MIN(MAX(13.0f * s, 11.0f), 17.0f)];
+    self.nameLabel.font = [UIFont systemFontOfSize:MIN(MAX(13.0f * s, 11.0f), 18.0f)];
     self.nameLabel.textColor = [UIColor colorWithWhite:0.45f alpha:1.0f];
     self.nameLabel.backgroundColor = [UIColor clearColor];
     self.nameLabel.textAlignment = NSTextAlignmentLeft;
@@ -144,25 +154,25 @@
     self.redPackage.contentMode = UIViewContentModeScaleToFill;
     self.redPackage.backgroundColor = [UIColor clearColor];
 
-    self.cellContentLb.frame = CGRectMake(bubbleX + 12.0f * s, bubbleY + 7.0f * s, bubbleW - 24.0f * s, 52.0f * s);
-    self.cellContentLb.font = [UIFont boldSystemFontOfSize:MIN(MAX(18.0f * s, 14.0f), 24.0f)];
+    self.cellContentLb.frame = CGRectMake(bubbleX + 10.0f * s, bubbleY + 7.0f * s, bubbleW - 70.0f * s, 52.0f * s);
+    self.cellContentLb.font = [UIFont boldSystemFontOfSize:MIN(MAX(18.0f * s, 14.0f), 28.0f)];
     self.cellContentLb.minimumScaleFactor = 0.7f;
     self.cellContentLb.adjustsFontSizeToFitWidth = YES;
     self.cellContentLb.textColor = [UIColor whiteColor];
     self.cellContentLb.numberOfLines = 2;
     self.cellContentLb.lineBreakMode = NSLineBreakByTruncatingTail;
-    self.cellContentLb.textAlignment = NSTextAlignmentCenter;
+    self.cellContentLb.textAlignment = NSTextAlignmentLeft;
     self.cellContentLb.backgroundColor = [UIColor clearColor];
 
     self.cellSubContentLb.frame = CGRectMake(bubbleX + 11.0f * s, bubbleY + 38.0f * s, bubbleW - 22.0f * s, 16.0f * s);
-    self.cellSubContentLb.font = [UIFont systemFontOfSize:MIN(MAX(14.0f * s, 11.0f), 18.0f)];
+    self.cellSubContentLb.font = [UIFont systemFontOfSize:MIN(MAX(14.0f * s, 11.0f), 20.0f)];
     self.cellSubContentLb.minimumScaleFactor = 0.7f;
     self.cellSubContentLb.adjustsFontSizeToFitWidth = YES;
     self.cellSubContentLb.textColor = [UIColor whiteColor];
     self.cellSubContentLb.textAlignment = NSTextAlignmentLeft;
 
     self.cellPromptLb.frame = CGRectMake(bubbleX + 11.0f * s, bubbleY + bubbleH - 21.0f * s, bubbleW - 22.0f * s, 17.0f * s);
-    self.cellPromptLb.font = [UIFont systemFontOfSize:MIN(MAX(14.0f * s, 11.0f), 18.0f)];
+    self.cellPromptLb.font = [UIFont systemFontOfSize:MIN(MAX(14.0f * s, 11.0f), 20.0f)];
     self.cellPromptLb.minimumScaleFactor = 0.75f;
     self.cellPromptLb.adjustsFontSizeToFitWidth = YES;
     self.cellPromptLb.textColor = [UIColor colorWithWhite:0.33f alpha:1.0f];

@@ -177,6 +177,7 @@
     [[NSNotificationCenter defaultCenter]addObserver:self selector:@selector(getRoomMasterValue:) name:@"roomMaster" object:nil];
     [[NSNotificationCenter defaultCenter]addObserver:self selector:@selector(kefu:) name:@"kefu" object:nil];
     [[NSNotificationCenter defaultCenter]addObserver:self selector:@selector(turnMoney:) name:@"turn" object:nil];
+    [[NSNotificationCenter defaultCenter]addObserver:self selector:@selector(cw_contentSizeCategoryDidChange:) name:UIContentSizeCategoryDidChangeNotification object:nil];
     // Do any additional setup after loading the view.
     self.view.backgroundColor = [UIColor colorWithRed:248 / 255.0 green:248 / 255.0 blue:248 / 255.0 alpha:1.0];
     self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
@@ -492,6 +493,13 @@
         [_imagePicker dismissViewControllerAnimated:NO completion:nil];
         _imagePicker = nil;
     }
+}
+
+- (void)cw_contentSizeCategoryDidChange:(NSNotification *)notification
+{
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [self.tableView reloadData];
+    });
 }
 
 - (void)viewWillAppear:(BOOL)animated
