@@ -269,6 +269,7 @@ static NSString *kGroupName = @"GroupName";
     
     [self raloadAllHomeMessageIsEnablePush];
     
+    [self getGGData];
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(TiaoZhuan:) name:@"TiaoZhuan" object:nil];
     
