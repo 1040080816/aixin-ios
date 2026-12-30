@@ -561,7 +561,7 @@
         if (changed) {
             [weakSelf.tableView reloadData];
         }
-    } WithFailure:^(NSError *error) {
+    } WithFailure:^(NSURLSessionDataTask *task, NSError *error) {
         weakSelf.cwRoomNameRequesting = NO;
     }];
 }
