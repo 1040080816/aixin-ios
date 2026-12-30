@@ -1588,16 +1588,16 @@
                 
                 //                if ([redModel.odds isEqualToString:@"0"] || [MyTool isNULL:redModel.odds]) {
                 //                    sendCell.cellContentLb.text = redModel.remark;
-                //                    sendCell.cellPromptLb.text = [NSString stringWithFormat:@"%@        %@",@"怀念娱乐",@"24小时有效"];
+                //                    sendCell.cellPromptLb.text = [NSString stringWithFormat:@"%@        %@",@"爱信",@"24小时有效"];
                 //                }else{
-                //                    sendCell.cellPromptLb.text = @"怀念娱乐";
+                //                    sendCell.cellPromptLb.text = @"爱信";
                 //                    if ([redModel.redPacketType isEqualToString:homeType_DZ]) {
                 //                        sendCell.cellContentLb.text = @"恭喜发财,大吉大利";
                 //                    }else if([redModel.redPacketType isEqualToString:homeType_CL]){
                 //                        sendCell.cellContentLb.text = [NSString stringWithFormat:@"%@/雷%@",redModel.money,redModel.thunderPoint];
                 //                    }
                 //                }
-                sendCell.cellPromptLb.text = @"怀念娱乐";
+                sendCell.cellPromptLb.text = @"爱信";
                 if ([redModel.redPacketType isEqualToString:homeType_DZ]) {
                     sendCell.cellContentLb.text = @"恭喜发财,大吉大利";
                 }else{
@@ -1692,16 +1692,16 @@
                 
                 //                if ([redModel.odds isEqualToString:@"0"]|| [MyTool isNULL:redModel.odds]) {
                 //                    sendCell.cellContentLb.text = redModel.remark;
-                //                    sendCell.cellPromptLb.text = [NSString stringWithFormat:@"%@        %@",@"怀念娱乐",@"24小时有效"];
+                //                    sendCell.cellPromptLb.text = [NSString stringWithFormat:@"%@        %@",@"爱信",@"24小时有效"];
                 //                }else{
-                //                    sendCell.cellPromptLb.text = @"怀念娱乐";
+                //                    sendCell.cellPromptLb.text = @"爱信";
                 //                    if ([redModel.redPacketType isEqualToString:homeType_DZ]) {
                 //                        sendCell.cellContentLb.text = @"恭喜发财,大吉大利";
                 //                    }else if([redModel.redPacketType isEqualToString:homeType_CL]){
                 //                        sendCell.cellContentLb.text = [NSString stringWithFormat:@"%@/雷%@",redModel.money,redModel.thunderPoint];;
                 //                    }
                 //                }
-                sendCell.cellPromptLb.text = @"怀念娱乐";
+                sendCell.cellPromptLb.text = @"爱信";
                 if ([redModel.redPacketType isEqualToString:homeType_DZ]) {
                     sendCell.cellContentLb.text = @"恭喜发财,大吉大利";
                 }else{

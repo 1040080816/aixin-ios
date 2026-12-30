@@ -42,8 +42,8 @@
     cell.avatarCornerRadius = 0;
     
     cell.messageNameColor = [UIColor grayColor];
-    cell.messageNameFont = [UIFont systemFontOfSize:10];
-    cell.messageNameHeight = 15;
+    cell.messageNameFont = [UIFont systemFontOfSize:12.0f];
+    cell.messageNameHeight = 18;
     if ([UIDevice currentDevice].systemVersion.floatValue >= 8.0) {
         cell.messageNameIsHidden = NO;
     }
@@ -66,6 +66,8 @@
         _nameLabel.backgroundColor = [UIColor clearColor];
         _nameLabel.font = _messageNameFont;
         _nameLabel.textColor = _messageNameColor;
+        _nameLabel.numberOfLines = 1;
+        _nameLabel.lineBreakMode = NSLineBreakByTruncatingTail;
         [self.contentView addSubview:_nameLabel];
         
         [self configureLayoutConstraintsWithModel:model];

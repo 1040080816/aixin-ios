@@ -8,6 +8,8 @@
 
 #import "SweepViewController.h"
 #import "PersonalDetailsViewController.h"
+#import "MyAPI.h"
+#import "ChatViewController2.h"
 
 @interface SweepViewController ()
 
@@ -134,6 +136,10 @@
     [timer invalidate];
 
     NSDictionary* dict=[MyTool dictionaryWithJsonString:[DH_EncryptAndDecrypt decryptWithContent:stringValue key:AppAesKey]];
+    if ([dict[@"type"] isEqualToString:@"room"]) {
+        [self cw_joinRoomWithDict:dict];
+        return;
+    }
     PersonalDetailsViewController* pd=[[PersonalDetailsViewController alloc] init];
     pd.dic=dict;
     [self.navigationController pushViewController:pd animated:YES];
@@ -150,5 +156,32 @@
     // Pass the selected object to the new view controller.
 }
 */
+
+
+#pragma mark - 扫码加入房间
+
+- (void)cw_joinRoomWithDict:(NSDictionary *)dict
+{
+    NSString *chatId = dict[@"chatId"];
+    if ([MyTool JudgeIsEmpty:chatId]) {
+        [SVProgressHUD showInfoWithStatus:@"房间信息异常"];
+        return;
+    }
+    [SVProgressHUD showWithStatus:@"正在加入房间"];
+    __weak typeof(self) weakSelf = self;
+    [MyAPI AppJoinRoomWithGroupId:chatId withPassword:nil WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+        [SVProgressHUD dismiss];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        if (retmodel.retSuccess) {
+            ChatViewController2 *chatVC = [[ChatViewController2 alloc] initWithConversationChatter:chatId conversationType:EMConversationTypeChatRoom roomType:[dict[@"roomType"] integerValue]];
+            [weakSelf.navigationController pushViewController:chatVC animated:YES];
+        } else {
+            [SVProgressHUD showInfoWithStatus:retmodel.retMsg];
+        }
+    } WithFailure:^(NSError * _Nonnull error) {
+        [SVProgressHUD dismiss];
+        [SVProgressHUD showErrorWithStatus:@"连接超时"];
+    }];
+}
 
 @end

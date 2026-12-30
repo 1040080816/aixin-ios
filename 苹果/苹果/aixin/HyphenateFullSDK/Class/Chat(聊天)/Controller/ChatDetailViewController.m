@@ -32,6 +32,129 @@
 
 #import "ZCZShareModel.h"
 
+#import <SDWebImage/UIImageView+WebCache.h>
+
+#pragma mark - 群二维码
+
+@interface CWGroupQRCodeVC : UIViewController
+@property (nonatomic, copy) NSString *roomName;
+@property (nonatomic, copy) NSString *roomNumber;
+@property (nonatomic, copy) NSString *roomAvatar;
+@property (nonatomic, copy) NSString *roomChatId;
+@property (nonatomic, assign) NSInteger roomType;
+@end
+
+@implementation CWGroupQRCodeVC
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    self.title = @"群二维码";
+    self.view.backgroundColor = DH_Color_UIColorFromRGB(0xF7F7F7);
+
+    CGFloat cardX = 20.0f;
+    CGFloat cardW = self.view.bounds.size.width - cardX * 2.0f;
+    UIView *card = [[UIView alloc] initWithFrame:CGRectMake(cardX, 24.0f, cardW, 0)];
+    card.backgroundColor = [UIColor whiteColor];
+    card.layer.cornerRadius = 10.0f;
+    card.layer.masksToBounds = YES;
+    [self.view addSubview:card];
+
+    UIImageView *avatar = [[UIImageView alloc] initWithFrame:CGRectMake(16.0f, 18.0f, 56.0f, 56.0f)];
+    avatar.backgroundColor = DH_Color_UIColorFromRGB(0xF0F0F0);
+    avatar.layer.cornerRadius = 8.0f;
+    avatar.layer.masksToBounds = YES;
+    avatar.contentMode = UIViewContentModeScaleAspectFill;
+    if (self.roomAvatar.length > 0) {
+        [avatar sd_setImageWithURL:[NSURL URLWithString:self.roomAvatar] placeholderImage:[UIImage imageNamed:@"em_groups_icon"]];
+    } else {
+        avatar.image = [UIImage imageNamed:@"em_groups_icon"];
+    }
+    [card addSubview:avatar];
+
+    CGFloat textX = CGRectGetMaxX(avatar.frame) + 12.0f;
+    CGFloat textW = cardW - textX - 16.0f;
+
+    UILabel *nameLabel = [[UILabel alloc] initWithFrame:CGRectMake(textX, 26.0f, textW, 22.0f)];
+    nameLabel.font = [UIFont boldSystemFontOfSize:17.0f];
+    nameLabel.textColor = DH_UIColorFromRGB(0x333333);
+    nameLabel.text = self.roomName.length > 0 ? self.roomName : @"房间";
+    nameLabel.lineBreakMode = NSLineBreakByTruncatingTail;
+    [card addSubview:nameLabel];
+
+    UILabel *numberLabel = [[UILabel alloc] initWithFrame:CGRectMake(textX, CGRectGetMaxY(nameLabel.frame) + 4.0f, textW, 18.0f)];
+    numberLabel.font = [UIFont systemFontOfSize:13.0f];
+    numberLabel.textColor = DH_UIColorFromRGB(0x999999);
+    numberLabel.text = [NSString stringWithFormat:@"房间号：%@", self.roomNumber.length > 0 ? self.roomNumber : @"--"];
+    numberLabel.lineBreakMode = NSLineBreakByTruncatingTail;
+    [card addSubview:numberLabel];
+
+    CGFloat qrSize = MIN(cardW - 96.0f, 220.0f);
+    UIImageView *qrView = [[UIImageView alloc] initWithFrame:CGRectMake((cardW - qrSize) / 2.0f, CGRectGetMaxY(avatar.frame) + 26.0f, qrSize, qrSize)];
+    qrView.backgroundColor = [UIColor whiteColor];
+    [card addSubview:qrView];
+
+    NSString *json = [MyTool dictionaryToJson:@{@"type": @"room",
+                                                @"roomName": self.roomName ?: @"",
+                                                @"roomNumber": self.roomNumber ?: @"",
+                                                @"chatId": self.roomChatId ?: @"",
+                                                @"roomType": [NSString stringWithFormat:@"%ld", (long)self.roomType]}];
+    NSString *payload = [DH_EncryptAndDecrypt encryptWithContent:json key:AppAesKey];
+    qrView.image = [self cw_qrImageWithSize:qrSize content:payload];
+
+    UILabel *hintLabel = [[UILabel alloc] initWithFrame:CGRectMake(16.0f, CGRectGetMaxY(qrView.frame) + 14.0f, cardW - 32.0f, 18.0f)];
+    hintLabel.font = [UIFont systemFontOfSize:12.0f];
+    hintLabel.textColor = DH_UIColorFromRGB(0x999999);
+    hintLabel.textAlignment = NSTextAlignmentCenter;
+    hintLabel.text = @"扫一扫上面的二维码，加入房间";
+    [card addSubview:hintLabel];
+
+    UILabel *tipLabel = [[UILabel alloc] initWithFrame:CGRectMake(16.0f, CGRectGetMaxY(hintLabel.frame) + 10.0f, cardW - 32.0f, 18.0f)];
+    tipLabel.font = [UIFont systemFontOfSize:12.0f];
+    tipLabel.textColor = DH_UIColorFromRGB(0xBBBBBB);
+    tipLabel.textAlignment = NSTextAlignmentCenter;
+    tipLabel.text = @"该二维码仅用于加入本房间";
+    [card addSubview:tipLabel];
+
+    CGRect frame = card.frame;
+    frame.size.height = CGRectGetMaxY(tipLabel.frame) + 22.0f;
+    card.frame = frame;
+}
+
+- (UIImage *)cw_qrImageWithSize:(CGFloat)size content:(NSString *)content
+{
+    if (content.length == 0 || size <= 0) {
+        return nil;
+    }
+    NSData *data = [content dataUsingEncoding:NSUTF8StringEncoding];
+    CIFilter *filter = [CIFilter filterWithName:@"CIQRCodeGenerator"];
+    [filter setDefaults];
+    [filter setValue:data forKey:@"inputMessage"];
+    CIImage *outputImage = filter.outputImage;
+    if (!outputImage) {
+        return nil;
+    }
+    CGRect extent = CGRectIntegral(outputImage.extent);
+    CGFloat scale = MIN(size / CGRectGetWidth(extent), size / CGRectGetHeight(extent));
+    size_t width = CGRectGetWidth(extent) * scale;
+    size_t height = CGRectGetHeight(extent) * scale;
+    CGColorSpaceRef colorSpace = CGColorSpaceCreateDeviceGray();
+    CGContextRef bitmapRef = CGBitmapContextCreate(nil, width, height, 8, 0, colorSpace, (CGBitmapInfo)kCGImageAlphaNone);
+    CIContext *context = [CIContext contextWithOptions:nil];
+    CGImageRef bitmapImage = [context createCGImage:outputImage fromRect:extent];
+    CGContextSetInterpolationQuality(bitmapRef, kCGInterpolationNone);
+    CGContextScaleCTM(bitmapRef, scale, scale);
+    CGContextDrawImage(bitmapRef, extent, bitmapImage);
+    CGImageRef scaledImage = CGBitmapContextCreateImage(bitmapRef);
+    CGContextRelease(bitmapRef);
+    CGColorSpaceRelease(colorSpace);
+    CGImageRelease(bitmapImage);
+    UIImage *image = [UIImage imageWithCGImage:scaledImage];
+    CGImageRelease(scaledImage);
+    return image;
+}
+
+@end
+
 @interface ChatDetailViewController ()<UITableViewDelegate,UITableViewDataSource,EMGroupManagerDelegate,EMChatroomManagerDelegate>
 {
     UITableView* _tabView;
@@ -218,10 +341,13 @@
         
         if (indexPath.section==1) {
             if (indexPath.row==0) {
-                UILabel* label=[[UILabel alloc] initWithFrame:CGRectMake(SCREEN_WIDTH/2, 0, SCREEN_WIDTH/2-35, 50)];
+                UILabel* label=[[UILabel alloc] initWithFrame:CGRectMake(SCREEN_WIDTH/2, 0, SCREEN_WIDTH/2-55, 50)];
                 label.textAlignment=NSTextAlignmentRight;
                 label.text=self.homeListModel.name;
                 label.textColor=[UIColor grayColor];
+                label.font=[UIFont systemFontOfSize:14.0f];
+                label.lineBreakMode=NSLineBreakByTruncatingTail;
+                label.numberOfLines=1;
                 [cell.contentView addSubview:label];
             }
             else if (indexPath.row==1)
@@ -290,6 +416,10 @@
 
 -   (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
+    if (indexPath.section == 1 && indexPath.row == 1) {
+        [self cw_openGroupQRCode];
+        return;
+    }
     if (indexPath.section==8) {
         
         [self showHudInView:self.view hint:@"正在退出房间"];
@@ -316,5 +446,31 @@
     // Pass the selected object to the new view controller.
 }
 */
+
+
+#pragma mark - 群二维码
+
+- (void)cw_openGroupQRCode
+{
+    CWGroupQRCodeVC *vc = [[CWGroupQRCodeVC alloc] init];
+    NSString *name = self.homeListModel.name;
+    if ([MyTool JudgeIsEmpty:name]) {
+        name = self.text;
+    }
+    vc.roomName = name;
+    NSString *number = self.homeListModel.roomNumber;
+    if ([MyTool JudgeIsEmpty:number]) {
+        number = self.homeListModel.id;
+    }
+    vc.roomNumber = number;
+    if (![MyTool JudgeIsEmpty:self.homeListModel.roomUrl]) {
+        vc.roomAvatar = main_ImageURLWithDetail(self.homeListModel.roomUrl);
+    } else if (![MyTool JudgeIsEmpty:self.homeListModel.roomImg]) {
+        vc.roomAvatar = main_ImageURLWithDetail(self.homeListModel.roomImg);
+    }
+    vc.roomChatId = self.groupId;
+    vc.roomType = [self.homeListModel.type integerValue];
+    [self.navigationController pushViewController:vc animated:YES];
+}
 
 @end

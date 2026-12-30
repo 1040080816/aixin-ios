@@ -36,6 +36,7 @@
 @property (nonatomic,copy) NSString *homeGroupId;
 @property (nonatomic,copy) NSString *homePsdStr;
 @property (nonatomic,copy) NSString *homeHuanxinGroupId;
+@property (nonatomic,assign) BOOL cwRoomNameRequesting;
 @end
 
 @implementation EaseConversationListViewController
@@ -184,7 +185,9 @@
         
         cell.model = model;
         
-        cell.titleLabelFont=[UIFont systemFontOfSize:17.0f];
+        cell.titleLabelFont=[UIFont systemFontOfSize:16.0f weight:UIFontWeightMedium];
+        cell.titleLabel.lineBreakMode = NSLineBreakByTruncatingTail;
+        cell.titleLabel.numberOfLines = 1;
         cell.detailLabelFont=[UIFont systemFontOfSize:15.0f];
         
         if (model.conversation.type == EMChatTypeChat) {
@@ -215,10 +218,14 @@
         }
         else
         {
-            ZCZHomeListModel *homeModel  = [ZCZHomeListModel mj_objectWithKeyValues:[MyTool getHomeMsgFromHomeId:model.conversation.conversationId]];
-            
-            cell.titleLabel.text = homeModel.name;
-            [cell.avatarView.imageView sd_setImageWithURL:[NSURL URLWithString:homeModel.roomUrl] placeholderImage:[UIImage imageNamed:@"logo"]];
+            NSDictionary *cwRoom = [self cw_resolveRoomDisplayForChatroomId:model.conversation.conversationId];
+            cell.titleLabel.text = cwRoom[@"name"];
+            NSString *cwRoomAvatar = cwRoom[@"avatar"];
+            if ([MyTool JudgeIsEmpty:cwRoomAvatar]) {
+                [cell.avatarView.imageView sd_setImageWithURL:nil placeholderImage:[UIImage imageNamed:@"em_groups_icon"]];
+            } else {
+                [cell.avatarView.imageView sd_setImageWithURL:[NSURL URLWithString:main_ImageURLWithDetail(cwRoomAvatar)] placeholderImage:[UIImage imageNamed:@"em_groups_icon"]];
+            }
         }
         
         if (_dataSource && [_dataSource respondsToSelector:@selector(conversationListViewController:latestMessageTitleForConversationModel:)]) {
@@ -284,7 +291,11 @@
         }
         
         if ([MyTool JudgeIsEmpty:cell.titleLabel.text]) {
-            cell.titleLabel.text = model.title;
+            if (model.conversation.type == EMConversationTypeChatRoom) {
+                cell.titleLabel.text = [NSString stringWithFormat:@"群聊 %@", [self cw_shortChatroomId:model.conversation.conversationId]];
+            } else {
+                cell.titleLabel.text = model.title;
+            }
         }
         if ([model.conversation.conversationId isEqualToString: @"001"]) {
             cell.titleLabel.text = @"客服1";
@@ -464,6 +475,95 @@
             [self.tableView deleteRowsAtIndexPaths:[NSArray arrayWithObject:indexPath] withRowAnimation:UITableViewRowAnimationFade];
         }
     }
+}
+
+
+#pragma mark - 房间名称解析
+
+- (NSString *)cw_shortChatroomId:(NSString *)chatroomId
+{
+    if (chatroomId.length > 4) {
+        return [chatroomId substringFromIndex:chatroomId.length - 4];
+    }
+    return chatroomId.length > 0 ? chatroomId : @"";
+}
+
+- (BOOL)cw_isNumericText:(NSString *)text
+{
+    if (text.length == 0) {
+        return NO;
+    }
+    NSCharacterSet *nonDigits = [[NSCharacterSet decimalDigitCharacterSet] invertedSet];
+    return [text rangeOfCharacterFromSet:nonDigits].location == NSNotFound;
+}
+
+- (NSDictionary *)cw_resolveRoomDisplayForChatroomId:(NSString *)chatroomId
+{
+    if ([MyTool JudgeIsEmpty:chatroomId]) {
+        return @{@"name": @"群聊", @"avatar": @""};
+    }
+
+    ZCZHomeListModel *homeModel = [ZCZHomeListModel mj_objectWithKeyValues:[MyTool getHomeMsgFromHomeId:chatroomId]];
+    NSString *roomName = homeModel.name;
+    NSString *roomAvatar = homeModel.roomUrl;
+    if ([MyTool JudgeIsEmpty:roomAvatar]) {
+        roomAvatar = homeModel.roomImg;
+    }
+
+    if ([MyTool JudgeIsEmpty:roomName] || [self cw_isNumericText:roomName]) {
+        for (ChatRoomModel1 *roomModel in self.arr1) {
+            if ([roomModel.Id isEqualToString:chatroomId]) {
+                if (![MyTool JudgeIsEmpty:roomModel.name]) {
+                    roomName = roomModel.name;
+                }
+                if ([MyTool JudgeIsEmpty:roomAvatar] && ![MyTool JudgeIsEmpty:roomModel.head]) {
+                    roomAvatar = roomModel.head;
+                }
+                break;
+            }
+        }
+    }
+
+    if ([MyTool JudgeIsEmpty:roomName] || [self cw_isNumericText:roomName]) {
+        [self cw_requestRoomNamesIfNeeded];
+        roomName = [NSString stringWithFormat:@"群聊 %@", [self cw_shortChatroomId:chatroomId]];
+    }
+
+    return @{@"name": roomName ?: @"群聊", @"avatar": roomAvatar ?: @""};
+}
+
+- (void)cw_requestRoomNamesIfNeeded
+{
+    if (self.cwRoomNameRequesting) {
+        return;
+    }
+    self.cwRoomNameRequesting = YES;
+    __weak typeof(self) weakSelf = self;
+    [MyAPI AppGetAllRoomWithPage:@"1" Withtype:nil WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+        weakSelf.cwRoomNameRequesting = NO;
+        DHResultModel *retmodel = [DHObjectListModel dh_setModelByData:json];
+        if (!retmodel.retSuccess || !retmodel.retData) {
+            return;
+        }
+        DHObjectListModel *obj = retmodel.retData;
+        NSArray *roomList = [obj valueForKey:@"list"];
+        BOOL changed = NO;
+        for (NSDictionary *dict in roomList) {
+            if (![dict isKindOfClass:[NSDictionary class]]) {
+                continue;
+            }
+            ZCZHomeListModel *room = [ZCZHomeListModel mj_objectWithKeyValues:dict];
+            if (![MyTool JudgeIsEmpty:room.huanxinGroupId] && ![MyTool JudgeIsEmpty:room.name]) {
+                [MyTool saveHomeMsg:room AndHomeId:room.huanxinGroupId];
+                changed = YES;
+            }
+        }
+        if (changed) {
+            [weakSelf.tableView reloadData];
+        }
+    } WithFailure:^(NSError *error) {
+        weakSelf.cwRoomNameRequesting = NO;
+    }];
 }
 
 #pragma mark - data
