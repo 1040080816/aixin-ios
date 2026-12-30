@@ -161,7 +161,7 @@ static CGFloat cw_contentSizeScale(void)
     self.redPackage.backgroundColor = [UIColor clearColor];
 
     self.cellContentLb.frame = CGRectMake(bubbleX + 10.0f * s, bubbleY + 7.0f * s, bubbleW - 70.0f * s, 52.0f * s);
-    self.cellContentLb.font = [UIFont boldSystemFontOfSize:MIN(MAX(22.0f * s, 16.0f), 34.0f)];
+    self.cellContentLb.font = [UIFont boldSystemFontOfSize:MIN(MAX(24.0f * s, 18.0f), 38.0f)];
     self.cellContentLb.minimumScaleFactor = 0.7f;
     self.cellContentLb.adjustsFontSizeToFitWidth = YES;
     self.cellContentLb.textColor = [UIColor whiteColor];
@@ -178,7 +178,7 @@ static CGFloat cw_contentSizeScale(void)
     self.cellSubContentLb.textAlignment = NSTextAlignmentLeft;
 
     self.cellPromptLb.frame = CGRectMake(bubbleX + 12.0f * s, bubbleY + 64.0f * s, bubbleW - 24.0f * s, 21.0f * s);
-    self.cellPromptLb.font = [UIFont systemFontOfSize:MIN(MAX(14.0f * s, 11.0f), 22.0f)];
+    self.cellPromptLb.font = [UIFont systemFontOfSize:MIN(MAX(16.0f * s, 12.0f), 24.0f)];
     self.cellPromptLb.minimumScaleFactor = 0.75f;
     self.cellPromptLb.adjustsFontSizeToFitWidth = YES;
     self.cellPromptLb.textColor = [UIColor colorWithWhite:0.33f alpha:1.0f];
