@@ -678,7 +678,6 @@
 		2DB974A91E35AA630081BA7E /* libc++.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DB974A81E35AA630081BA7E /* libc++.tbd */; };
 		2DB974AB1E35AA770081BA7E /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DB974AA1E35AA770081BA7E /* libz.tbd */; };
 		2DB974AD1E35AA8F0081BA7E /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DB974AC1E35AA8F0081BA7E /* libsqlite3.tbd */; };
-		2DB974AF1E35AAA70081BA7E /* libstdc++.6.0.9.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DB974AE1E35AAA70081BA7E /* libstdc++.6.0.9.tbd */; };
 		2DB974B11E35AAC80081BA7E /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DB974B01E35AAC80081BA7E /* Foundation.framework */; };
 		2DB974B31E35AAE90081BA7E /* libiconv.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DB974B21E35AAE90081BA7E /* libiconv.tbd */; };
 		2DB974B51E35B06E0081BA7E /* Hyphenate.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2DB9749B1E35A9CC0081BA7E /* Hyphenate.framework */; };
@@ -2135,7 +2134,6 @@
 		2DB974A81E35AA630081BA7E /* libc++.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = "libc++.tbd"; path = "usr/lib/libc++.tbd"; sourceTree = SDKROOT; };
 		2DB974AA1E35AA770081BA7E /* libz.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.tbd; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
 		2DB974AC1E35AA8F0081BA7E /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.tbd; path = usr/lib/libsqlite3.tbd; sourceTree = SDKROOT; };
-		2DB974AE1E35AAA70081BA7E /* libstdc++.6.0.9.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = "libstdc++.6.0.9.tbd"; path = "usr/lib/libstdc++.6.0.9.tbd"; sourceTree = SDKROOT; };
 		2DB974B01E35AAC80081BA7E /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		2DB974B21E35AAE90081BA7E /* libiconv.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libiconv.tbd; path = usr/lib/libiconv.tbd; sourceTree = SDKROOT; };
 		2DB974B41E35AB910081BA7E /* PrefixHeader.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PrefixHeader.pch; sourceTree = "<group>"; };
@@ -3176,7 +3174,6 @@
 		84F9CB9E1FD173B800F19DEA /* MyAdapter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MyAdapter.m; sourceTree = "<group>"; };
 		87959B6335F19B59E7EC77D2 /* Pods-hongbao.debug_dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-hongbao.debug_dev.xcconfig"; path = "Pods/Target Support Files/Pods-hongbao/Pods-hongbao.debug_dev.xcconfig"; sourceTree = "<group>"; };
 		BEB52082D406C11D828F0FA0 /* Pods_hongbao.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_hongbao.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		F2F012792275341000E0422C /* libstdc++.6.0.9.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = "libstdc++.6.0.9.tbd"; path = "../libstdc++.6.0.9.tbd"; sourceTree = "<group>"; };
 		F4121CB701582CBEA835B63C /* Pods-hongbao.release_test.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-hongbao.release_test.xcconfig"; path = "Pods/Target Support Files/Pods-hongbao/Pods-hongbao.release_test.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -3203,7 +3200,6 @@
 				2DB974B31E35AAE90081BA7E /* libiconv.tbd in Frameworks */,
 				844506C81FF239D600326B6E /* libWeChatSDK.a in Frameworks */,
 				2DB975EB1E35B77F0081BA7E /* libopencore-amrwb.a in Frameworks */,
-				2DB974AF1E35AAA70081BA7E /* libstdc++.6.0.9.tbd in Frameworks */,
 				2DB97DDC1E3734940081BA7E /* Parse.framework in Frameworks */,
 				2DB974A71E35AA440081BA7E /* ImageIO.framework in Frameworks */,
 				848097D1201B3B860087D89B /* libcrypto.a in Frameworks */,
@@ -4284,7 +4280,6 @@
 		2DB9749D1E35A9D90081BA7E /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				F2F012792275341000E0422C /* libstdc++.6.0.9.tbd */,
 				848097E4201B3C450087D89B /* CoreMotion.framework */,
 				848097E2201B3C3A0087D89B /* CFNetwork.framework */,
 				848097E0201B3C2B0087D89B /* UIKit.framework */,
@@ -4295,7 +4290,6 @@
 				844506CA1FF23F6300326B6E /* CoreGraphics.framework */,
 				2DB974B21E35AAE90081BA7E /* libiconv.tbd */,
 				2DB974B01E35AAC80081BA7E /* Foundation.framework */,
-				2DB974AE1E35AAA70081BA7E /* libstdc++.6.0.9.tbd */,
 				2DB974AC1E35AA8F0081BA7E /* libsqlite3.tbd */,
 				2DB974AA1E35AA770081BA7E /* libz.tbd */,
 				2DB974A81E35AA630081BA7E /* libc++.tbd */,
