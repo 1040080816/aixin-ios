@@ -22,6 +22,21 @@ jobs:
           xcodebuild -version
           xcodebuild -list -workspace hongbao.xcworkspace
 
+      - name: Repack legacy static libraries
+        shell: bash
+        run: |
+          set -e
+          for LIB in \
+            "$GITHUB_WORKSPACE/苹果/苹果/aixin/EaseUI/EMUIKit/3rdparty/DeviceHelper/VoiceConvert/opencore-amrwb/libopencore-amrwb.a" \
+            "$GITHUB_WORKSPACE/苹果/苹果/aixin/EaseUI/EMUIKit/3rdparty/DeviceHelper/VoiceConvert/opencore-amrnb/libopencore-amrnb.a"; do
+            BASE="$(basename "$LIB" .a)"
+            TMP="$GITHUB_WORKSPACE/repack_$BASE"
+            rm -rf "$TMP"
+            mkdir -p "$TMP"
+            (cd "$TMP" && ar -x "$LIB" && libtool -static -no_warning_for_no_symbols -o "$LIB" *.o)
+            rm -rf "$TMP"
+          done
+
       - name: Build unsigned app
         working-directory: 苹果/苹果/aixin
         run: |
