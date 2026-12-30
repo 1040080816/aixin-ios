@@ -32,9 +32,10 @@
 {
     
     UIWebView * vb = [[UIWebView alloc]init];
+    vb.translatesAutoresizingMaskIntoConstraints = NO;
     vb.backgroundColor = [UIColor whiteColor];
     [self.view addSubview:vb];
-    [vb mas_updateConstraints:^(MASConstraintMaker *make) {
+    [vb mas_makeConstraints:^(MASConstraintMaker *make) {
         make.edges.equalTo(self.view);
     }];
     

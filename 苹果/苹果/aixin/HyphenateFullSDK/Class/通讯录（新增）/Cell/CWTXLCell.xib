@@ -34,7 +34,7 @@
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tIb-7A-Z46">
                         <rect key="frame" x="68" y="21" width="42" height="11"/>
                         <constraints>
-                            <constraint firstAttribute="height" constant="11" id="LN7-Av-uHl"/>
+                            <constraint firstAttribute="height" constant="24" id="LN7-Av-uHl"/>
                         </constraints>
                         <fontDescription key="fontDescription" type="system" pointSize="17"/>
                         <color key="textColor" red="0.20000000000000001" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="calibratedRGB"/>
@@ -56,7 +56,7 @@
                     </button>
                 </subviews>
                 <constraints>
-                    <constraint firstItem="tIb-7A-Z46" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="21" id="LJG-er-EgE"/>
+                    <constraint firstItem="tIb-7A-Z46" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="13" id="LJG-er-EgE"/>
                     <constraint firstAttribute="bottom" secondItem="Y2D-An-hmN" secondAttribute="bottom" constant="5" id="aZO-0Y-gEP"/>
                     <constraint firstItem="goh-20-kbe" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="b8o-Ij-uOa"/>
                     <constraint firstItem="tIb-7A-Z46" firstAttribute="leading" secondItem="Y2D-An-hmN" secondAttribute="trailing" constant="13" id="iah-oZ-tA5"/>
