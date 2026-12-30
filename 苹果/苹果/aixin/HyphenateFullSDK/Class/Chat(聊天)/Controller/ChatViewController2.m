@@ -38,6 +38,47 @@
 #import "ChatDetailViewController.h"
 #import "ChatViewController.h"
 
+@interface CWPlatformNoticeDetailVC : UIViewController
+@property (nonatomic, copy) NSString *noticeTitle;
+@property (nonatomic, copy) NSString *noticeContent;
+@end
+
+@implementation CWPlatformNoticeDetailVC
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    self.title = self.noticeTitle.length > 0 ? self.noticeTitle : @"群公告";
+    self.view.backgroundColor = [UIColor whiteColor];
+
+    UITextView *textView = [[UITextView alloc] initWithFrame:CGRectZero];
+    textView.translatesAutoresizingMaskIntoConstraints = NO;
+    textView.editable = NO;
+    textView.selectable = YES;
+    textView.scrollEnabled = YES;
+    textView.backgroundColor = [UIColor whiteColor];
+    textView.textContainerInset = UIEdgeInsetsMake(16, 14, 28, 14);
+
+    NSMutableParagraphStyle *paragraphStyle = [[NSMutableParagraphStyle alloc] init];
+    paragraphStyle.lineSpacing = 4;
+    NSDictionary *attributes = @{
+        NSFontAttributeName: [UIFont systemFontOfSize:15],
+        NSForegroundColorAttributeName: [UIColor colorWithWhite:0.18 alpha:1.0],
+        NSParagraphStyleAttributeName: paragraphStyle
+    };
+    textView.attributedText = [[NSAttributedString alloc] initWithString:self.noticeContent ?: @"" attributes:attributes];
+
+    [self.view addSubview:textView];
+    UILayoutGuide *guide = self.view.safeAreaLayoutGuide;
+    [NSLayoutConstraint activateConstraints:@[
+        [textView.topAnchor constraintEqualToAnchor:guide.topAnchor],
+        [textView.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],
+        [textView.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor],
+        [textView.bottomAnchor constraintEqualToAnchor:self.view.bottomAnchor]
+    ]];
+}
+
+@end
+
 @interface ChatViewController2 ()<UIAlertViewDelegate,EMClientDelegate,EaseMessageViewControllerDelegate,UITextFieldDelegate,EMGroupManagerDelegate,AVAudioPlayerDelegate,EMChatManagerDelegate>
 {
     UIMenuItem *_copyMenuItem;
@@ -100,6 +141,7 @@
 @property (nonatomic,assign)EMConversationType conversationType;
 @property (nonatomic,strong)UIImageView *viewRight;
 @property (nonatomic,strong) VMarqueeBar *  vMarqueeBarView;
+@property (nonatomic,strong) NSDictionary *platformNoticeDict;
 @property (nonatomic,strong) ZCZHomeListModel *homeListModel;
 
 @property(nonatomic,strong) SendSingleView * sendSingleView;
@@ -761,6 +803,27 @@
     }];
 }
 
+#pragma mark - 群公告详情入口
+- (void)openPlatformNoticeDetail {
+    NSDictionary *dict = self.platformNoticeDict;
+    if (!dict) {
+        return;
+    }
+    NSString *content = [NSString stringWithFormat:@"%@", dict[@"noticeContent"] ?: @""];
+    if (content.length == 0 || [content isEqualToString:@"(null)"]) {
+        return;
+    }
+    CWPlatformNoticeDetailVC *detail = [[CWPlatformNoticeDetailVC alloc] init];
+    detail.noticeTitle = [NSString stringWithFormat:@"%@", dict[@"noticeTitle"] ?: @"群公告"];
+    detail.noticeContent = content;
+    if (self.navigationController) {
+        [self.navigationController pushViewController:detail animated:YES];
+    } else {
+        UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:detail];
+        [self presentViewController:nav animated:YES completion:nil];
+    }
+}
+
 -(void)configUI{
     self.tableView.backgroundColor = [UIColor colorWithRed:235/255.0 green:235/255.0 blue:235/255.0 alpha:1.0];
     
@@ -804,11 +867,20 @@
             if (retmodel.retData) {
                 DHObjectListModel * obj = retmodel.retData;
                 NSDictionary* dict=[obj.list firstObject];
-                
-                self.vMarqueeBarView = [VMarqueeBar marqueeBarWithFrame:CGRectMake(40, 7, SCREEN_WIDTH-50, 27) title:dict[@"noticeContent"]];
-                self.vMarqueeBarView.backgroundColor = [UIColor clearColor];
-                self.vMarqueeBarView.tintColor = DH_UIColorFromRGB(0xff482d);
-                [self.topView addSubview:self.vMarqueeBarView];
+                if (dict) {
+                    self.platformNoticeDict = dict;
+                    NSString *noticeTitle = [NSString stringWithFormat:@"%@", dict[@"noticeTitle"]];
+                    if (noticeTitle.length == 0 || [noticeTitle isEqualToString:@"(null)"]) {
+                        noticeTitle = @"群公告";
+                    }
+                    self.vMarqueeBarView = [VMarqueeBar marqueeBarWithFrame:CGRectMake(40, 7, SCREEN_WIDTH-50, 27) title:[NSString stringWithFormat:@"%@（点击查看）", noticeTitle]];
+                    self.vMarqueeBarView.backgroundColor = [UIColor clearColor];
+                    self.vMarqueeBarView.tintColor = DH_UIColorFromRGB(0xff482d);
+                    self.vMarqueeBarView.userInteractionEnabled = YES;
+                    UITapGestureRecognizer *noticeTap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(openPlatformNoticeDetail)];
+                    [self.vMarqueeBarView addGestureRecognizer:noticeTap];
+                    [self.topView addSubview:self.vMarqueeBarView];
+                }
             }
         }
     } WithFailure:nil];
