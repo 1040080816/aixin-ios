@@ -286,14 +286,38 @@ static NSString *kGroupName = @"GroupName";
 
 
 -(void)setNavBar{
-    //NavBar
-    [UINavigationBar appearance].barTintColor = DH_UIColorFromRGB(0x363636);//设置NavBar背景色
-    [UINavigationBar appearance].tintColor = [UIColor whiteColor];//设置NavBar文字颜色
-    [UINavigationBar appearance].titleTextAttributes = [NSDictionary dictionaryWithObjectsAndKeys:[UIColor whiteColor],NSForegroundColorAttributeName,[UIFont systemFontOfSize:18.0],NSFontAttributeName, nil];
-    [UINavigationBar appearance].shadowImage = [UIImage new];
-    [[UINavigationBar appearance] setTranslucent:NO];
-    
-    [UINavigationBar appearance].barStyle = UIBarStyleBlack;
+    UIColor *navBackgroundColor = DH_UIColorFromRGB(0x363636);
+    NSDictionary *navTitleAttributes = [NSDictionary dictionaryWithObjectsAndKeys:[UIColor whiteColor],NSForegroundColorAttributeName,[UIFont systemFontOfSize:18.0],NSFontAttributeName, nil];
+    UINavigationBar *appearanceBar = [UINavigationBar appearance];
+    if (@available(iOS 13.0, *)) {
+        UINavigationBarAppearance *navigationBarAppearance = [[UINavigationBarAppearance alloc] init];
+        [navigationBarAppearance configureWithOpaqueBackground];
+        navigationBarAppearance.backgroundColor = navBackgroundColor;
+        navigationBarAppearance.shadowColor = [UIColor clearColor];
+        navigationBarAppearance.titleTextAttributes = navTitleAttributes;
+        appearanceBar.standardAppearance = navigationBarAppearance;
+        appearanceBar.compactAppearance = navigationBarAppearance;
+        appearanceBar.scrollEdgeAppearance = navigationBarAppearance;
+        if (@available(iOS 15.0, *)) {
+            appearanceBar.compactScrollEdgeAppearance = navigationBarAppearance;
+        }
+        if (self.navigationController.navigationBar) {
+            UINavigationBar *currentBar = self.navigationController.navigationBar;
+            currentBar.standardAppearance = navigationBarAppearance;
+            currentBar.compactAppearance = navigationBarAppearance;
+            currentBar.scrollEdgeAppearance = navigationBarAppearance;
+            if (@available(iOS 15.0, *)) {
+                currentBar.compactScrollEdgeAppearance = navigationBarAppearance;
+            }
+        }
+    } else {
+        appearanceBar.barTintColor = navBackgroundColor;
+        appearanceBar.titleTextAttributes = navTitleAttributes;
+        appearanceBar.shadowImage = [UIImage new];
+    }
+    appearanceBar.tintColor = [UIColor whiteColor];
+    [appearanceBar setTranslucent:NO];
+    appearanceBar.barStyle = UIBarStyleBlack;
 }
 
 /**
