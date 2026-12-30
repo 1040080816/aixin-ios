@@ -160,7 +160,7 @@ static CGFloat cw_contentSizeScale(void)
     self.redPackage.contentMode = UIViewContentModeScaleToFill;
     self.redPackage.backgroundColor = [UIColor clearColor];
 
-    self.cellContentLb.frame = CGRectMake(bubbleX + 10.0f * s, bubbleY + 7.0f * s, bubbleW - 70.0f * s, 52.0f * s);
+    self.cellContentLb.frame = CGRectMake(bubbleX + 10.0f * s, bubbleY + 4.0f * s, bubbleW - 70.0f * s, 36.0f * s);
     self.cellContentLb.font = [UIFont boldSystemFontOfSize:MIN(MAX(28.0f * s, 20.0f), 44.0f)];
     self.cellContentLb.minimumScaleFactor = 0.5f;
     self.cellContentLb.adjustsFontSizeToFitWidth = YES;
@@ -170,12 +170,12 @@ static CGFloat cw_contentSizeScale(void)
     self.cellContentLb.textAlignment = NSTextAlignmentCenter;
     self.cellContentLb.backgroundColor = [UIColor clearColor];
 
-    self.cellSubContentLb.frame = CGRectMake(bubbleX + 11.0f * s, bubbleY + 38.0f * s, bubbleW - 22.0f * s, 16.0f * s);
-    self.cellSubContentLb.font = [UIFont systemFontOfSize:MIN(MAX(14.0f * s, 11.0f), 20.0f)];
-    self.cellSubContentLb.minimumScaleFactor = 0.7f;
+    self.cellSubContentLb.frame = CGRectMake(bubbleX + 10.0f * s, bubbleY + 39.0f * s, bubbleW - 70.0f * s, 18.0f * s);
+    self.cellSubContentLb.font = [UIFont systemFontOfSize:MIN(MAX(15.0f * s, 11.0f), 21.0f)];
+    self.cellSubContentLb.minimumScaleFactor = 0.6f;
     self.cellSubContentLb.adjustsFontSizeToFitWidth = YES;
     self.cellSubContentLb.textColor = [UIColor whiteColor];
-    self.cellSubContentLb.textAlignment = NSTextAlignmentLeft;
+    self.cellSubContentLb.textAlignment = NSTextAlignmentCenter;
 
     self.cellPromptLb.frame = CGRectMake(bubbleX + 12.0f * s, bubbleY + 63.0f * s, bubbleW - 24.0f * s, 22.0f * s);
     self.cellPromptLb.font = [UIFont systemFontOfSize:MIN(MAX(18.0f * s, 13.0f), 26.0f)];
@@ -191,6 +191,8 @@ static CGFloat cw_contentSizeScale(void)
 {
     self.cwOpened = opened;
     self.redPackage.image = [UIImage imageNamed:(opened ? @"hongbao_ylqy" : @"hongbao_wlq")];
+    self.cellSubContentLb.text = opened ? @"已领取" : @"";
+    self.cellSubContentLb.hidden = !opened;
     if (self.cwDimView) {
         self.cwDimView.hidden = YES;
     }
