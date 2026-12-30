@@ -132,7 +132,7 @@
     self.iconImage.backgroundColor = [UIColor clearColor];
 
     self.nameLabel.frame = CGRectMake(bubbleX, 4.0f, bubbleW, 18.0f);
-    self.nameLabel.font = [UIFont systemFontOfSize:MIN(MAX(12.0f * s, 11.0f), 15.0f)];
+    self.nameLabel.font = [UIFont systemFontOfSize:MIN(MAX(13.0f * s, 11.0f), 17.0f)];
     self.nameLabel.textColor = [UIColor colorWithWhite:0.45f alpha:1.0f];
     self.nameLabel.backgroundColor = [UIColor clearColor];
     self.nameLabel.textAlignment = NSTextAlignmentRight;
@@ -144,7 +144,7 @@
     self.redPackage.backgroundColor = [UIColor clearColor];
 
     self.cellContentLb.frame = CGRectMake(bubbleX + 12.0f * s, bubbleY + 7.0f * s, bubbleW - 24.0f * s, 52.0f * s);
-    self.cellContentLb.font = [UIFont boldSystemFontOfSize:MIN(MAX(15.0f * s, 12.0f), 19.0f)];
+    self.cellContentLb.font = [UIFont boldSystemFontOfSize:MIN(MAX(18.0f * s, 14.0f), 24.0f)];
     self.cellContentLb.minimumScaleFactor = 0.7f;
     self.cellContentLb.adjustsFontSizeToFitWidth = YES;
     self.cellContentLb.textColor = [UIColor whiteColor];
@@ -154,14 +154,14 @@
     self.cellContentLb.backgroundColor = [UIColor clearColor];
 
     self.cellSubContentLb.frame = CGRectMake(bubbleX + 11.0f * s, bubbleY + 38.0f * s, bubbleW - 22.0f * s, 16.0f * s);
-    self.cellSubContentLb.font = [UIFont systemFontOfSize:MIN(MAX(13.0f * s, 10.0f), 16.0f)];
+    self.cellSubContentLb.font = [UIFont systemFontOfSize:MIN(MAX(14.0f * s, 11.0f), 18.0f)];
     self.cellSubContentLb.minimumScaleFactor = 0.7f;
     self.cellSubContentLb.adjustsFontSizeToFitWidth = YES;
     self.cellSubContentLb.textColor = [UIColor whiteColor];
     self.cellSubContentLb.textAlignment = NSTextAlignmentRight;
 
     self.cellPromptLb.frame = CGRectMake(bubbleX + 11.0f * s, bubbleY + bubbleH - 21.0f * s, bubbleW - 22.0f * s, 17.0f * s);
-    self.cellPromptLb.font = [UIFont systemFontOfSize:MIN(MAX(13.0f * s, 10.0f), 16.0f)];
+    self.cellPromptLb.font = [UIFont systemFontOfSize:MIN(MAX(14.0f * s, 11.0f), 18.0f)];
     self.cellPromptLb.minimumScaleFactor = 0.75f;
     self.cellPromptLb.adjustsFontSizeToFitWidth = YES;
     self.cellPromptLb.textColor = [UIColor colorWithWhite:0.33f alpha:1.0f];
