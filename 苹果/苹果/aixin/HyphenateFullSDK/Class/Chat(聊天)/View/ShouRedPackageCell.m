@@ -12,6 +12,14 @@
 @synthesize bubbleView = _bubbleView;
 - (void)awakeFromNib {
     [super awakeFromNib];
+    // xib 开启了 AutoLayout 但子视图没有约束，统一改为手动布局，避免 frame 被重置回 320 宽度下的旧尺寸
+    self.contentView.translatesAutoresizingMaskIntoConstraints = YES;
+    [self.contentView removeConstraints:self.contentView.constraints];
+    for (UIView *cwSubview in self.contentView.subviews) {
+        [cwSubview removeConstraints:cwSubview.constraints];
+        cwSubview.translatesAutoresizingMaskIntoConstraints = YES;
+        cwSubview.autoresizingMask = UIViewAutoresizingNone;
+    }
     self.nameLabel.textColor = [UIColor grayColor];
     self.iconImage.image = [UIImage imageNamed:@"defaoutUser"];
 //    self.iconImage.layer.cornerRadius = 20;
