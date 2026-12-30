@@ -38,6 +38,10 @@ jobs:
             rm -rf "$TMP"
           done
 
+      - name: Make build scripts executable
+        shell: bash
+        run: find "$GITHUB_WORKSPACE" -name '*.sh' -type f -exec chmod +x {} +
+
       - name: Build unsigned app
         working-directory: 苹果/苹果/aixin
         run: |
