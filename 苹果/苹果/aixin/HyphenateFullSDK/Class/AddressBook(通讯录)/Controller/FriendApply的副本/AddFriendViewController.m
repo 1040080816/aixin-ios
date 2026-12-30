@@ -319,7 +319,10 @@
         return;
     }
     self.selectedIndexPath = indexPath;
-    NSString *buddyName = [self.dataSource objectAtIndex:indexPath.row];
+    NSString *buddyName = self.model.userid;
+    if (buddyName.length > 0 && ![buddyName hasSuffix:@"-aixin"]) {
+        buddyName = [NSString stringWithFormat:@"%@-aixin", buddyName];
+    }
     if ([self didBuddyExist:buddyName]) {
         NSString *message = [NSString stringWithFormat:NSLocalizedString(@"friend.repeat", @"'%@'has been your friend!"), buddyName];
         
@@ -467,6 +470,9 @@
                            message:(NSString *)message
 {
     NSString *buddyName = self.model.userid;
+    if (buddyName.length > 0 && ![buddyName hasSuffix:@"-aixin"]) {
+        buddyName = [NSString stringWithFormat:@"%@-aixin", buddyName];
+    }
     if (buddyName && buddyName.length > 0) {
         [self showHudInView:self.view hint:NSLocalizedString(@"friend.sendApply", @"sending application...")];
         EMError *error = [[EMClient sharedClient].contactManager addContact:buddyName message:message];
