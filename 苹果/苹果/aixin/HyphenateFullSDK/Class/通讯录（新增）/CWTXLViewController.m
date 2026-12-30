@@ -267,10 +267,10 @@
         _searchBar.font = [UIFont systemFontOfSize:15];
         _searchBar.layer.cornerRadius=3.0f;
         _searchBar.layer.masksToBounds=YES;
-        [_searchBar setValue:DH_Color_UIColorFromRGB(0x999999) forKeyPath:@"_placeholderLabel.textColor"];
         _searchBar.textColor = DH_Color_UIColorFromRGB(0x333333);
         _searchBar.textAlignment = NSTextAlignmentLeft;
         _searchBar.placeholder = @"搜索";
+        _searchBar.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"搜索" attributes:@{NSForegroundColorAttributeName: DH_Color_UIColorFromRGB(0x999999)}];
         _searchBar.returnKeyType = UIReturnKeySearch;
         
         _searchBar.leftViewMode = UITextFieldViewModeAlways;
