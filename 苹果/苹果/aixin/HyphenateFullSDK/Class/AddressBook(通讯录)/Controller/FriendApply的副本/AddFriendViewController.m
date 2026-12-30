@@ -19,6 +19,7 @@
 #import "PeoPleInfo.h"
 #import "CWTXLCell.h"
 #import "AdressBookVC.h"
+#import "SweepViewController.h"
 
 @interface AddFriendViewController ()<UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate, UIAlertViewDelegate>
 
@@ -216,7 +217,7 @@
 }
 -(void)ctrlMethod:(UIControl *)ctrl{
     if (ctrl.tag == 100) {
-        
+        [self.navigationController pushViewController:[SweepViewController new] animated:YES];
     }else{
         [self.navigationController pushViewController:[AdressBookVC new] animated:YES];
     }
@@ -270,16 +271,32 @@
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
     // Return the number of rows in the section.
-    return [self.dataSource count]+10;
+    return [self.dataSource count];
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
     CWTXLCell * cell = [CWTXLCell cellShareInstnce:tableView with:indexPath];
     cell.idx = indexPath;
+    if (self.model != nil) {
+        NSString *name = self.model.nickname;
+        if ([MyTool JudgeIsEmpty:name]) {
+            name = self.model.userid;
+        }
+        cell.titleLB.text = name;
+        if (![MyTool JudgeIsEmpty:self.model.avatarUrl]) {
+            [cell.icon sd_setImageWithURL:[NSURL URLWithString:main_ImageURLWithDetail(self.model.avatarUrl)] placeholderImage:[UIImage imageNamed:@"defaoutUser"]];
+        } else {
+            cell.icon.image = [UIImage imageNamed:@"defaoutUser"];
+        }
+    } else {
+        cell.titleLB.text = self.dataSource.count > indexPath.row ? self.dataSource[indexPath.row] : @"";
+        cell.icon.image = [UIImage imageNamed:@"defaoutUser"];
+    }
     __weak typeof(self) weakSelf = self;
     cell.block = ^(NSIndexPath *idx) {
-        NSLog(@"===idx:%d",idx.row);
+        weakSelf.selectedIndexPath = idx;
+        [weakSelf showMessageAlertView];
     };
     return cell;
     
@@ -306,6 +323,9 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
+    if (indexPath.row >= self.dataSource.count) {
+        return;
+    }
     self.selectedIndexPath = indexPath;
     NSString *buddyName = [self.dataSource objectAtIndex:indexPath.row];
     if ([self didBuddyExist:buddyName]) {

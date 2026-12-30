@@ -188,13 +188,15 @@
     _leiView.layer.masksToBounds=YES;
     [_scView addSubview:_leiView];
     
+    CGFloat btnWidth = 40;
+    CGFloat btnGap = 7;
+    CGFloat gridWidth = btnWidth * 5 + btnGap * 4;
+    CGFloat gridStartX = (SCREEN_WIDTH - gridWidth) / 2.0f;
     for (int i=0; i<10; i++) {
         NSInteger rows = (i%10)/5;
         NSInteger lie = (i%10)%5;
-        CGFloat XXX = 15;
-        CGFloat btnWidth =40;
         CGFloat btnHeight = 10+(40+10)*rows;
-        CGFloat btnX =XXX+(7 +btnWidth)*lie;
+        CGFloat btnX = gridStartX + (btnGap + btnWidth) * lie;
         UIButton* btn=[UIButton buttonWithType:UIButtonTypeCustom];
         btn.frame=CGRectMake(btnX, btnHeight, btnWidth, btnWidth);
         btn.layer.borderColor=[DH_Color_UIColorFromRGB(0xd64f47) CGColor];

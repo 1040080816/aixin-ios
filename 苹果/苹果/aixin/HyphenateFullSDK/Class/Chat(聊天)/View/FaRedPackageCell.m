@@ -101,7 +101,8 @@
     CGFloat padding = 12.0f;
     CGFloat avatarSize = 40.0f;
     CGFloat gap = 8.0f;
-    CGFloat bubbleW = MIN(MAX(width - padding * 2.0f - avatarSize - gap, 120.0f), 255.0f);
+    CGFloat maxBubbleW = width - padding * 2.0f - avatarSize - gap;
+    CGFloat bubbleW = MIN(MAX(255.0f * width / 390.0f, 180.0f), maxBubbleW);
     CGFloat bubbleH = bubbleW * 85.0f / 255.0f;
     return ceilf(24.0f + bubbleH + 10.0f);
 }
@@ -117,7 +118,8 @@
     CGFloat padding = 12.0f;
     CGFloat avatarSize = 40.0f;
     CGFloat gap = 8.0f;
-    CGFloat bubbleW = MIN(MAX(width - padding * 2.0f - avatarSize - gap, 120.0f), 255.0f);
+    CGFloat maxBubbleW = width - padding * 2.0f - avatarSize - gap;
+    CGFloat bubbleW = MIN(MAX(255.0f * width / 390.0f, 180.0f), maxBubbleW);
     CGFloat bubbleX = width - padding - avatarSize - gap - bubbleW;
     CGFloat bubbleH = bubbleW * 85.0f / 255.0f;
     CGFloat s = bubbleW / 255.0f;
@@ -141,14 +143,14 @@
     self.redPackage.contentMode = UIViewContentModeScaleToFill;
     self.redPackage.backgroundColor = [UIColor clearColor];
 
-    self.cellContentLb.frame = CGRectMake(bubbleX + 11.0f * s, bubbleY + 17.0f * s, bubbleW - 22.0f * s, 36.0f * s);
+    self.cellContentLb.frame = CGRectMake(bubbleX + 12.0f * s, bubbleY + 7.0f * s, bubbleW - 24.0f * s, 52.0f * s);
     self.cellContentLb.font = [UIFont boldSystemFontOfSize:MIN(MAX(15.0f * s, 12.0f), 19.0f)];
     self.cellContentLb.minimumScaleFactor = 0.7f;
     self.cellContentLb.adjustsFontSizeToFitWidth = YES;
     self.cellContentLb.textColor = [UIColor whiteColor];
     self.cellContentLb.numberOfLines = 2;
     self.cellContentLb.lineBreakMode = NSLineBreakByTruncatingTail;
-    self.cellContentLb.textAlignment = NSTextAlignmentRight;
+    self.cellContentLb.textAlignment = NSTextAlignmentCenter;
     self.cellContentLb.backgroundColor = [UIColor clearColor];
 
     self.cellSubContentLb.frame = CGRectMake(bubbleX + 11.0f * s, bubbleY + 38.0f * s, bubbleW - 22.0f * s, 16.0f * s);
