@@ -717,7 +717,7 @@ static NSString *kGroupName = @"GroupName";
     }
     else if (index==1)
     {
-        
+        [self.navigationController pushViewController:[AddFriendViewController new] animated:YES];
     }
     else
     {
@@ -742,7 +742,7 @@ static NSString *kGroupName = @"GroupName";
         UIBarButtonItem * rightBtn = [[UIBarButtonItem alloc]init];
         rightBtn.image=[UIImage imageNamed:@"tongxunlu"];
         rightBtn.target = self;
-        rightBtn.action = @selector(mySet);
+        rightBtn.action = @selector(liaottianAddMethod);
         self.navigationItem.rightBarButtonItem = rightBtn;
         self.navigationItem.leftBarButtonItem = nil;
     }else if (item.tag == 2){
