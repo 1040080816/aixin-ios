@@ -128,6 +128,13 @@ static NSString *kGroupName = @"GroupName";
             if (retmodel.retData) {
                 DHObjectListModel * obj = retmodel.retData;
                 NSDictionary* dict=[obj.list firstObject];
+                if (![dict isKindOfClass:[NSDictionary class]]) {
+                    return;
+                }
+                NSString * noticeContent = dict[@"noticeContent"];
+                if (![noticeContent isKindOfClass:[NSString class]] || noticeContent.length == 0) {
+                    return;
+                }
                 NSString * noticeId = [NSString stringWithFormat:@"%@",dict[@"noticeId"]];
                 NSString * oldNoticeId = [[NSUserDefaults standardUserDefaults] objectForKey:@"defaultContent"];
                 if (oldNoticeId && oldNoticeId.length > 0) {
@@ -148,6 +155,9 @@ static NSString *kGroupName = @"GroupName";
 
 -   (void)createBGView:(NSString*)noticeTitle with:(NSString *)noticeContent
 {
+    if (![noticeContent isKindOfClass:[NSString class]] || noticeContent.length == 0) {
+        return;
+    }
     _bgView=[[UIView alloc] initWithFrame:CGRectMake(0, 0, MainScreenSize_WIDTH, MainScreenSize_HEIGHT)];
     _bgView.backgroundColor=[UIColor clearColor];
     _bgView.userInteractionEnabled=YES;

@@ -160,7 +160,7 @@ static CGFloat cw_contentSizeScale(void)
     self.redPackage.backgroundColor = [UIColor clearColor];
 
     self.cellContentLb.frame = CGRectMake(bubbleX + 60.0f * s, bubbleY + 7.0f * s, bubbleW - 70.0f * s, 52.0f * s);
-    self.cellContentLb.font = [UIFont boldSystemFontOfSize:MIN(MAX(20.0f * s, 15.0f), 30.0f)];
+    self.cellContentLb.font = [UIFont boldSystemFontOfSize:MIN(MAX(22.0f * s, 16.0f), 34.0f)];
     self.cellContentLb.minimumScaleFactor = 0.7f;
     self.cellContentLb.adjustsFontSizeToFitWidth = YES;
     self.cellContentLb.textColor = [UIColor whiteColor];
@@ -176,27 +176,22 @@ static CGFloat cw_contentSizeScale(void)
     self.cellSubContentLb.textColor = [UIColor whiteColor];
     self.cellSubContentLb.textAlignment = NSTextAlignmentRight;
 
-    self.cellPromptLb.frame = CGRectMake(bubbleX + 11.0f * s, bubbleY + bubbleH - 21.0f * s, bubbleW - 22.0f * s, 17.0f * s);
-    self.cellPromptLb.font = [UIFont systemFontOfSize:MIN(MAX(14.0f * s, 11.0f), 20.0f)];
+    self.cellPromptLb.frame = CGRectMake(bubbleX + 12.0f * s, bubbleY + 64.0f * s, bubbleW - 24.0f * s, 21.0f * s);
+    self.cellPromptLb.font = [UIFont systemFontOfSize:MIN(MAX(14.0f * s, 11.0f), 22.0f)];
     self.cellPromptLb.minimumScaleFactor = 0.75f;
     self.cellPromptLb.adjustsFontSizeToFitWidth = YES;
     self.cellPromptLb.textColor = [UIColor colorWithWhite:0.33f alpha:1.0f];
-    self.cellPromptLb.textAlignment = NSTextAlignmentRight;
+    self.cellPromptLb.textAlignment = NSTextAlignmentCenter;
     self.cellPromptLb.lineBreakMode = NSLineBreakByTruncatingTail;
 }
 
 - (void)cw_setRedPacketOpened:(BOOL)opened
 {
     self.cwOpened = opened;
-    self.redPackage.image = [UIImage imageNamed:@"hongbao_wlqzy"];
-    if (self.cwDimView == nil) {
-        self.cwDimView = [[UIView alloc] initWithFrame:self.redPackage.bounds];
-        self.cwDimView.backgroundColor = [UIColor colorWithWhite:0.0f alpha:0.38f];
-        self.cwDimView.userInteractionEnabled = NO;
-        [self.redPackage addSubview:self.cwDimView];
+    self.redPackage.image = [UIImage imageNamed:(opened ? @"whongbao_ylqy" : @"hongbao_wlqzy")];
+    if (self.cwDimView) {
+        self.cwDimView.hidden = YES;
     }
-    self.cwDimView.frame = self.redPackage.bounds;
-    self.cwDimView.hidden = !opened;
 }
 
 - (void)layoutSubviews
