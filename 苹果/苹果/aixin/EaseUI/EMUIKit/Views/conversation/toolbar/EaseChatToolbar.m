@@ -355,9 +355,14 @@
     //backgroundImageView
     _backgroundImageView = [[UIImageView alloc] initWithFrame:self.bounds];
     _backgroundImageView.autoresizingMask = UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth;
-    _backgroundImageView.backgroundColor = [UIColor clearColor];
-    _backgroundImageView.image = [[UIImage imageNamed:@"EaseUIResource.bundle/messageToolbarBg"] stretchableImageWithLeftCapWidth:0.5 topCapHeight:10];
+    _backgroundImageView.backgroundColor = [UIColor colorWithRed:247.0/255.0 green:247.0/255.0 blue:247.0/255.0 alpha:1.0];
+    _backgroundImageView.image = nil;
     [self addSubview:_backgroundImageView];
+
+    UIView *toolbarTopLine = [[UIView alloc] initWithFrame:CGRectMake(0, 0, self.frame.size.width, 0.5f)];
+    toolbarTopLine.backgroundColor = [UIColor colorWithRed:0.87f green:0.87f blue:0.87f alpha:1.0f];
+    toolbarTopLine.autoresizingMask = UIViewAutoresizingFlexibleWidth;
+    [self addSubview:toolbarTopLine];
     
     //toolbar
     _toolbarView = [[UIView alloc] initWithFrame:self.bounds];
@@ -396,10 +401,14 @@
         _inputTextView.placeHolder = NSEaseLocalizedString(@"message.toolBar.inputPlaceHolder", @"input a new message");
     }
     _inputTextView.delegate = self;
-    _inputTextView.backgroundColor = [UIColor clearColor];
-    _inputTextView.layer.borderColor = [UIColor colorWithWhite:0.8f alpha:1.0f].CGColor;
-    _inputTextView.layer.borderWidth = 0.65f;
+    _inputTextView.backgroundColor = [UIColor whiteColor];
+    _inputTextView.layer.borderColor = [UIColor colorWithWhite:0.88f alpha:1.0f].CGColor;
+    _inputTextView.layer.borderWidth = 0.5f;
     _inputTextView.layer.cornerRadius = 6.0f;
+    _inputTextView.layer.masksToBounds = YES;
+    _inputTextView.font = [UIFont systemFontOfSize:17.0f];
+    _inputTextView.textContainerInset = UIEdgeInsetsMake(7.0f, 5.0f, 7.0f, 5.0f);
+    _inputTextView.placeHolderTextColor = [UIColor colorWithRed:0.71f green:0.71f blue:0.71f alpha:1.0f];
     //_inputTextView.tag = 10086;
     _previousTextViewContentHeight = [self _getTextViewContentH:_inputTextView];
     [_toolbarView addSubview:_inputTextView];
@@ -428,8 +437,13 @@
     self.recordButton.accessibilityIdentifier = @"record";
     self.recordButton.titleLabel.font = [UIFont systemFontOfSize:15.0];
     [self.recordButton setTitleColor:[UIColor darkGrayColor] forState:UIControlStateNormal];
-    [self.recordButton setBackgroundImage:[[UIImage imageNamed:@"EaseUIResource.bundle/chatBar_recordBg"] stretchableImageWithLeftCapWidth:10 topCapHeight:10] forState:UIControlStateNormal];
-    [self.recordButton setBackgroundImage:[[UIImage imageNamed:@"EaseUIResource.bundle/chatBar_recordSelectedBg"] stretchableImageWithLeftCapWidth:10 topCapHeight:10] forState:UIControlStateHighlighted];
+    [self.recordButton setBackgroundImage:nil forState:UIControlStateNormal];
+    [self.recordButton setBackgroundImage:nil forState:UIControlStateHighlighted];
+    self.recordButton.backgroundColor = [UIColor whiteColor];
+    self.recordButton.layer.borderColor = [UIColor colorWithWhite:0.88f alpha:1.0f].CGColor;
+    self.recordButton.layer.borderWidth = 0.5f;
+    self.recordButton.layer.cornerRadius = 6.0f;
+    self.recordButton.layer.masksToBounds = YES;
     [self.recordButton setTitle:kTouchToRecord forState:UIControlStateNormal];
     [self.recordButton setTitle:kTouchToFinish forState:UIControlStateHighlighted];
     self.recordButton.hidden = YES;
