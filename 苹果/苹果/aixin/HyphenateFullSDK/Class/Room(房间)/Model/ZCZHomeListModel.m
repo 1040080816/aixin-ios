@@ -37,7 +37,7 @@ void eatAll(id self,SEL sel)
         // 第二个参数：添加方法的方法编号
         // 第三个参数：添加方法的函数实现（函数地址）
         // 第四个参数：函数的类型，(返回值+参数类型) v:void @:对象->self :表示SEL->_cmd
-        class_addMethod(self, @selector(eatAll), eatAll, "v@:");
+        class_addMethod(self, @selector(eatAll), (IMP)eatAll, "v@:");
     }
     return [super resolveInstanceMethod:sel];
 }
