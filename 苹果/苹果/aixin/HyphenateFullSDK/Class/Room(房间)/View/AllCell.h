@@ -11,4 +11,5 @@
 @interface AllCell : UITableViewCell
 @property (weak, nonatomic) IBOutlet UILabel *label1;
 
++ (CGFloat)cw_rowHeightForWidth:(CGFloat)width;
 @end

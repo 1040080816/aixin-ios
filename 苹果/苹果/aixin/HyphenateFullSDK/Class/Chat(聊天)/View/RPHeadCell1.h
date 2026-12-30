@@ -12,4 +12,5 @@
 @property (weak, nonatomic) IBOutlet UIImageView *iconImg;
 @property (weak, nonatomic) IBOutlet UILabel *userName;
 @property (weak, nonatomic) IBOutlet UILabel *msg;
++ (CGFloat)cw_heightForWidth:(CGFloat)width;
 @end

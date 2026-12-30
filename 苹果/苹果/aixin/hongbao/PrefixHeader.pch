@@ -149,11 +149,11 @@
 #define kScreen_Height   ([UIScreen mainScreen].bounds.size.height)
 #define kScreen_Width    ([UIScreen mainScreen].bounds.size.width)
 
-//NavBar高度
-#define SCREEN_StatuBarHeight (SCREEN_HEIGHT==812||SCREEN_HEIGHT==896?44:20)
-#define SCREEN_NavigationBarHeight (SCREEN_HEIGHT==812||SCREEN_HEIGHT==896?88:64)
-#define SCREEN_TabBarHeight (SCREEN_HEIGHT==812||SCREEN_HEIGHT==896?83:49)
-#define SCREEN_TabBarFootHeight (SCREEN_HEIGHT==812||SCREEN_HEIGHT==896?34:0)
+//NavBar高度（按系统状态栏/安全区实际高度自适应，兼容刘海屏、灵动岛机型）
+#define SCREEN_StatuBarHeight (MAX([UIApplication sharedApplication].statusBarFrame.size.height, 20.0))
+#define SCREEN_NavigationBarHeight (SCREEN_StatuBarHeight + 44.0)
+#define SCREEN_TabBarFootHeight (MAX([UIApplication sharedApplication].keyWindow.safeAreaInsets.bottom, 0.0))
+#define SCREEN_TabBarHeight (SCREEN_TabBarFootHeight + 49.0)
 
 //分享页面回来，跳往搜索页
 #define mainNoti_Share_gotoSearchVC @"Noti_Share_gotoSearchVC"

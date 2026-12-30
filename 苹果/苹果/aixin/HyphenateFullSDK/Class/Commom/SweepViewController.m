@@ -10,9 +10,11 @@
 #import "PersonalDetailsViewController.h"
 #import "MyAPI.h"
 #import "ChatViewController2.h"
+#import "SGQRCodeAlbumManager.h"
 
-@interface SweepViewController ()
-
+@interface SweepViewController () <SGQRCodeAlbumManagerDelegate>
+@property (nonatomic, strong) UIButton *cwAlbumButton;
+@property (nonatomic, assign) BOOL cwQRHandled;
 @end
 
 @implementation SweepViewController
@@ -45,11 +47,36 @@
     
     timer = [NSTimer scheduledTimerWithTimeInterval:.02 target:self selector:@selector(animation1) userInfo:nil repeats:YES];
     
+    // 相册选择二维码
+    UIButton *albumButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    albumButton.backgroundColor = [UIColor colorWithWhite:0.0f alpha:0.45f];
+    albumButton.layer.cornerRadius = 22.0f;
+    albumButton.layer.masksToBounds = YES;
+    albumButton.titleLabel.font = [UIFont systemFontOfSize:16.0f];
+    [albumButton setTitle:@"从相册选择" forState:UIControlStateNormal];
+    [albumButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+    [albumButton addTarget:self action:@selector(cw_chooseFromAlbum) forControlEvents:UIControlEventTouchUpInside];
+    [self.view addSubview:albumButton];
+    self.cwAlbumButton = albumButton;
+    
     // Do any additional setup after loading the view.
+}
+
+- (void)viewDidLayoutSubviews
+{
+    [super viewDidLayoutSubviews];
+    CGFloat safeBottom = self.view.safeAreaInsets.bottom;
+    CGFloat btnW = 160.0f;
+    CGFloat btnH = 44.0f;
+    CGFloat btnY = self.view.bounds.size.height - safeBottom - btnH - 30.0f;
+    self.cwAlbumButton.frame = CGRectMake((self.view.bounds.size.width - btnW) / 2.0f, btnY, btnW, btnH);
 }
 
 -(void)viewWillAppear:(BOOL)animated
 {
+    [super viewWillAppear:animated];
+    self.cwQRHandled = NO;
+    [self cw_resumeScanning];
     [self setupCamera];
 }
 
@@ -76,6 +103,7 @@
     [super viewWillDisappear:animated];
     
     [timer invalidate];
+    timer = nil;
 }
 
 - (void)setupCamera
@@ -129,20 +157,68 @@
 #pragma mark AVCaptureMetadataOutputObjectsDelegate
 - (void)captureOutput:(AVCaptureOutput *)captureOutput didOutputMetadataObjects:(NSArray *)metadataObjects fromConnection:(AVCaptureConnection *)connection
 {
-    
-    NSString *stringValue;
-    
-    if ([metadataObjects count] >0)
-    {
+    if (self.cwQRHandled) {
+        return;
+    }
+    NSString *stringValue = nil;
+    if ([metadataObjects count] > 0) {
         AVMetadataMachineReadableCodeObject * metadataObject = [metadataObjects objectAtIndex:0];
         stringValue = metadataObject.stringValue;
-        
     }
-    
-    [_session stopRunning];
-    [timer invalidate];
+    if ([MyTool JudgeIsEmpty:stringValue]) {
+        return;
+    }
+    [self cw_handleQRString:stringValue];
+}
 
-    NSDictionary* dict=[MyTool dictionaryWithJsonString:[DH_EncryptAndDecrypt decryptWithContent:stringValue key:AppAesKey]];
+- (void)cw_chooseFromAlbum
+{
+    [SGQRCodeAlbumManager sharedManager].delegate = self;
+    [[SGQRCodeAlbumManager sharedManager] SG_readQRCodeFromAlbumWithCurrentController:self];
+}
+
+#pragma mark - SGQRCodeAlbumManagerDelegate
+
+- (void)QRCodeAlbumManagerDidCancelWithImagePickerController:(SGQRCodeAlbumManager *)albumManager
+{
+    [self cw_resumeScanning];
+}
+
+- (void)QRCodeAlbumManager:(SGQRCodeAlbumManager *)albumManager didFinishPickingMediaWithResult:(NSString *)result
+{
+    [self cw_handleQRString:result];
+}
+
+- (void)cw_resumeScanning
+{
+    if (timer == nil || !timer.isValid) {
+        timer = nil;
+        upOrdown = NO;
+        num = 0;
+        timer = [NSTimer scheduledTimerWithTimeInterval:.02 target:self selector:@selector(animation1) userInfo:nil repeats:YES];
+    }
+    if (self.session && !self.session.isRunning) {
+        [self.session startRunning];
+    }
+}
+
+- (void)cw_handleQRString:(NSString *)stringValue
+{
+    if (self.cwQRHandled || [MyTool JudgeIsEmpty:stringValue]) {
+        return;
+    }
+    self.cwQRHandled = YES;
+    [self.session stopRunning];
+    [timer invalidate];
+    timer = nil;
+
+    NSDictionary *dict = [MyTool dictionaryWithJsonString:[DH_EncryptAndDecrypt decryptWithContent:stringValue key:AppAesKey]];
+    if (![dict isKindOfClass:[NSDictionary class]] || dict.count == 0) {
+        self.cwQRHandled = NO;
+        [self cw_resumeScanning];
+        [SVProgressHUD showInfoWithStatus:@"无法识别该二维码"];
+        return;
+    }
     if ([dict[@"type"] isEqualToString:@"room"]) {
         [self cw_joinRoomWithDict:dict];
         return;
@@ -150,7 +226,7 @@
     PersonalDetailsViewController* pd=[[PersonalDetailsViewController alloc] init];
     pd.dic=dict;
     [self.navigationController pushViewController:pd animated:YES];
-    
+
     NSLog(@"dic=%@",dict);
 }
 
@@ -184,10 +260,14 @@
             [weakSelf.navigationController pushViewController:chatVC animated:YES];
         } else {
             [SVProgressHUD showInfoWithStatus:retmodel.retMsg];
+            weakSelf.cwQRHandled = NO;
+            [weakSelf cw_resumeScanning];
         }
     } WithFailure:^(NSError * _Nonnull error) {
         [SVProgressHUD dismiss];
         [SVProgressHUD showErrorWithStatus:@"连接超时"];
+        weakSelf.cwQRHandled = NO;
+        [weakSelf cw_resumeScanning];
     }];
 }
 

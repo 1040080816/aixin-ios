@@ -2311,8 +2311,12 @@
             }
         }
         NSString * msgType = [model.message.ext objectForKey:@"msgType"];
-        //发红包、转账
-        if ([msgType isEqualToString:HX_redMsg] || [msgType isEqualToString:HX_redMsg_turn]) {
+        //发红包
+        if ([msgType isEqualToString:HX_redMsg] || [msgType isEqualToString:@"basiccrowdcbag"] || [msgType isEqualToString:@"perredbag"]) {
+            return [FaRedPackageCell cw_heightForWidth:tableView.frame.size.width];
+        }
+        //转账
+        if ([msgType isEqualToString:HX_redMsg_turn]) {
             return 125;
         }
         //充值、晋升代理
@@ -2329,9 +2333,6 @@
         //红包消息--被退回
         if ([msgType isEqualToString:HX_redMsg_returngo]) {
             return 220;
-        }
-        if ([msgType isEqualToString: @"basiccrowdcbag"] || [msgType isEqualToString: @"perredbag"]) {
-            return 125;
         }
         //惩罚、加入房间、退出房间、踢人、福利包、已抢完
         if ([msgType isEqualToString:HX_redMsg_punishment] || [msgType isEqualToString:HX_redMsg_adduser] || [msgType isEqualToString:HX_redMsg_deluser] || [msgType isEqualToString:HX_redMsg_shotuser] || [msgType isEqualToString: HX_redMsg_welfare] || [msgType isEqualToString: HX_redMsg_rabend] || [msgType isEqualToString:HX_redMsg_rename] || [msgType isEqualToString: HX_redMsg_rab]) {

@@ -373,39 +373,40 @@ didFinishLaunchingWithOptions:launchOptions
 
 -   (void)receiveData:(NSDictionary*)dict
 {
-    if ([dict[@"updateState"] integerValue]==1) {
-        //获取APP自身版本号
-        NSString *localVersion = [NSString stringWithFormat:@"%@",[[[NSBundle mainBundle] infoDictionary] objectForKey:@"CFBundleShortVersionString"]];
-        if (![dict[@"verInformat"] isEqualToString:localVersion]) {
-            UIAlertController *alertVc = [UIAlertController alertControllerWithTitle:@"提示" message:@"您的App不是最新版本，请问是否更新?" preferredStyle:UIAlertControllerStyleAlert];
-            UIAlertAction *action2 = [UIAlertAction actionWithTitle:@"去更新" style:UIAlertActionStyleDestructive handler:^(UIAlertAction * _Nonnull action) {
-                //跳转到AppStore，该App下载界面
-                NSURL *url = [NSURL URLWithString:dict[@"updateAddress"]];
-                [[UIApplication sharedApplication]openURL:url];
-            }];
-            [alertVc addAction:action2];
-            [[UIApplication sharedApplication].keyWindow.rootViewController presentViewController:alertVc animated:YES completion:nil];
-        }
+    if (![dict isKindOfClass:[NSDictionary class]]) {
+        return;
     }
-    else
-    {
-        //获取APP自身版本号
-        NSString *localVersion = [NSString stringWithFormat:@"%@",[[[NSBundle mainBundle] infoDictionary] objectForKey:@"CFBundleShortVersionString"]];
-        if (![dict[@"verInformat"] isEqualToString:localVersion]) {
-            UIAlertController *alertVc = [UIAlertController alertControllerWithTitle:@"提示" message:@"您的App不是最新版本，请问是否更新?" preferredStyle:UIAlertControllerStyleAlert];
-            UIAlertAction *action1 = [UIAlertAction actionWithTitle:@"暂不更新" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
-                //                    [alertVc dismissViewControllerAnimated:YES completion:nil];
-            }];
-            [alertVc addAction:action1];
-            UIAlertAction *action2 = [UIAlertAction actionWithTitle:@"去更新" style:UIAlertActionStyleDestructive handler:^(UIAlertAction * _Nonnull action) {
-                //跳转到AppStore，该App下载界面
-                NSURL *url = [NSURL URLWithString:dict[@"updateAddress"]];
-                [[UIApplication sharedApplication]openURL:url];
-            }];
-            [alertVc addAction:action2];
-            [[UIApplication sharedApplication].keyWindow.rootViewController presentViewController:alertVc animated:YES completion:nil];
-        }
+    id verObj = dict[@"verInformat"];
+    id addressObj = dict[@"updateAddress"];
+    if (![verObj isKindOfClass:[NSString class]] || [(NSString *)verObj length] == 0) {
+        return;
     }
+    if (![addressObj isKindOfClass:[NSString class]] || [(NSString *)addressObj length] == 0) {
+        return;
+    }
+    NSString *localVersion = [NSString stringWithFormat:@"%@", [[[NSBundle mainBundle] infoDictionary] objectForKey:@"CFBundleShortVersionString"]];
+    if ([(NSString *)verObj isEqualToString:localVersion]) {
+        return;
+    }
+    NSURL *url = [NSURL URLWithString:(NSString *)addressObj];
+    if (url == nil || url.scheme.length == 0) {
+        return;
+    }
+    dispatch_async(dispatch_get_main_queue(), ^{
+        UIWindow *window = [UIApplication sharedApplication].keyWindow;
+        UIViewController *rootVC = window.rootViewController;
+        if (rootVC == nil || rootVC.presentedViewController != nil) {
+            return;
+        }
+        UIAlertController *alertVc = [UIAlertController alertControllerWithTitle:@"提示" message:@"您的App不是最新版本，请问是否更新?" preferredStyle:UIAlertControllerStyleAlert];
+        UIAlertAction *action1 = [UIAlertAction actionWithTitle:@"暂不更新" style:UIAlertActionStyleDefault handler:nil];
+        [alertVc addAction:action1];
+        UIAlertAction *action2 = [UIAlertAction actionWithTitle:@"去更新" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+            [[UIApplication sharedApplication] openURL:url];
+        }];
+        [alertVc addAction:action2];
+        [rootVC presentViewController:alertVc animated:YES completion:nil];
+    });
 }
 
 @end

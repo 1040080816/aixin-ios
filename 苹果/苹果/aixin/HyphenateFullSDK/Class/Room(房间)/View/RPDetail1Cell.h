@@ -21,4 +21,5 @@
 
 -(void)setStatusViewShowWithStatus:(NSInteger)status;
 
++ (CGFloat)cw_rowHeightForWidth:(CGFloat)width;
 @end

@@ -30,4 +30,5 @@
 @property (strong, nonatomic) EaseBubbleView *bubbleView;
 @property (nonatomic,strong)NSIndexPath *indexPath;
 -(void)fuzhi:(id<IMessageModel>)model WithIndexPath:(NSIndexPath *)indexPath;
++ (CGFloat)cw_heightForWidth:(CGFloat)width;
 @end

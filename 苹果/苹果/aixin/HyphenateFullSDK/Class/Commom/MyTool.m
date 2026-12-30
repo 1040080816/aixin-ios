@@ -546,31 +546,27 @@
     return str;
 }
 +(UIFont*)FONT:(int)size{
-    //4 4s SE
-    if ([UIScreen mainScreen].bounds.size.height <= 480.000000) {
-        UIFont *font4 = [UIFont systemFontOfSize:size-4];
-        return font4;
+    CGFloat height = [UIScreen mainScreen].bounds.size.height;
+    CGFloat width = [UIScreen mainScreen].bounds.size.width;
+    // 4 / 4s
+    if (height <= 480.0) {
+        return [UIFont systemFontOfSize:size - 4];
     }
-    //5 5s
-    else if ([UIScreen mainScreen].bounds.size.height<= 568.000000) {
-        UIFont *font5 = [UIFont systemFontOfSize:size-3];
-        return font5;
+    // 5 / 5s
+    if (height <= 568.0) {
+        return [UIFont systemFontOfSize:size - 3];
     }
-    // 6 6s 7
-   else if ([UIScreen mainScreen].bounds.size.height <= 667.000000) {
-        UIFont *font6 = [UIFont systemFontOfSize:size];
-        return font6;
+    // 6 / 7 / 8 / SE2 / SE3
+    if (width <= 375.0) {
+        return [UIFont systemFontOfSize:size];
     }
-    // 6P 7P
-   else if ([UIScreen mainScreen].bounds.size.height <= 736.000000) {
-        UIFont *font7P = [UIFont systemFontOfSize:size+1];
-        return font7P;
-   }else if ([UIScreen mainScreen].bounds.size.height <= 736.000000){
-       UIFont *font7P = [UIFont systemFontOfSize:size+1];
-       return font7P;
-   }
-    return [UIFont systemFontOfSize:size-4];
-    
+    // 6P / 7P / 8P
+    if (width <= 414.0) {
+        return [UIFont systemFontOfSize:size + 1];
+    }
+    // 全面屏机型按宽度适度放大，最高 1.12 倍
+    CGFloat scale = MIN(width / 390.0, 1.12);
+    return [UIFont systemFontOfSize:size * scale];
 }
 //将json字符串转化为数组
 +(NSArray *)ArrayWithJsonString:(NSString *)jsonString {

@@ -89,6 +89,16 @@
 
 #pragma mark - 自适应布局
 
++ (CGFloat)cw_heightForWidth:(CGFloat)width
+{
+    CGFloat padding = 12.0f;
+    CGFloat avatarSize = 40.0f;
+    CGFloat gap = 8.0f;
+    CGFloat bubbleW = MAX(width - padding * 2.0f - avatarSize - gap, 120.0f);
+    CGFloat bubbleH = bubbleW * 85.0f / 255.0f;
+    return ceilf(24.0f + bubbleH + 10.0f);
+}
+
 - (void)cw_layoutBubbleForWidth:(CGFloat)width
 {
     if (width <= 0) {
@@ -99,23 +109,21 @@
 
     CGFloat padding = 12.0f;
     CGFloat avatarSize = 40.0f;
-    CGFloat bubbleX = padding + avatarSize + 8.0f;
-    CGFloat bubbleW = width - bubbleX - 12.0f;
-    if (bubbleW < 140.0f) {
-        bubbleW = MAX(width - bubbleX - 6.0f, 100.0f);
-    }
-    CGFloat nameH = 18.0f;
-    CGFloat bubbleY = 4.0f + nameH + 2.0f;
-    CGFloat bubbleH = 88.0f;
+    CGFloat gap = 8.0f;
+    CGFloat bubbleX = padding + avatarSize + gap;
+    CGFloat bubbleW = MAX(width - padding * 2.0f - avatarSize - gap, 120.0f);
+    CGFloat bubbleH = bubbleW * 85.0f / 255.0f;
+    CGFloat s = bubbleW / 255.0f;
+    CGFloat bubbleY = 24.0f;
 
-    self.iconImage.frame = CGRectMake(padding, 14.0f, avatarSize, avatarSize);
+    self.iconImage.frame = CGRectMake(padding, bubbleY, avatarSize, avatarSize);
     self.iconImage.contentMode = UIViewContentModeScaleAspectFill;
     self.iconImage.layer.cornerRadius = avatarSize / 2.0f;
     self.iconImage.layer.masksToBounds = YES;
     self.iconImage.backgroundColor = [UIColor clearColor];
 
-    self.nameLabel.frame = CGRectMake(bubbleX, 4.0f, bubbleW, nameH);
-    self.nameLabel.font = [UIFont systemFontOfSize:12.0f];
+    self.nameLabel.frame = CGRectMake(bubbleX, 4.0f, bubbleW, 18.0f);
+    self.nameLabel.font = [UIFont systemFontOfSize:MIN(MAX(12.0f * s, 11.0f), 15.0f)];
     self.nameLabel.textColor = [UIColor colorWithWhite:0.45f alpha:1.0f];
     self.nameLabel.backgroundColor = [UIColor clearColor];
     self.nameLabel.textAlignment = NSTextAlignmentLeft;
@@ -126,29 +134,29 @@
     self.redPackage.contentMode = UIViewContentModeScaleToFill;
     self.redPackage.backgroundColor = [UIColor clearColor];
 
-    self.cellContentLb.frame = CGRectMake(bubbleX + 16.0f, bubbleY + 14.0f, bubbleW - 32.0f, 42.0f);
-    self.cellContentLb.font = [UIFontMetrics.defaultMetrics scaledFontForFont:[UIFont boldSystemFontOfSize:16.0f]];
-    self.cellContentLb.adjustsFontForContentSizeCategory = YES;
-    self.cellContentLb.minimumScaleFactor = 0.78f;
+    self.cellContentLb.frame = CGRectMake(bubbleX + 11.0f * s, bubbleY + 17.0f * s, bubbleW - 22.0f * s, 36.0f * s);
+    self.cellContentLb.font = [UIFont boldSystemFontOfSize:MIN(MAX(15.0f * s, 12.0f), 19.0f)];
+    self.cellContentLb.minimumScaleFactor = 0.7f;
     self.cellContentLb.adjustsFontSizeToFitWidth = YES;
     self.cellContentLb.textColor = [UIColor whiteColor];
     self.cellContentLb.numberOfLines = 2;
     self.cellContentLb.lineBreakMode = NSLineBreakByTruncatingTail;
+    self.cellContentLb.textAlignment = NSTextAlignmentLeft;
     self.cellContentLb.backgroundColor = [UIColor clearColor];
 
-    self.cellSubContentLb.frame = CGRectMake(bubbleX + 16.0f, bubbleY + 56.0f, bubbleW - 32.0f, 16.0f);
-    self.cellSubContentLb.font = [UIFontMetrics.defaultMetrics scaledFontForFont:[UIFont systemFontOfSize:12.0f]];
-    self.cellSubContentLb.adjustsFontForContentSizeCategory = YES;
-    self.cellSubContentLb.minimumScaleFactor = 0.75f;
+    self.cellSubContentLb.frame = CGRectMake(bubbleX + 11.0f * s, bubbleY + 38.0f * s, bubbleW - 22.0f * s, 16.0f * s);
+    self.cellSubContentLb.font = [UIFont systemFontOfSize:MIN(MAX(13.0f * s, 10.0f), 16.0f)];
+    self.cellSubContentLb.minimumScaleFactor = 0.7f;
     self.cellSubContentLb.adjustsFontSizeToFitWidth = YES;
     self.cellSubContentLb.textColor = [UIColor whiteColor];
+    self.cellSubContentLb.textAlignment = NSTextAlignmentLeft;
 
-    self.cellPromptLb.frame = CGRectMake(bubbleX + 16.0f, bubbleY + bubbleH - 26.0f, bubbleW - 32.0f, 20.0f);
-    self.cellPromptLb.font = [UIFontMetrics.defaultMetrics scaledFontForFont:[UIFont systemFontOfSize:11.0f]];
-    self.cellPromptLb.adjustsFontForContentSizeCategory = YES;
+    self.cellPromptLb.frame = CGRectMake(bubbleX + 11.0f * s, bubbleY + bubbleH - 21.0f * s, bubbleW - 22.0f * s, 17.0f * s);
+    self.cellPromptLb.font = [UIFont systemFontOfSize:MIN(MAX(13.0f * s, 10.0f), 16.0f)];
     self.cellPromptLb.minimumScaleFactor = 0.75f;
     self.cellPromptLb.adjustsFontSizeToFitWidth = YES;
-    self.cellPromptLb.textColor = [UIColor colorWithWhite:1.0f alpha:0.85f];
+    self.cellPromptLb.textColor = [UIColor colorWithWhite:0.33f alpha:1.0f];
+    self.cellPromptLb.textAlignment = NSTextAlignmentLeft;
     self.cellPromptLb.lineBreakMode = NSLineBreakByTruncatingTail;
 }
 

@@ -15,4 +15,5 @@
 @property (weak, nonatomic) IBOutlet UILabel *msg;
 @property (weak, nonatomic) IBOutlet UILabel *label1;
 
++ (CGFloat)cw_heightForWidth:(CGFloat)width;
 @end

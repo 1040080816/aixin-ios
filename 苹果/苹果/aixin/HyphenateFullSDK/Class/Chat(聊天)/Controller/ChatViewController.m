@@ -405,11 +405,17 @@
     
     [self.view addSubview:self.gragView];
     [self.gragView addSubview:self.redPackageView];
+    CGFloat rpWidth = SWidth * 0.88f;
+    CGFloat rpHeight = rpWidth * 868.0f / 650.0f;
+    CGFloat rpMaxHeight = SHeight - 160.0f;
+    if (rpHeight > rpMaxHeight) {
+        rpHeight = rpMaxHeight;
+        rpWidth = rpHeight * 650.0f / 868.0f;
+    }
     [self.redPackageView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.center.equalTo(self.gragView);
-        
-        make.width.mas_equalTo(SWidth*0.88);
-        make.height.mas_equalTo(SHeight*0.65);
+        make.width.mas_equalTo(rpWidth);
+        make.height.mas_equalTo(rpHeight);
     }];
     //红包上面取消视图
     UIImageView *img1 = [[UIImageView alloc]init];
@@ -432,9 +438,9 @@
     UIView *view1 = [[UIView alloc]init];
     [self.redPackageView addSubview:view1];
     [view1 mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.top.equalTo(self.redPackageView).offset(SHeight*0.362);
+        make.top.equalTo(self.redPackageView).offset(rpHeight*0.557);
         make.centerX.equalTo(self.redPackageView);
-        make.width.height.mas_equalTo(SHeight*0.15);
+        make.width.height.mas_equalTo(rpHeight*0.2308);
     }];
     
     //红包上面的开
@@ -443,9 +449,9 @@
     [view1 addSubview:img2];
     self.zhuan = img2;
     [img2 mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.top.equalTo(self.redPackageView).offset(SHeight*0.362);
+        make.top.equalTo(self.redPackageView).offset(rpHeight*0.557);
         make.centerX.equalTo(self.redPackageView);
-        make.width.height.mas_equalTo(SHeight*0.15);
+        make.width.height.mas_equalTo(rpHeight*0.2308);
     }];
     //头像
     UIImageView *headImg = [[UIImageView alloc]init];
@@ -454,9 +460,9 @@
     [self.redPackageView addSubview:headImg];
     self.headIcon = headImg;
     [headImg mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.top.equalTo(self.redPackageView).offset(SHeight*0.05997);
+        make.top.equalTo(self.redPackageView).offset(rpHeight*0.0923);
         make.centerX.equalTo(self.redPackageView);
-        make.width.height.mas_equalTo(SHeight*0.15*0.5);
+        make.width.height.mas_equalTo(rpHeight*0.1154);
     }];
     headImg.layer.cornerRadius = 5;
     headImg.layer.masksToBounds = YES;
@@ -464,34 +470,49 @@
     UILabel *label1 = [[UILabel alloc]init];
     label1.text = @"";
     label1.font = [MyTool FONT:17];
+    label1.numberOfLines = 1;
+    label1.adjustsFontSizeToFitWidth = YES;
+    label1.minimumScaleFactor = 0.6f;
+    label1.lineBreakMode = NSLineBreakByTruncatingTail;
     label1.textColor  =[UIColor colorWithRed:255/255.0 green:226/255.0 blue:177/255.0 alpha:1.0];
     self.nickNameLabel = label1;
     [self.redPackageView addSubview:label1];
     [label1 mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.top.equalTo(headImg.mas_bottom).offset(SHeight*0.0149925);
+        make.top.equalTo(headImg.mas_bottom).offset(rpHeight*0.0231);
         make.centerX.equalTo(self.redPackageView);
+        make.width.mas_lessThanOrEqualTo(self.redPackageView.mas_width).offset(-32);
         
     }];
     //
     UILabel *label2 = [[UILabel alloc]init];
     label2.text = @"发了一个红包哦，金额随机";
     label2.font = [MyTool FONT:13];
+    label2.numberOfLines = 1;
+    label2.adjustsFontSizeToFitWidth = YES;
+    label2.minimumScaleFactor = 0.6f;
+    label2.lineBreakMode = NSLineBreakByTruncatingTail;
     label2.textColor  =[UIColor colorWithRed:255/255.0 green:226/255.0 blue:177/255.0 alpha:1.0];
     [self.redPackageView addSubview:label2];
     [label2 mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.top.equalTo(label1.mas_bottom).offset(SHeight*0.0149925);
+        make.top.equalTo(label1.mas_bottom).offset(rpHeight*0.0231);
         make.centerX.equalTo(self.redPackageView);
+        make.width.mas_lessThanOrEqualTo(self.redPackageView.mas_width).offset(-32);
         
     }];
     UILabel *label3 = [[UILabel alloc]init];
     label3.text = @"恭喜发财，大吉大利";
     self.msgLabel = label3;
     label3.font = [MyTool FONT:20];
+    label3.numberOfLines = 2;
+    label3.adjustsFontSizeToFitWidth = YES;
+    label3.minimumScaleFactor = 0.65f;
+    label3.lineBreakMode = NSLineBreakByWordWrapping;
     label3.textColor  =[UIColor colorWithRed:255/255.0 green:226/255.0 blue:177/255.0 alpha:1.0];
     [self.redPackageView addSubview:label3];
     [label3 mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.top.equalTo(label2.mas_bottom).offset(SHeight*0.052473);
+        make.top.equalTo(label2.mas_bottom).offset(rpHeight*0.0807);
         make.centerX.equalTo(self.redPackageView);
+        make.width.mas_lessThanOrEqualTo(self.redPackageView.mas_width).offset(-32);
         
     }];
     //抢红包视图上面的点击事件
@@ -499,9 +520,9 @@
     [btn2 addTarget:self action:@selector(RabRPAction) forControlEvents:UIControlEventTouchUpInside];
     [self.redPackageView addSubview:btn2];
     [btn2 mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.top.equalTo(self.redPackageView).offset(SHeight*0.3);
+        make.top.equalTo(self.redPackageView).offset(rpHeight*0.4615);
         make.centerX.equalTo(self.redPackageView);
-        make.width.height.mas_equalTo(SHeight*0.25);
+        make.width.height.mas_equalTo(rpHeight*0.3846);
         
     }];
     self.kaiBtn = btn2;
@@ -511,7 +532,7 @@
     label4.textColor = [UIColor colorWithRed:255/255.0 green:226/255.0 blue:177/255.0 alpha:1.0];
     [self.redPackageView addSubview:label4];
     [label4 mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.bottom.equalTo(self.redPackageView.mas_bottom).offset(-SHeight*0.04497);
+        make.bottom.equalTo(self.redPackageView.mas_bottom).offset(-rpHeight*0.0692);
         make.centerX.equalTo(self.redPackageView);
         make.width.mas_equalTo(self.redPackageView.mas_width);
     }];
@@ -520,9 +541,9 @@
     [self.redPackageView addSubview:btn3];
     [btn3 mas_makeConstraints:^(MASConstraintMaker *make) {
         
-        make.bottom.equalTo(self.redPackageView.mas_bottom).offset(-SHeight*0.04497);
+        make.bottom.equalTo(self.redPackageView.mas_bottom).offset(-rpHeight*0.0692);
         make.centerX.equalTo(self.redPackageView);
-        make.height.mas_equalTo(SHeight*0.074);
+        make.height.mas_equalTo(rpHeight*0.1138);
         make.width.mas_equalTo(self.redPackageView.mas_width);
     }];
     

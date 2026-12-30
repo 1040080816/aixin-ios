@@ -30,7 +30,7 @@
 }
 -(UITableView *)tableView{
     if (nil == _tableView){
-        _tableView = [[UITableView alloc]initWithFrame:CGRectMake(0, 64, self.view.width, self.view.height-64) style:UITableViewStylePlain];
+        _tableView = [[UITableView alloc]initWithFrame:CGRectMake(0, SCREEN_NavigationBarHeight, self.view.width, self.view.height-SCREEN_NavigationBarHeight) style:UITableViewStylePlain];
         _tableView.backgroundColor = [UIColor colorWithRed:242.0/255 green:242.0/255 blue:242.0/255 alpha:242.0/255];
     }
     return _tableView;
@@ -44,7 +44,7 @@
 -(void)config{
     
     self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageNamed:@"矩形-lp"]];
-    UIImageView *view1 = [[UIImageView alloc]initWithFrame:CGRectMake(0, 0, self.view.width, 64)];
+    UIImageView *view1 = [[UIImageView alloc]initWithFrame:CGRectMake(0, 0, self.view.width, SCREEN_NavigationBarHeight)];
     view1.image = [UIImage imageNamed:@"矩形-lp"];
     [self.view addSubview:view1];
     UIButton *btn1 = [[UIButton alloc]init];
@@ -55,19 +55,20 @@
     btn1.userInteractionEnabled = YES;
     [btn1 mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.equalTo(view1).offset(5);
-        make.top.equalTo(view1).offset(24);
-        make.height.mas_equalTo(30);
+        make.top.equalTo(view1).offset(SCREEN_StatuBarHeight + 2.0f);
+        make.height.mas_equalTo(40);
         make.width.mas_equalTo(20);
         
     }];
     UILabel *label1 = [[UILabel alloc]init];
     label1.text = @"返回";
     label1.textColor = [UIColor whiteColor];
+    label1.font = [UIFont systemFontOfSize:16.0f];
     [view1 addSubview:label1];
     [label1 mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.equalTo(btn1.mas_right).offset(5);
-        make.height.mas_equalTo(30);
-        make.width.mas_equalTo(40);
+        make.height.mas_equalTo(40);
+        make.width.mas_equalTo(50);
         make.centerY.equalTo(btn1.mas_centerY);
     }];
     UIButton *btn2 = [[UIButton alloc]init];
@@ -77,7 +78,7 @@
     [view1 addSubview:btn2];
     [btn2 mas_makeConstraints:^(MASConstraintMaker *make) {
         make.top.left.equalTo(view1);
-        make.height.mas_equalTo(64);
+        make.height.mas_equalTo(SCREEN_NavigationBarHeight);
         make.width.mas_equalTo(100);
     }];
     self.tableView.delegate = self;
@@ -89,7 +90,7 @@
     [self.tableView registerNib:[UINib nibWithNibName:@"AllCell" bundle:nil] forCellReuseIdentifier:@"allcell"];
     self.tableView.tableFooterView = [[UIView alloc] initWithFrame:CGRectZero];
     [self.view addSubview:self.tableView];
-    self.tableHeadView = [[UIImageView alloc]initWithFrame:CGRectMake(0, 64, SWidth, 0)];
+    self.tableHeadView = [[UIImageView alloc]initWithFrame:CGRectMake(0, SCREEN_NavigationBarHeight, SWidth, 0)];
     self.tableHeadView .image = [UIImage imageNamed:@"矩形-lp"];
     [self.view addSubview:self.tableHeadView];
 
@@ -116,16 +117,17 @@
    
 }
 -(CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath{
+    CGFloat width = CGRectGetWidth(tableView.bounds);
     if (indexPath.row == 0) {
          if (![self.mark isEqualToString:@"0"]) {
-            return 200;
+            return [RPHeadCell1 cw_heightForWidth:width];
          }else{
-            return 260;
+            return [RPHeadCell cw_heightForWidth:width];
          }
     }else if (indexPath.row == 1){
-        return 35;
+        return [AllCell cw_rowHeightForWidth:width];
     }else {
-        return 60;
+        return [RPDetail1Cell cw_rowHeightForWidth:width];
     }
 }
 
@@ -161,7 +163,7 @@
             NSString *strOfMoney = [NSString stringWithFormat:@"%.2f%@",money,moneyStr_normal];
             NSMutableAttributedString *str = [[NSMutableAttributedString alloc] initWithString:strOfMoney];
             NSRange range = [strOfMoney rangeOfString:moneyStr_normal];
-            [str addAttribute:NSFontAttributeName value:[UIFont fontWithName:@"Arial" size:15.0] range:range];
+            [str addAttribute:NSFontAttributeName value:[UIFont fontWithName:@"Arial" size:15.0 * MIN(MAX(SCREEN_WIDTH / 375.0f, 0.85f), 1.3f)] range:range];
             [str addAttribute:NSForegroundColorAttributeName value:[UIColor colorWithRed:76/255.0 green:76/255.0 blue:76/255.0 alpha:1.0] range:range];
             cell.money.attributedText = str;
             if ([MyTool JudgeIsEmpty:self.msg]) {

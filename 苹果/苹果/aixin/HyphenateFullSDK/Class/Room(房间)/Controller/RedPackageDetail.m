@@ -175,6 +175,7 @@
     UILabel *label1 = [[UILabel alloc]init];
     label1.text = @"返回";
     label1.textColor = [UIColor whiteColor];
+    label1.font = [UIFont systemFontOfSize:16.0f];
     [view1 addSubview:label1];
     [label1 mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.equalTo(btn1.mas_right).offset(5);
@@ -187,7 +188,7 @@
     UILabel *titleLb = ({
         UILabel *label = [[UILabel alloc]init];
         label.text = @"红包详情";
-        label.font = [UIFont systemFontOfSize:16];
+        label.font = [UIFont systemFontOfSize:17.0f];
         label.textColor = [UIColor whiteColor];
         label;
     });
@@ -217,7 +218,7 @@
     [self.tableView registerNib:[UINib nibWithNibName:@"AllCell" bundle:nil] forCellReuseIdentifier:@"allcell"];
     self.tableView.tableFooterView = [[UIView alloc] initWithFrame:CGRectZero];
     [self.view addSubview:self.tableView];
-    self.tableHeadView = [[UIImageView alloc]initWithFrame:CGRectMake(0, 64, SWidth, 0)];
+    self.tableHeadView = [[UIImageView alloc]initWithFrame:CGRectMake(0, SCREEN_NavigationBarHeight, SWidth, 0)];
     self.tableHeadView .image = [UIImage imageNamed:@"矩形-lp2"];
     [self.view addSubview:self.tableHeadView];
     
@@ -240,12 +241,13 @@
     
 }
 -(CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath{
+    CGFloat width = CGRectGetWidth(tableView.bounds);
     if (indexPath.row == 0) {
-        return 260;
+        return [RPHeadCell cw_heightForWidth:width];
     }else if (indexPath.row == 1){
-        return 35;
+        return [AllCell cw_rowHeightForWidth:width];
     }else {
-        return 60;
+        return [RPDetail1Cell cw_rowHeightForWidth:width];
     }
 }
 
@@ -277,7 +279,7 @@
                     NSString *strOfMoney = [NSString stringWithFormat:@"%.2f%@",money,moneyStr_normal];
                     NSMutableAttributedString *str = [[NSMutableAttributedString alloc] initWithString:strOfMoney];
                     NSRange range = [strOfMoney rangeOfString:moneyStr_normal];
-                    [str addAttribute:NSFontAttributeName value:[UIFont fontWithName:@"Arial" size:15.0] range:range];
+                    [str addAttribute:NSFontAttributeName value:[UIFont fontWithName:@"Arial" size:15.0 * MIN(MAX(SCREEN_WIDTH / 375.0f, 0.85f), 1.3f)] range:range];
                     [str addAttribute:NSForegroundColorAttributeName value:[UIColor colorWithRed:76/255.0 green:76/255.0 blue:76/255.0 alpha:1.0] range:range];
                     cell.money.attributedText = str;
                     
