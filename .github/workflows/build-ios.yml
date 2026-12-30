@@ -61,9 +61,23 @@ jobs:
           path: aixin-unsigned.ipa
           if-no-files-found: error
 
-      - name: Upload build log
-        if: always()
+      - name: Build error summary
+        if: failure()
+        shell: bash
+        run: |
+          set +e
+          {
+            echo '=== errors ==='
+            grep -n -E ' error:|fatal error|BUILD FAILED|The following build commands failed|ld: ' "$GITHUB_WORKSPACE/build.log" | tail -80
+            echo
+            echo '=== tail ==='
+            tail -120 "$GITHUB_WORKSPACE/build.log"
+          } > "$GITHUB_WORKSPACE/error-summary.txt"
+          cat "$GITHUB_WORKSPACE/error-summary.txt"
+
+      - name: Upload error summary
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: build-log
-          path: build.log
+          name: error-summary
+          path: error-summary.txt
