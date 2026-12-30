@@ -480,7 +480,8 @@
 +(NSURLSessionDataTask*)AppCheckUserInfoWithName:(NSString *)name WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE{
     NSMutableDictionary *params = [[NSMutableDictionary alloc]initWithObjectsAndKeys:name,@"phone",nil];
     NSLog(@"%@",params);
-    return [MyBaseAPI post:[NSString stringWithFormat:@"%@/api/frontBase/user/getUserByPhone",mainUrl_Base] params:params success:SUCCESS failure:FAILURE];
+    [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/api/frontBase/user/getUserByPhone",mainUrl_Base] Param:params Result:SUCCESS FailureBlock:FAILURE];
+    return nil;
 }
 #pragma mark - 转账
 +(void)AppTranforMoneyWithPayPassword:(NSString *)payPassword WithFriendUserId:(NSString *)friendUserId WithMoney:(NSString *)money WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE{

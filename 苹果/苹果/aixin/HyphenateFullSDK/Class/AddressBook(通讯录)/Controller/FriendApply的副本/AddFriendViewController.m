@@ -238,23 +238,16 @@
     
     [MyAPI AppCheckUserInfoWithName:_textField.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         [self hideHud];
-        NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
-        NSLog(@"---------%@",dic);
-        
-        if ([result isEqualToString:@"0"]){
-            
-            ZCZPeopleHXModel *model = [ZCZPeopleHXModel mj_objectWithKeyValues:[dic objectForKey:obj_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        if (retmodel.retSuccess) {
+            ZCZPeopleHXModel *model = [ZCZPeopleHXModel mj_objectWithKeyValues:retmodel.retData];
             [MyTool savePeopleMsg:model AndHomeId:model.userid];
             self.model = model;
             [self.tableView reloadData];
             [self beginSearch];
-        }else{
-            
-            [MBProgressHUD showError:message];
+        } else {
+            [MBProgressHUD showError:retmodel.retMsg];
         }
-        
     } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
         [self hideHud];
     }];
