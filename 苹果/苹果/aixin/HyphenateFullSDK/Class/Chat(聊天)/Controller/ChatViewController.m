@@ -316,6 +316,7 @@
                 vc.msg = value.message.ext[@"messageinfo"];
                 vc.mark = @"2";
                 vc.iconImage = model.data.sendHead;
+                vc.modalPresentationStyle = UIModalPresentationFullScreen;
                 [weakself presentViewController:vc animated:YES completion:nil];
             }else{
                 NoPushRPDetail *vc = [NoPushRPDetail new];
@@ -327,6 +328,7 @@
                 vc.timeString = model.data.updTime;
                 vc.iconImage1 = model.data.getHead;
                 vc.otherName = self.nickName;
+                vc.modalPresentationStyle = UIModalPresentationFullScreen;
                 [weakself presentViewController:vc animated:YES completion:nil];
             }
         }
@@ -381,6 +383,7 @@
                 vc.timeString = model.data.updTime;
                 vc.iconImage1 = model.data.getHead;
                 vc.otherName = nameContent;
+                vc.modalPresentationStyle = UIModalPresentationFullScreen;
                 [weakself presentViewController:vc animated:YES completion:nil];
 
             }
@@ -556,6 +559,7 @@
     vc.msg = self.value1.message.ext[@"messageinfo"];
     vc.mark = @"2";
     vc.iconImage = self.model1.data.sendHead;
+    vc.modalPresentationStyle = UIModalPresentationFullScreen;
     [self presentViewController:vc animated:YES completion:nil];
 }
 
@@ -621,6 +625,7 @@
             vc.timeString = model.updTime;
             vc.iconImage1 = model.getHead;
             vc.otherName = nameContent;
+            vc.modalPresentationStyle = UIModalPresentationFullScreen;
             [weakself presentViewController:vc animated:YES completion:nil];
         }
 

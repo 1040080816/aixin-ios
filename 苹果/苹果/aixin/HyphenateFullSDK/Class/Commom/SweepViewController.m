@@ -325,6 +325,27 @@
 
 #pragma mark - 扫码加入房间
 
+- (void)cw_promptRoomPasswordWithDict:(NSDictionary *)dict message:(NSString *)message
+{
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"需要房间密码" message:message preferredStyle:UIAlertControllerStyleAlert];
+    [alert addTextFieldWithConfigurationHandler:^(UITextField * _Nonnull textField) {
+        textField.placeholder = @"请输入房间密码";
+        textField.secureTextEntry = NO;
+    }];
+    __weak typeof(self) weakSelf = self;
+    [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:^(UIAlertAction * _Nonnull action) {
+        weakSelf.cwQRHandled = NO;
+        [weakSelf cw_resumeScanning];
+    }]];
+    [alert addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+        NSString *pwd = alert.textFields.firstObject.text;
+        NSMutableDictionary *newDict = [dict mutableCopy];
+        newDict[@"password"] = pwd ?: @"";
+        [weakSelf cw_joinRoomWithDict:newDict];
+    }]];
+    [self presentViewController:alert animated:YES completion:nil];
+}
+
 - (void)cw_joinRoomWithDict:(NSDictionary *)dict
 {
     NSString *chatId = dict[@"chatId"];
@@ -332,18 +353,24 @@
         [SVProgressHUD showInfoWithStatus:@"房间信息异常"];
         return;
     }
+    NSString *password = dict[@"password"];
     [SVProgressHUD showWithStatus:@"正在加入房间"];
     __weak typeof(self) weakSelf = self;
-    [MyAPI AppJoinRoomWithGroupId:chatId withPassword:nil WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+    [MyAPI AppJoinRoomWithGroupId:chatId withPassword:password WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         [SVProgressHUD dismiss];
         DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
         if (retmodel.retSuccess) {
             ChatViewController2 *chatVC = [[ChatViewController2 alloc] initWithConversationChatter:chatId conversationType:EMConversationTypeChatRoom roomType:[dict[@"roomType"] integerValue]];
             [weakSelf.navigationController pushViewController:chatVC animated:YES];
         } else {
-            [SVProgressHUD showInfoWithStatus:retmodel.retMsg];
-            weakSelf.cwQRHandled = NO;
-            [weakSelf cw_resumeScanning];
+            NSString *msg = [NSString stringWithFormat:@"%@", retmodel.retMsg ?: @""];
+            if ([msg rangeOfString:@"密码"].location != NSNotFound) {
+                [weakSelf cw_promptRoomPasswordWithDict:dict message:msg];
+            } else {
+                [SVProgressHUD showInfoWithStatus:msg];
+                weakSelf.cwQRHandled = NO;
+                [weakSelf cw_resumeScanning];
+            }
         }
     } WithFailure:^(NSError * _Nonnull error) {
         [SVProgressHUD dismiss];

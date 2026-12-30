@@ -31,12 +31,17 @@
 -(UITableView *)tableView{
     if (nil == _tableView){
         _tableView = [[UITableView alloc]initWithFrame:CGRectMake(0, SCREEN_NavigationBarHeight, self.view.width, self.view.height-SCREEN_NavigationBarHeight) style:UITableViewStylePlain];
+        if (@available(iOS 11.0, *)) {
+            _tableView.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
+        }
         _tableView.backgroundColor = [UIColor colorWithRed:242.0/255 green:242.0/255 blue:242.0/255 alpha:242.0/255];
     }
     return _tableView;
 }
 - (void)viewDidLoad {
     [super viewDidLoad];
+    self.modalPresentationStyle = UIModalPresentationFullScreen;
+    self.automaticallyAdjustsScrollViewInsets = NO;
     self.view.backgroundColor = [UIColor whiteColor];
     [self config];
    

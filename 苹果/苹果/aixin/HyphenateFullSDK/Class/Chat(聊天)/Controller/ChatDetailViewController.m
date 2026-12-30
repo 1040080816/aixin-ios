@@ -41,6 +41,7 @@
 @property (nonatomic, copy) NSString *roomNumber;
 @property (nonatomic, copy) NSString *roomAvatar;
 @property (nonatomic, copy) NSString *roomChatId;
+@property (nonatomic, copy) NSString *roomPassword;
 @property (nonatomic, assign) NSInteger roomType;
 @end
 
@@ -97,6 +98,7 @@
                                                 @"roomName": self.roomName ?: @"",
                                                 @"roomNumber": self.roomNumber ?: @"",
                                                 @"chatId": self.roomChatId ?: @"",
+                                                @"password": self.roomPassword ?: @"",
                                                 @"roomType": [NSString stringWithFormat:@"%ld", (long)self.roomType]}];
     NSString *payload = [DH_EncryptAndDecrypt encryptWithContent:json key:AppAesKey];
     qrView.image = [self cw_qrImageWithSize:qrSize content:payload];
@@ -469,6 +471,7 @@
         vc.roomAvatar = main_ImageURLWithDetail(self.homeListModel.roomImg);
     }
     vc.roomChatId = self.groupId;
+    vc.roomPassword = self.homeListModel.password;
     vc.roomType = [self.homeListModel.type integerValue];
     [self.navigationController pushViewController:vc animated:YES];
 }

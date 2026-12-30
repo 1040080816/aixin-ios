@@ -49,6 +49,7 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+    self.modalPresentationStyle = UIModalPresentationFullScreen;
     self.title = @"红包详情";
     self.peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:_homeListModel.huanxinGroupId]];
     self.view.backgroundColor = [UIColor whiteColor];
@@ -217,6 +218,10 @@
     [self.tableView registerNib:[UINib nibWithNibName:@"RPDetailCell" bundle:nil] forCellReuseIdentifier:@"RPDetailCell"];
     [self.tableView registerNib:[UINib nibWithNibName:@"AllCell" bundle:nil] forCellReuseIdentifier:@"allcell"];
     self.tableView.tableFooterView = [[UIView alloc] initWithFrame:CGRectZero];
+    self.automaticallyAdjustsScrollViewInsets = NO;
+    if (@available(iOS 11.0, *)) {
+        self.tableView.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
+    }
     [self.view addSubview:self.tableView];
     self.tableHeadView = [[UIImageView alloc]initWithFrame:CGRectMake(0, SCREEN_NavigationBarHeight, SWidth, 0)];
     self.tableHeadView .image = [UIImage imageNamed:@"矩形-lp2"];

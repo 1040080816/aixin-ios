@@ -1289,6 +1289,7 @@
     vc.type = redMsgModel.msgType;
     vc.redPackageMaster  = redMsgModel.nickname;
     vc.isLoadData = YES;
+    vc.modalPresentationStyle = UIModalPresentationFullScreen;
     [self presentViewController:vc animated:YES completion:nil];
     
     [self raloadUserModel];
