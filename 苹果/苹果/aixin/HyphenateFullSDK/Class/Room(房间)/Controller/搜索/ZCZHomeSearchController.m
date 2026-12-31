@@ -311,7 +311,7 @@
                 [weakSelf.dataSource removeAllObjects];
             }
             
-            NSArray *dataArr = [NSArray arrayWithObjects:[dic objectForKey:obj_Paramter], nil];
+            NSArray *dataArr = [NSArray arrayWithObjects:retmodel.retData, nil];
             
             if ([MyTool isObjectNULL:dataArr]||dataArr.count==0) {
                 if (weakSelf.dataSource.count == 0) {
