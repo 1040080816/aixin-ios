@@ -324,11 +324,12 @@ typedef enum {
             [MyAPI AppChangeRoomWithName:self.roomName.text WithbagAmount:self.redPackageNum.text WithMoney:self.money.text  WithPunishmentMoney:self.feilv.text WithIsWelfare:_isWelfare WithHomeType:_type WithWelfareType:welfareType withPunishType:_PR_status withHuanxinGroupId:_homeListModel.huanxinGroupId  WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
                 [self hideHud];
                 NSDictionary *dic = (NSDictionary *)json;
-                NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-                NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+                DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+                NSString *result = retmodel.retSuccess ? @"0" : @"1";
+                NSString *message = retmodel.retMsg;
                 NSLog(@"---------%@",dic);
                 if ([result isEqualToString:@"0"]){
-                    ZCZHomeListModel *model = [ZCZHomeListModel mj_objectWithKeyValues:[dic objectForKey:obj_Paramter]];
+                    ZCZHomeListModel *model = [ZCZHomeListModel mj_objectWithKeyValues:retmodel.retData];
                     [MyTool saveHomeMsg:model AndHomeId:model.huanxinGroupId];
                     [weakself.navigationController popViewControllerAnimated:YES];
                 }else{
@@ -344,8 +345,9 @@ typedef enum {
             [MyAPI AppCreateRoomWithName:self.roomName.text WithbagAmount:self.redPackageNum.text WithMoney:self.money.text  WithPunishmentMoney:self.feilv.text WithIsWelfare:_isWelfare WithHomeType:_type WithWelfareType:welfareType withPunishType:_PR_status WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
                 [self hideHud];
                 NSDictionary *dic = (NSDictionary *)json;
-                NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-                NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+                DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+                NSString *result = retmodel.retSuccess ? @"0" : @"1";
+                NSString *message = retmodel.retMsg;
                 NSLog(@"---------%@",dic);
                 if ([result isEqualToString:@"0"]){
                  
@@ -471,12 +473,13 @@ typedef enum {
     [MyAPI AppGetOnlyOneDicWithParentCode:parentCode WithItemCode:itemCode DataSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         [weakSelf hideHud];
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         
         if ([result isEqualToString:@"0"]){
-            weakSelf.dataSource = [ZCZWelfareModel mj_objectArrayWithKeyValuesArray:[dic objectForKey:obj_Paramter]];
+            weakSelf.dataSource = [ZCZWelfareModel mj_objectArrayWithKeyValuesArray:retmodel.retData];
             
             [weakSelf.tableView reloadData];
         }else{

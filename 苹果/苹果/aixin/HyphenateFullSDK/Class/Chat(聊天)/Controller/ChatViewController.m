@@ -305,9 +305,15 @@
     [MyAPI AppNoPushRedPackageRabFilterWithRedBagId:model.redid WithLoginName:name WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         [weakself hideHud];
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = dic[@"status"];
-        NSString *message = dic[@"info"];
-        NSString *data1 = dic[@"data"];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"1" : @"0";
+        NSString *message = retmodel.retMsg;
+        NSString *data1 = @"";
+        if ([retmodel.retData isKindOfClass:[NSString class]]) {
+            data1 = retmodel.retData;
+        } else if (retmodel.retData) {
+            data1 = [MyTool dictionaryToJson:retmodel.retData];
+        }
         NoPushRPModel *model = [[NoPushRPModel alloc]initWithString:data1 error:nil];
         if ([result boolValue] == YES){
             if ([model.mark isEqualToString:@"2"]) {
@@ -346,11 +352,17 @@
     [MyAPI AppNoPushRedPackageRabFilterWithRedBagId:model.redid WithLoginName:name WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         [weakself hideHud];
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = dic[@"status"];
-        NSString *message = dic[@"info"];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"1" : @"0";
+        NSString *message = retmodel.retMsg;
         if ([result boolValue] == YES){
             weakself.value1 = value;
-            NSString *data1 = dic[@"data"];
+            NSString *data1 = @"";
+            if ([retmodel.retData isKindOfClass:[NSString class]]) {
+                data1 = retmodel.retData;
+            } else if (retmodel.retData) {
+                data1 = [MyTool dictionaryToJson:retmodel.retData];
+            }
             NoPushRPModel *model = [[NoPushRPModel alloc]initWithString:data1 error:nil];
             weakself.model1 = model;
             NSString *nickName = [MyTool GetInfoWith:@"nickname"];
@@ -598,8 +610,9 @@
         
         [self hideHud];
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = dic[@"status"];
-        NSString *message = dic[@"info"];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"1" : @"0";
+        NSString *message = retmodel.retMsg;
         NSString *data1 = dic[@"data"];
         NoPushRPModelDetail *model = [[NoPushRPModelDetail alloc]initWithString:data1 error:nil];
         if ([result boolValue] == YES){

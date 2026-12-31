@@ -400,8 +400,9 @@
     [MyAPI AppLoginWithUsername:self.phoneTF.text WithPassword:self.pdTF.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         [self hideHud];
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = dic[@"status"];
-        NSString *message = dic[@"info"];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"1" : @"0";
+        NSString *message = retmodel.retMsg;
         
         LoginModelData *model1 = [[LoginModelData alloc]initWithString:dic[@"data"] error:nil];
         if ([result boolValue] == YES){

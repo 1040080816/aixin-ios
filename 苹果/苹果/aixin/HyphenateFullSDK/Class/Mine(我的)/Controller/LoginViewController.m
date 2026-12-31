@@ -53,8 +53,9 @@
     [MyAPI AppStatusWithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         NSDictionary *dic =  (NSDictionary *)json;
         NSLog(@"AppStatusWithSuccessBlock.dic:%@",dic);
-        NSString *result = dic[@"status"];
-        NSString *message = dic[@"info"];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"1" : @"0";
+        NSString *message = retmodel.retMsg;
         NSString *data1 = [NSString stringWithFormat:@"%@",dic[@"data"]];
         
         if ([result boolValue] == YES){
@@ -243,12 +244,13 @@
     [MyAPI AppLoginWithUsername:self.phoneTF.text WithPassword:self.pdTF.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         [weakself hideHud];
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         
         if ([result isEqualToString:@"0"]){
-            weakself.userModel = [ZCZUserModel mj_objectWithKeyValues:dic[@"obj"]];
+            weakself.userModel = [ZCZUserModel mj_objectWithKeyValues:retmodel.retData];
             
             [MyTool SetInfoWith:@"check" AndValue:@"1"];
             

@@ -84,8 +84,9 @@ static ZCZPeopleHXModel *extracted(TransforViewController2 *object) {
         [MyAPI AppTranforMoneyWithPayPassword:str WithFriendUserId:_peopleModel.userid WithMoney:_tf2.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
             
             NSDictionary *dic = (NSDictionary *)json;
-            NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-            NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+            DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+            NSString *result = retmodel.retSuccess ? @"0" : @"1";
+            NSString *message = retmodel.retMsg;
             NSLog(@"---------%@",dic);
             if ([result isEqualToString:@"0"]){
                 

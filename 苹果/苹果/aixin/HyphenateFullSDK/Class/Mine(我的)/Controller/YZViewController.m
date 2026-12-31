@@ -40,8 +40,9 @@
     [MyAPI AppGetPhoneCodeWithPhone:self.phoneTF.text WithMark:@"2" WithCaptcha:_txTF.text WithRandoms:[NSString stringWithFormat:@"%d",self.num] WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         [MBProgressHUD hideHUDForView:weakself.view];
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         if ([result isEqualToString:@"0"]){
             [weakself getVerifyCode];

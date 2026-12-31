@@ -406,12 +406,13 @@
         
         [MyAPI AppgetNickNamesWithNames:group.owner WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
             NSDictionary *dic = (NSDictionary *)json;
-            NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-            NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+            DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+            NSString *result = retmodel.retSuccess ? @"0" : @"1";
+            NSString *message = retmodel.retMsg;
             NSLog(@"---------%@",dic);
             
             if ([result isEqualToString:@"0"]){
-                NSArray <ZCZPeopleHXModel *> *peopleMsgArr = [ZCZPeopleHXModel mj_objectArrayWithKeyValuesArray:[dic objectForKey:obj_Paramter]];
+                NSArray <ZCZPeopleHXModel *> *peopleMsgArr = [ZCZPeopleHXModel mj_objectArrayWithKeyValuesArray:retmodel.retData];
                 [peopleMsgArr enumerateObjectsUsingBlock:^(ZCZPeopleHXModel * _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
                     @autoreleasepool{
                         ZCZPeopleHXModel *model = [ZCZPeopleHXModel mj_objectWithKeyValues:obj];
@@ -451,12 +452,13 @@
             }
             [MyAPI AppgetNickNamesWithNames:ids WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
                 NSDictionary *dic = (NSDictionary *)json;
-                NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-                NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+                DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+                NSString *result = retmodel.retSuccess ? @"0" : @"1";
+                NSString *message = retmodel.retMsg;
                 NSLog(@"---------%@",dic);
                 
                 if ([result isEqualToString:@"0"]){
-                    NSArray <ZCZPeopleHXModel *> *peopleMsgArr = [ZCZPeopleHXModel mj_objectArrayWithKeyValuesArray:[dic objectForKey:obj_Paramter]];
+                    NSArray <ZCZPeopleHXModel *> *peopleMsgArr = [ZCZPeopleHXModel mj_objectArrayWithKeyValuesArray:retmodel.retData];
                     [peopleMsgArr enumerateObjectsUsingBlock:^(ZCZPeopleHXModel * _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
                         @autoreleasepool{
                             ZCZPeopleHXModel *model = [ZCZPeopleHXModel mj_objectWithKeyValues:obj];
@@ -746,16 +748,17 @@
        __weak typeof(self) weakSelf = self;
     [MyAPI AppPeopleIncomeWithObjectTypeStr:nil withYears:_enterHomeTimeStr withRoomId:self.homeListModel.huanxinGroupId WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         //        msg = "\U6210\U529f";
         //        obj = "-56.62";
         //        result = 0;
         
         if ([result isEqualToString:@"0"]){
-            //            NSDictionary *obj = [NSDictionary dictionaryWithDictionary:[dic objectForKey:obj_Paramter]];
-            NSString *obj = [NSString stringWithFormat:@"%@",[dic objectForKey:obj_Paramter]];
+            //            NSDictionary *obj = [NSDictionary dictionaryWithDictionary:retmodel.retData];
+            NSString *obj = [NSString stringWithFormat:@"%@",retmodel.retData];
             NSString *goldString = [NSString stringWithFormat:@"%.2lf",[obj doubleValue]];
             weakSelf.label2.text = [NSString stringWithFormat:@"盈亏 :%@%@",goldString,moneyStr_normal];
             
@@ -836,7 +839,15 @@
     [addButton1 setImage:[UIImage imageNamed:@"icon-11"] forState:UIControlStateNormal];
     [addButton1 addTarget:self action:@selector(addFriendAction1) forControlEvents:UIControlEventTouchUpInside];
     UIBarButtonItem *addFriendItem1 = [[UIBarButtonItem alloc] initWithCustomView:addButton1];
-    self.navigationItem.rightBarButtonItems = @[addFriendItem1];
+    if ([self.roomMasterName isEqualToString:username]) {
+        UIButton *addButton = [[UIButton alloc] initWithFrame:CGRectMake(0, 0, 18, 18)];
+        [addButton setImage:[UIImage imageNamed:@"icon-23"] forState:UIControlStateNormal];
+        [addButton addTarget:self action:@selector(addFriendAction) forControlEvents:UIControlEventTouchUpInside];
+        UIBarButtonItem *addFriendItem = [[UIBarButtonItem alloc] initWithCustomView:addButton];
+        self.navigationItem.rightBarButtonItems = @[addFriendItem1, addFriendItem];
+    } else {
+        self.navigationItem.rightBarButtonItems = @[addFriendItem1];
+    }
    //余额金币数
     self.topView = [[UIView alloc]initWithFrame:CGRectMake(0, 0, kScreen_Width, 40)];
     self.topView.backgroundColor = RGBA(218, 216, 179, 1);
@@ -998,8 +1009,7 @@
 
 //房间设置
 -(void)addFriendAction{
-
-    
+    [self createRoom];
 }
 //加载续费视图
 -(void)createRoom{
@@ -1637,29 +1647,24 @@
 
 #pragma mark -  点击发带惩罚红包
 -(void)moreViewHongBaoAction:(EaseChatBarMoreView *)moreView{
-
-    
-        if ([self.homeListModel.type isEqualToString:homeType_DZ]) {
-            //需要支付密码
-            [self showPsdView:homeName_DZ];
-            //不需要支付密码
-            //[self sendRedAction:nil andType:homeType_DZ];
-        }else{
-            [self showInputView];
-        }
-
+    [self.chatToolbar endEditing:YES];
+    if (self.chatBarMoreView.caileiArray.count == 0) {
+        [MBProgressHUD showError:@"当前房间未配置红包"];
+        return;
+    }
+    [self hongbaoCLAction:self.chatBarMoreView withIdx:0];
 }
 #pragma mark - 点击发不带惩罚红包
 -(void)moreViewHongBaoNoPushAction:(EaseChatBarMoreView *)moreView{
-//    NoPushQunViewController *vc = [NoPushQunViewController new];
-//    vc.roomId  =self.homeListModel.huanxinGroupId;
-//    vc.roomType = self.homeListModel.type;
-//    WS(weakSelf)
-//    vc.noPushQunViewControllerBlock_reloadData = ^{
-//        [weakSelf performSelector:@selector(raloadUserModel) withObject:nil afterDelay:1.0];
-//    };
-    [[NSNotificationCenter defaultCenter] postNotificationName:@"TiaoZhuan" object:nil];
-    [self.navigationController popViewControllerAnimated:NO];
+    [self.chatToolbar endEditing:YES];
+    NoPushQunViewController *vc = [NoPushQunViewController new];
+    vc.roomId = self.homeListModel.huanxinGroupId;
+    vc.roomType = self.homeListModel.type;
+    WS(weakSelf)
+    vc.noPushQunViewControllerBlock_reloadData = ^{
+        [weakSelf performSelector:@selector(raloadUserModel) withObject:nil afterDelay:1.0];
+    };
+    [self.navigationController pushViewController:vc animated:YES];
 }
 
 //踩雷红包
@@ -1809,8 +1814,9 @@
         [MyAPI AppSendRed_huanxinGroupId:self.homeListModel.huanxinGroupId WithPayPassword:payPsdStr WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
             [KVNProgress dismiss];
             NSDictionary *dic = (NSDictionary *)json;
-            NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-            NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+            DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+            NSString *result = retmodel.retSuccess ? @"0" : @"1";
+            NSString *message = retmodel.retMsg;
             NSLog(@"---------%@",dic);
             
             if ([result isEqualToString:@"0"]){
@@ -1830,8 +1836,9 @@
         [MyAPI AppSendRayRed_huanxinGroupId:self.homeListModel.huanxinGroupId WithPayPassword:payPsdStr WithRayPointStr:self.inputRayPointStr WithMoney:self.inputMoneyStr WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
             [KVNProgress dismiss];
             NSDictionary *dic = (NSDictionary *)json;
-            NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-            NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+            DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+            NSString *result = retmodel.retSuccess ? @"0" : @"1";
+            NSString *message = retmodel.retMsg;
             NSLog(@"---------%@",dic);
             weakSelf.isEnableSendRed = YES;
             

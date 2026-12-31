@@ -67,10 +67,10 @@
     [MyBaseAPI post:[NSString stringWithFormat:@"%@/api/frontBase/user/monthMoney",mainUrl_Base] params:nil success:^(NSURLSessionDataTask * _Nullable task, id  _Nullable responseObject) {
         NSDictionary* dic=responseObject;
 
-        if ([[NSString stringWithFormat:@"%@",dic[@"obj"]] rangeOfString:@"."].location == NSNotFound) {
+        if ([[NSString stringWithFormat:@"%@",retmodel.retData] rangeOfString:@"."].location == NSNotFound) {
             NSLog(@"string 不存在 martin");
         } else {
-            self.priceLabel.text=[NSString stringWithFormat:@"%@元",dic[@"obj"]];
+            self.priceLabel.text=[NSString stringWithFormat:@"%@元",retmodel.retData];
         }
         
     } failure:^(NSURLSessionDataTask * _Nullable task, NSError * _Nullable error) {
@@ -139,8 +139,9 @@
         [weakSelf.tableView.mj_footer endRefreshing];
         
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         
         if ([result isEqualToString:@"0"]){
@@ -149,7 +150,7 @@
             }
             
             
-            NSArray* array=dic[@"obj"];
+            NSArray* array=retmodel.retData;
             if (array.count>0) {
                 for (NSDictionary* dict in array) {
                     [weakSelf.dataSource addObject:dict];

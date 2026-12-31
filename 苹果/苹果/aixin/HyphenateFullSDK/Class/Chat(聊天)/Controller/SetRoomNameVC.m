@@ -36,8 +36,9 @@
         [MyAPI AppChageRoomThunderNameInfoWithRoomId:self.chatroomId WithName:self.tf1.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
             [self hideHud];
             NSDictionary *dic = (NSDictionary *)json;
-            NSString *result = dic[@"status"];
-            NSString *message = dic[@"info"];
+            DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+            NSString *result = retmodel.retSuccess ? @"1" : @"0";
+            NSString *message = retmodel.retMsg;
             if ([result boolValue] == YES){
                 [weakself.navigationController popViewControllerAnimated:YES];
                 [[NSNotificationCenter defaultCenter]postNotificationName:@"setroomname" object:nil userInfo:@{@"value":weakself.tf1.text}];
@@ -54,9 +55,9 @@
         [MyAPI AppChageRoomNameInfoWithRoomId:self.chatroomId WithName:self.tf1.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
             [weakself hideHud];
             NSDictionary *dic = (NSDictionary *)json;
-           
-            NSString *result = dic[@"status"];
-            NSString *message = dic[@"info"];
+            DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+            NSString *result = retmodel.retSuccess ? @"1" : @"0";
+            NSString *message = retmodel.retMsg;
             if ([result boolValue] == YES){
                 [weakself.navigationController popViewControllerAnimated:YES];
                 [[NSNotificationCenter defaultCenter]postNotificationName:@"setroomname" object:nil userInfo:@{@"value":weakself.tf1.text}];

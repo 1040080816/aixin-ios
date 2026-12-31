@@ -438,12 +438,13 @@ static NSString *kGroupName = @"GroupName";
     WS(weakSelf)
     [MyAPI AppSystemWordInfoWithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         
         if ([result isEqualToString:@"0"]){
-            NSDictionary *objDic = [NSDictionary dictionaryWithDictionary:[dic objectForKey:obj_Paramter]];
+            NSDictionary *objDic = [NSDictionary dictionaryWithDictionary:retmodel.retData];
             NSString *sendMsgTime = [NSString stringWithFormat:@"%@",[objDic objectForKey:@"sendMsgTime"]];
             NSArray *list = [NSArray arrayWithObject:[objDic objectForKey:@"list"]];
             NSString *length = [NSString stringWithFormat:@"%@",[objDic objectForKey:@"length"]];
@@ -468,12 +469,13 @@ static NSString *kGroupName = @"GroupName";
     [MyAPI AppGetAllHomeMessageIsEnablePushDataWithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         [weakSelf hideHud];
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         
         if ([result isEqualToString:@"0"]){
-            NSString *allHomeMessageStr = [NSString stringWithFormat:@"%@",[dic objectForKey:@"obj"]];
+            NSString *allHomeMessageStr = [NSString stringWithFormat:@"%@",retmodel.retData];
             
             NSArray *arr = nil;
             
@@ -559,11 +561,12 @@ static NSString *kGroupName = @"GroupName";
     WS(weakSelf)
     [MyAPI AppPlatformNoticeListDataWithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         if ([result isEqualToString:@"0"]){
-            NSString *num = [NSString stringWithFormat:@"%@",[dic objectForKey:obj_Paramter]];
+            NSString *num = [NSString stringWithFormat:@"%@",retmodel.retData];
             [MyTool savePlatformNoticeUnReadNumWithNum:num];
 //            [weakSelf setupUntreatedApplyCount];
         }else{
@@ -583,12 +586,13 @@ static NSString *kGroupName = @"GroupName";
        WS(weakSelf)
     [MyAPI AppAchieveUnAduitWithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         
         if ([result isEqualToString:@"0"]){
-            NSString *num = [NSString stringWithFormat:@"%@",[dic objectForKey:obj_Paramter]];
+            NSString *num = [NSString stringWithFormat:@"%@",retmodel.retData];
             [MyTool saveAchieveUnAduitNumWithNum:num];
 //            [weakSelf setupAchieveUnAduitCount];
         }else{
@@ -648,8 +652,9 @@ static NSString *kGroupName = @"GroupName";
     return;
     [MyAPI  AppGetAllDicDataSuccessBlock:^(NSURLSessionDataTask *data, id json)  {
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         
         if ([result isEqualToString:@"0"]){

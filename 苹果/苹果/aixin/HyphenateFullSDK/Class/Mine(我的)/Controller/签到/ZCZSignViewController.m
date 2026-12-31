@@ -51,12 +51,13 @@
     [MyAPI AppGetOnlyOneDicWithParentCode:parentCode WithItemCode:itemCode DataSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         [weakSelf hideHud];
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         
         if ([result isEqualToString:@"0"]){
-            NSString *returnStr = [NSString stringWithFormat:@"%@",[dic objectForKey:obj_Paramter]];
+            NSString *returnStr = [NSString stringWithFormat:@"%@",retmodel.retData];
             NSLog(@"%@",returnStr);
             weakSelf.todayCredit = returnStr;
             
@@ -218,8 +219,9 @@
     WS(weakSelf)
     [MyAPI AppSignWithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         
         
@@ -230,7 +232,7 @@
 //            result = 0;
             
             //刷新签到后要改变的数据
-            NSString *dayStr = [NSString stringWithFormat:@"%@",[dic objectForKey:@"obj"]];
+            NSString *dayStr = [NSString stringWithFormat:@"%@",retmodel.retData];
             
             
             weakSelf.signBtn.selected = YES;
@@ -265,12 +267,13 @@
 
     [MyAPI AppSignSearchWithTime:time WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         
         if ([result isEqualToString:@"0"]){
-            NSArray <ZCZSignDayModel *>*arr = [ZCZSignDayModel mj_objectArrayWithKeyValuesArray:[dic objectForKey:obj_Paramter]];
+            NSArray <ZCZSignDayModel *>*arr = [ZCZSignDayModel mj_objectArrayWithKeyValuesArray:retmodel.retData];
             weakSelf.signBtn.selected = NO;
             weakSelf.signPromptLb.text = [NSString stringWithFormat:@"今日未签到，签到可获得%@积分",weakSelf.todayCredit];
             weakSelf.signShowLb.text = [NSString stringWithFormat:@"连续签到%@天",@"0"];

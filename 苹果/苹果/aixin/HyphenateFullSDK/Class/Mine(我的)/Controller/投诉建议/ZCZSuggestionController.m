@@ -33,8 +33,9 @@
     [MyAPI AppComplainToThePlatformWithPhone:_phoneTF.text withContent:_contentTV.text withUsername:_nameTF.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         [weakSelf hideHud];
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         
         

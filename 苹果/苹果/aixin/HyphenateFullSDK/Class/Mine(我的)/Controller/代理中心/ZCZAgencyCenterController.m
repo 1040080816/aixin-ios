@@ -513,12 +513,13 @@
 //        [weakSelf.tableView.mj_footer endRefreshing];
         
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         
         if ([result isEqualToString:@"0"]){
-            ZCZAgencyCenterModel *model = [ZCZAgencyCenterModel mj_objectWithKeyValues:[dic objectForKey:obj_Paramter]];
+            ZCZAgencyCenterModel *model = [ZCZAgencyCenterModel mj_objectWithKeyValues:retmodel.retData];
             weakSelf.agencyCenterModel = model;
             //day = "0.0000";
             //dayType = "1,15,16,22,23,2,21,3,5,6,8,111,14,42";
@@ -554,12 +555,13 @@
     WS(weakSelf)
     [MyAPI AppGetProfitWithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         
         if ([result isEqualToString:@"0"]){
-            NSDictionary * obj = dic[@"obj"];
+            NSDictionary * obj = retmodel.retData;
             float dayp = [obj[@"day"] floatValue];
             float monthp = [obj[@"month"] floatValue];
             weakSelf.dayProfit.text = [NSString stringWithFormat:@"日收益：%0.2f",dayp];

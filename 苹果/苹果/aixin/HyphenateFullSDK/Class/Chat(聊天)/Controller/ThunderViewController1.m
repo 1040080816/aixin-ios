@@ -124,9 +124,9 @@
             [MyAPI AppChangeRoomThunderWithName:self.roomName.text WithBagAmount:self.redPackageNum.text WithMoney:self.money.text WithMultiple:[NSString stringWithFormat:@"%.1f",self.num] WithCardNum:nil WithId:self.roomId WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
                 [self hideHud];
                 NSDictionary *dic = (NSDictionary *)json;
-              
-                NSString *result = dic[@"status"];
-                NSString *message = dic[@"info"];
+                DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+                NSString *result = retmodel.retSuccess ? @"1" : @"0";
+                NSString *message = retmodel.retMsg;
                 if ([result boolValue] == YES){
                     [[NSNotificationCenter defaultCenter]postNotificationName:@"ChangeRoomInfo2" object:@{@"time":self.roomCardNum.text,@"roomName":self.roomName.text,@"money":self.money.text,@"bagAmount":self.redPackageNum.text,@"multiple":[NSString stringWithFormat:@"%.1f",self.num]}];
 

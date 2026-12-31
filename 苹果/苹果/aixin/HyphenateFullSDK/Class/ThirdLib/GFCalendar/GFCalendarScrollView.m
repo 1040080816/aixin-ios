@@ -440,13 +440,14 @@ static NSString *const kCellIdentifier = @"cell";
     
     [MyAPI AppSignSearchWithTime:time WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         
         
         if ([result isEqualToString:@"0"]){
-            NSArray <ZCZSignDayModel *>*arr = [ZCZSignDayModel mj_objectArrayWithKeyValuesArray:[dic objectForKey:obj_Paramter]];
+            NSArray <ZCZSignDayModel *>*arr = [ZCZSignDayModel mj_objectArrayWithKeyValuesArray:retmodel.retData];
             
             if ([MyTool isObjectNULL:arr] || arr.count==0) {
                 weakSelf.signDayArrM = [NSArray array];
@@ -471,13 +472,14 @@ static NSString *const kCellIdentifier = @"cell";
     
     [MyAPI AppSignSearchWithTime:time WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         
         
         if ([result isEqualToString:@"0"]){
-            NSArray <ZCZSignDayModel *>*arr = [ZCZSignDayModel mj_objectArrayWithKeyValuesArray:[dic objectForKey:obj_Paramter]];
+            NSArray <ZCZSignDayModel *>*arr = [ZCZSignDayModel mj_objectArrayWithKeyValuesArray:retmodel.retData];
             if ([MyTool isObjectNULL:arr] || arr.count==0) {
                 weakSelf.signDayArrM = [NSArray array];
             }else{

@@ -81,12 +81,14 @@
         }else{
             [MyAPI AppNoPushQunRedPackageRabFilterrWithRedBagId:self.redPackageId WithLoginName:self.name WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
                 NSDictionary *dic = (NSDictionary *)json;
-                NSString *result = dic[@"status"];
-                NSString *message = dic[@"info"];
+                DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+                NSString *result = retmodel.retSuccess ? @"1" : @"0";
+                NSString *message = retmodel.retMsg;
                 
                 NSLog(@"---------%@",dic);
                 
-                if ([result isEqualToString:@"0"]){
+                if ([result boolValue] == YES){
+                    [weakself hideHud];
                     //                HBFilterModel *model = [[HBFilterModel alloc]initWithString:dic[@"data"] error:nil];
                     //
                     //                weakself.model1 = model;

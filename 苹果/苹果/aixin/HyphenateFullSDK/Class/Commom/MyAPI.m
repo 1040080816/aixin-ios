@@ -375,8 +375,8 @@
 
 #pragma mark - 发红包--新的--接龙
 +(NSURLSessionDataTask *)AppSendRed_huanxinGroupId:(NSString *)huanxinGroupId WithPayPassword:(NSString *)payPassword WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE{
-//    NSMutableDictionary *params = [[NSMutableDictionary alloc]initWithObjectsAndKeys:huanxinGroupId,@"huanxinGroupId",payPassword,@"payPassword",nil];
     NSMutableDictionary *params = [[NSMutableDictionary alloc]initWithObjectsAndKeys:huanxinGroupId,@"huanxinGroupId",nil];
+    if (payPassword) { [params setObject:payPassword forKey:@"payPassword"]; }
 
     NSLog(@"%@",params);
     
@@ -385,8 +385,8 @@
 
 #pragma mark - 发红包--新的--踩雷
 +(NSURLSessionDataTask *)AppSendRayRed_huanxinGroupId:(NSString *)huanxinGroupId WithPayPassword:(NSString *)payPassword WithRayPointStr:(NSString *)rayPointStr WithMoney:(NSString *)money WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE{
-//    NSMutableDictionary *params = [[NSMutableDictionary alloc]initWithObjectsAndKeys:huanxinGroupId,@"huanxinGroupId",payPassword,@"payPassword",rayPointStr,@"thunderPoint",nil];
     NSMutableDictionary *params = [[NSMutableDictionary alloc]initWithObjectsAndKeys:huanxinGroupId,@"huanxinGroupId",rayPointStr,@"thunderPoint",money,@"money",nil];
+    if (payPassword) { [params setObject:payPassword forKey:@"payPassword"]; }
     NSLog(@"%@",params);
     
     return [MyBaseAPI post:[NSString stringWithFormat:@"%@/api/redPacket/redPacket/createMineRedPacket",mainUrl_Base] params:params success:SUCCESS failure:FAILURE];

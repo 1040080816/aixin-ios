@@ -134,8 +134,9 @@
             [MyAPI AppChageRoomInfoWithName:self.roomName.text WithbagAmount:self.redPackageNum.text WithMoney:self.money.text WithPunishmentRank:self.pushNum.text WithPunishmentMoney: puishmentMoney WithRoomPwd:self.roomPd.text WithCardNum:@"" WithRoomId:self.roomId WithNotice:@"" WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
                 [self hideHud];
                 NSDictionary *dic = (NSDictionary *)json;
-                NSString *result = dic[@"status"];
-                NSString *message = dic[@"info"];
+                DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+                NSString *result = retmodel.retSuccess ? @"1" : @"0";
+                NSString *message = retmodel.retMsg;
                 if ([result boolValue] == YES){
                     [self.view endEditing:YES];
                     [[NSNotificationCenter defaultCenter]postNotificationName:@"ChangeRoomInfo1" object:@{@"time":self.roomCardNum.text,@"roomName":self.roomName.text,@"punishmentMoney":puishmentMoney,@"punishmentRank":self.pushNum.text,@"money":self.money.text,@"bagAmount":self.redPackageNum.text}];

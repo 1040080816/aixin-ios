@@ -106,8 +106,9 @@
             [MyAPI AppCreateRoomThunderWithName:self.roomName.text WithBagAmount:self.redPackageNum.text WithMoney:self.money.text  WithMultiple:peilv WithRoomPwd:self.roomPd.text WithLoginName:username WithCardNum:self.roomCardNum.text WithType:homeName_CL  WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
                 [self hideHud];
                 NSDictionary *dic = (NSDictionary *)json;
-                NSString *result = dic[@"status"];
-                NSString *message = dic[@"info"];
+                DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+                NSString *result = retmodel.retSuccess ? @"1" : @"0";
+                NSString *message = retmodel.retMsg;
                 if ([result boolValue] == YES){
                     
                     [[NSNotificationCenter defaultCenter]postNotificationName:@"NewRoom" object:nil];

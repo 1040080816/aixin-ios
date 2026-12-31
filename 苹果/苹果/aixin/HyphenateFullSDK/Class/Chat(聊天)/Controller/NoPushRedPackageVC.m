@@ -289,9 +289,9 @@
         [MyAPI AppNoPushRedPackageWithSendCustomerId:username WithGetCustomerId:self.name1 WithMoney:self.tf1.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
             [self hideHud];
             NSDictionary *dic = (NSDictionary *)json;
-          
-            NSString *result = dic[@"status"];
-            NSString *message = dic[@"info"];
+            DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+            NSString *result = retmodel.retSuccess ? @"1" : @"0";
+            NSString *message = retmodel.retMsg;
             if ([result boolValue] == YES){
                 [self sendMsg:self.tf1.text WithName:self.name1 WithJsonString:dic[@"data"]];
                 [self dismissViewControllerAnimated:YES completion:nil];

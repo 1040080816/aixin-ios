@@ -104,9 +104,9 @@
     if (![MyTool JudgeIsEmpty:username]) {
         [MyAPI AppGetUserJoinRoomWithLoginName:username WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
             NSDictionary *dic = (NSDictionary *)json;
-            
-            NSString *result = dic[@"status"];
-            NSString *message = dic[@"info"];
+            DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+            NSString *result = retmodel.retSuccess ? @"1" : @"0";
+            NSString *message = retmodel.retMsg;
             NSLog(@"----++++++---%@",dic);
             if ([result boolValue] == YES){
                 NSArray *arr1 = [MyTool ArrayWithJsonString: dic[@"data"]];

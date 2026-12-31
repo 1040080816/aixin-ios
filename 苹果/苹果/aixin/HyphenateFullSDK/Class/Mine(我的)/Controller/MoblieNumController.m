@@ -165,8 +165,9 @@
     [MyAPI AppChangePhone:self.phoneNumTF.text WithCode:self.verificationTF.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
          [MBProgressHUD hideHUDForView:self.view];
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         if ([result isEqualToString:@"0"]){
             [MBProgressHUD hideHUDForView:weakself.view];

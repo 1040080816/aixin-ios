@@ -318,12 +318,13 @@
     __weak typeof(self) weakself = self;
     [MyAPI AppGetBannerListWithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         if ([result isEqualToString:@"0"]){
             [weakself.bannerArray removeAllObjects];
-            NSArray <ZCZPicModel *> *imgArr = [ZCZPicModel mj_objectArrayWithKeyValuesArray:[dic objectForKey:obj_Paramter]];
+            NSArray <ZCZPicModel *> *imgArr = [ZCZPicModel mj_objectArrayWithKeyValuesArray:retmodel.retData];
             [weakself.bannerArray addObjectsFromArray:imgArr]; ;
             [weakself addLoop];
         }else{
@@ -595,8 +596,9 @@
         }else{
             [MyAPI AppJoinRoomWithGroupId:group.groupId withPassword:@""  WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
                 NSDictionary *dic = (NSDictionary *)json;
-                NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-                NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+                DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+                NSString *result = retmodel.retSuccess ? @"0" : @"1";
+                NSString *message = retmodel.retMsg;
                 NSLog(@"---------%@",dic);
                 
                 if ([result isEqualToString:@"0"]){
@@ -663,7 +665,7 @@
          [weakself.tableView.mj_footer endRefreshing];
         NSDictionary *dic = (NSDictionary *)json;
         NSLog(@"%@",dic);
-        NSMutableArray <ZCZHomeListModel *>* dataArr = [ZCZHomeListModel mj_keyValuesArrayWithObjectArray:[dic objectForKey:@"obj"]];
+        NSMutableArray <ZCZHomeListModel *>* dataArr = [ZCZHomeListModel mj_keyValuesArrayWithObjectArray:retmodel.retData];
         
         if (_pageNum == 1) {
             [weakself.homeListArr removeAllObjects];

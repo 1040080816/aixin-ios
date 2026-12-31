@@ -138,15 +138,16 @@
         [weakSelf.tableView.mj_footer endRefreshing];
         
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         
         if ([result isEqualToString:@"0"]){
             if (status == 0) {
                 [weakSelf.dataSource removeAllObjects];
             }
-            NSArray<ZCZPlatformNoticeModel *>  *dataArr = [ZCZPlatformNoticeModel mj_objectArrayWithKeyValuesArray:[dic objectForKey:@"obj"]];
+            NSArray<ZCZPlatformNoticeModel *>  *dataArr = [ZCZPlatformNoticeModel mj_objectArrayWithKeyValuesArray:retmodel.retData];
             
             [dataArr enumerateObjectsUsingBlock:^(ZCZPlatformNoticeModel * _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
                 ZCZPlatformNoticeModel *model = [ZCZPlatformNoticeModel mj_objectWithKeyValues:obj];

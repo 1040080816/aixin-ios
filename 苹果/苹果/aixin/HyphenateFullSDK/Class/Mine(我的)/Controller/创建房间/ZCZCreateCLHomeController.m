@@ -66,12 +66,13 @@
         [MyAPI AppChangeHomeWithHuanxinGroupId:_homeListModel.huanxinGroupId  withNotice:nil WithName:_homeNameTF.text withType:_type WithbagAmount:_redNumTF.text withOdds:_rateTF.text WithPunishType:nil WithPassword:_passwordTF.text WithMoneyMin:_redMoney_minTF.text WithMoneyMax:_redMoney_maxTF.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
             [weakSelf hideHud];
             NSDictionary *dic = (NSDictionary *)json;
-            NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-            NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+            DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+            NSString *result = retmodel.retSuccess ? @"0" : @"1";
+            NSString *message = retmodel.retMsg;
             NSLog(@"---------%@",dic);
             
             if ([result isEqualToString:@"0"]){
-                ZCZHomeListModel *model = [ZCZHomeListModel mj_objectWithKeyValues:[dic objectForKey:obj_Paramter]];
+                ZCZHomeListModel *model = [ZCZHomeListModel mj_objectWithKeyValues:retmodel.retData];
                 [MyTool saveHomeMsg:model AndHomeId:model.huanxinGroupId];
                 [weakself.navigationController popViewControllerAnimated:YES];
             }else{
@@ -88,11 +89,12 @@
         [MyAPI AppCreateHomeWithName:_homeNameTF.text withType:_type WithbagAmount:_redNumTF.text withOdds:_rateTF.text WithPunishType:nil WithPassword:_passwordTF.text WithMoneyMin:_redMoney_minTF.text WithMoneyMax:_redMoney_maxTF.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
             [weakSelf hideHud];
             NSDictionary *dic = (NSDictionary *)json;
-            NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-            NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+            DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+            NSString *result = retmodel.retSuccess ? @"0" : @"1";
+            NSString *message = retmodel.retMsg;
             NSLog(@"---------%@",dic);
             if ([result isEqualToString:@"0"]){
-                ZCZHomeListModel *model = [ZCZHomeListModel mj_objectWithKeyValues:[dic objectForKey:obj_Paramter]];
+                ZCZHomeListModel *model = [ZCZHomeListModel mj_objectWithKeyValues:retmodel.retData];
                 [MyTool saveHomeMsg:model AndHomeId:model.huanxinGroupId];
                 [weakSelf showHint:message];
                 [weakSelf.navigationController popViewControllerAnimated:YES];
@@ -144,8 +146,9 @@
     [MyAPI AppGetOnlyOneDicWithParentCode:parentCode WithItemCode:itemCode DataSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         [weakSelf hideHud];
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         
         if ([result isEqualToString:@"0"]){
@@ -159,7 +162,7 @@
                     break;
                 case 1:
                 {
-                    weakSelf.dataSource_ph = [ZCZWelfareModel mj_objectArrayWithKeyValuesArray:[dic objectForKey:obj_Paramter]];
+                    weakSelf.dataSource_ph = [ZCZWelfareModel mj_objectArrayWithKeyValuesArray:retmodel.retData];
                     __block NSString *moneyMax = 0;
                     __block NSString *moneyMin = 0;
                     __block NSString *numMax = 0;
@@ -183,7 +186,7 @@
                     break;
                 case 2:
                 {
-                    weakSelf.dataSource_ph = [ZCZWelfareModel mj_objectArrayWithKeyValuesArray:[dic objectForKey:obj_Paramter]];
+                    weakSelf.dataSource_ph = [ZCZWelfareModel mj_objectArrayWithKeyValuesArray:retmodel.retData];
                     __block NSString *moneyMax = 0;
                     __block NSString *moneyMin = 0;
                     __block NSString *numMax = 0;

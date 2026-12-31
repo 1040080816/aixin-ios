@@ -41,8 +41,9 @@
     WS(weakSelf)
     [MyAPI AppApplyAgencyWithApplyProxy:_applyProxy withNickname:_nameTF.text withPhone:_phoneTF.text withWeixinNum:_weiXinNumTF.text withRemark:_contentTV.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         
         
@@ -161,8 +162,9 @@
     WS(weakSelf)
     [MyAPI AppAgencyAuditApplyRecordWithStatus:type withContent:refuseReasonStr withUserProxyDetailId:_applyListModel.id WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         if ([result isEqualToString:@"0"]){
             [weakSelf showHint:message];

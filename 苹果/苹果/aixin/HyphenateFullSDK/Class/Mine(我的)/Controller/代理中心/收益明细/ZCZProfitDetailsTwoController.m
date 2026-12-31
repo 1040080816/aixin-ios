@@ -121,8 +121,9 @@
         [weakSelf.tableView.mj_footer endRefreshing];
         
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         
         if ([result isEqualToString:@"0"]){
@@ -131,7 +132,7 @@
             }
     
             
-            NSArray<ZCZAgencyListModel *>  *dataArr = [ZCZAgencyListModel mj_objectArrayWithKeyValuesArray:[dic objectForKey:obj_Paramter]];
+            NSArray<ZCZAgencyListModel *>  *dataArr = [ZCZAgencyListModel mj_objectArrayWithKeyValuesArray:retmodel.retData];
             
              if ([MyTool isObjectNULL:dataArr]||dataArr.count==0) {
                 if (weakSelf.dataSource.count == 0) {

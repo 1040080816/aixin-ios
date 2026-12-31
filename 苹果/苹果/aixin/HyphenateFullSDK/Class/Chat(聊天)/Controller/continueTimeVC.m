@@ -47,11 +47,11 @@
     [MyAPI AppUserRoomCardWithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         [self hideHud];
         NSDictionary *dic = (NSDictionary *)json;
-      
-        NSString *result = dic[@"status"];
-        NSString *message = dic[@"info"];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"1" : @"0";
+        NSString *message = retmodel.retMsg;
         if ([result boolValue] == YES){
-            NSArray *arr1 = [MyTool ArrayWithJsonString: dic[@"data"]];
+            NSArray *arr1 = [retmodel.retData isKindOfClass:[NSArray class]] ? retmodel.retData : @[];
             for (NSDictionary *dic1 in arr1) {
                 
                 RoomCardModelDetail *model = [[RoomCardModelDetail alloc] initWithDictionary:dic1 error:nil];
@@ -72,11 +72,12 @@
     [MyAPI AppPeopleCenterWithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         [self hideHud];
         NSDictionary *dic = (NSDictionary *)json;
-        
-        NSString *result = dic[@"status"];
-        NSString *message = dic[@"info"];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"1" : @"0";
+        NSString *message = retmodel.retMsg;
         if ([result boolValue] == YES){
-            PeoPleInfo *model = [[PeoPleInfo alloc]initWithString:dic[@"data"] error:nil];
+            id retData = retmodel.retData ?: @{};
+            PeoPleInfo *model = [[PeoPleInfo alloc] initWithString:[MyTool dictionaryToJson:retData] error:nil];
             
             self.gold = model.gold;
             
@@ -148,8 +149,9 @@
         [MyAPI AppChangeRoomThunderWithName:@"" WithBagAmount:@"" WithMoney:@"" WithMultiple:@"" WithCardNum:model.cardNum WithId:self.roomId WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
             [weakself hideHud];
             NSDictionary *dic = (NSDictionary *)json;
-            NSString *result = dic[@"status"];
-            NSString *message = dic[@"info"];
+            DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+            NSString *result = retmodel.retSuccess ? @"1" : @"0";
+            NSString *message = retmodel.retMsg;
             if ([result boolValue] == YES){
                 
                 [[NSNotificationCenter defaultCenter]postNotificationName:@"newtime1" object:@{@"time":model.cardTime}];
@@ -166,8 +168,9 @@
     }else{
         [MyAPI AppRenewWithRoomId:self.roomId WithCardNun:model.cardNum WithType:self.type  WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = dic[@"status"];
-        NSString *message = dic[@"info"];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"1" : @"0";
+        NSString *message = retmodel.retMsg;
         if ([result boolValue] == YES){
             [weakself.navigationController popViewControllerAnimated:YES];
              [[NSNotificationCenter defaultCenter]postNotificationName:@"newtime1" object:@{@"time":model.cardTime}];

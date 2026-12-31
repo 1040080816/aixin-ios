@@ -199,11 +199,12 @@
     WS(weakSelf)
     [MyAPI AppGetUserListDataWithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         if ([result isEqualToString:@"0"]){
-            ZCZListFriendModel *model = [ZCZListFriendModel mj_objectWithKeyValues:[dic objectForKey:@"obj"]];
+            ZCZListFriendModel *model = [ZCZListFriendModel mj_objectWithKeyValues:retmodel.retData];
             weakSelf.userRankingLb.text = [NSString stringWithFormat:@"NO.%@",model.rownum];
             [weakSelf.userIV sd_setImageWithURL:[NSURL URLWithString:main_ImageURLWithDetail(model.avatarUrl)] placeholderImage:[UIImage imageNamed:@"tab11"]];
             weakSelf.userNameLb.text = model.nickname;
@@ -229,8 +230,9 @@
         [weakSelf.tableView.mj_footer endRefreshing];
         
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         
         if ([result isEqualToString:@"0"]){
@@ -238,7 +240,7 @@
                 [weakSelf.dataSource removeAllObjects];
             }
             
-            NSArray<ZCZListFriendModel *>  *dataArr = [ZCZListFriendModel mj_objectArrayWithKeyValuesArray:[dic objectForKey:@"obj"]];
+            NSArray<ZCZListFriendModel *>  *dataArr = [ZCZListFriendModel mj_objectArrayWithKeyValuesArray:retmodel.retData];
             
             if ([MyTool isObjectNULL:dataArr]||dataArr.count==0) {
                 if (weakSelf.dataSource.count == 0) {

@@ -74,17 +74,36 @@
     NSString *data2 = [MyTool arrayToJson:self.nickNameArray];
     __weak typeof(self) weakself = self;
     [MyAPI AppgetNickNamesWithNames:data2 WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
-        NSDictionary *dic = (NSDictionary *)json;
-      
-        NSDictionary *dic1 = [MyTool DictionaryWithJsonString: dic[@"data"]];
-        weakself.dic = dic1;
-        for (int i=0; i<weakself.nickNameArray.count; i++) {
-            [MyTool SetInfoWith:[NSString stringWithFormat:@"%@nickName",weakself.nickNameArray[i]] AndValue:dic1[weakself.nickNameArray[i]][@"nickName"]];
-            [MyTool SetInfoWith:[NSString stringWithFormat:@"%@head",self.nickNameArray[i]] AndValue:dic1[weakself.nickNameArray[i]][@"head"]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        if (retmodel.retSuccess) {
+            NSArray *arr = [retmodel.retData isKindOfClass:[NSArray class]] ? retmodel.retData : @[];
+            NSMutableDictionary *dic1 = [NSMutableDictionary dictionary];
+            for (NSDictionary *item in arr) {
+                NSString *uid = [NSString stringWithFormat:@"%@", item[@"userid"]];
+                if (uid.length > 0) {
+                    NSDictionary *info = @{@"nickName": item[@"nickname"] ?: @"", @"head": item[@"headImg"] ?: @""};
+                    dic1[uid] = info;
+                    dic1[[NSString stringWithFormat:@"%@-aixin", uid]] = info;
+                }
+                NSString *nick = item[@"nickname"];
+                if (nick.length > 0) {
+                    dic1[nick] = @{@"nickName": nick, @"head": item[@"headImg"] ?: @""};
+                }
+            }
+            weakself.dic = dic1;
+            for (int i=0; i<weakself.nickNameArray.count; i++) {
+                NSString *key = weakself.nickNameArray[i];
+                NSDictionary *info = dic1[key];
+                if (!info) {
+                    NSString *plain = [key stringByReplacingOccurrencesOfString:@"-aixin" withString:@""];
+                    info = dic1[plain];
+                }
+                [MyTool SetInfoWith:[NSString stringWithFormat:@"%@nickName", key] AndValue:info[@"nickName"]];
+                [MyTool SetInfoWith:[NSString stringWithFormat:@"%@head", key] AndValue:info[@"head"]];
+            }
+            [weakself.cellDataSource removeAllObjects];
+            [weakself reloadDataSource];
         }
-        
-        [weakself.cellDataSource removeAllObjects];
-        [weakself reloadDataSource];
     } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
 
     }];
@@ -112,8 +131,9 @@
     NSString *data2 = [MyTool arrayToJson:array];
     [MyAPI AppBatchAddCustomerWithRoomId:self.chatroomId WithNames:data2 WithType:self.roomType WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         NSDictionary *dic = (NSDictionary*)json;
-        NSString *result = dic[@"status"];
-        NSString *message = dic[@"info"];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"1" : @"0";
+        NSString *message = retmodel.retMsg;
         if ([result boolValue] == YES){
             [[NSNotificationCenter defaultCenter] removeObserver:self];
             [[NSNotificationCenter defaultCenter]postNotificationName:@"addman" object:nil];

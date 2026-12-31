@@ -187,8 +187,9 @@
     [MyAPI AppExchangeCreditWithExchangeId:exchangeId WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         [weakSelf hideHud];
         NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        NSString *result = retmodel.retSuccess ? @"0" : @"1";
+        NSString *message = retmodel.retMsg;
         NSLog(@"---------%@",dic);
         if ([result isEqualToString:@"0"]){
             [MBProgressHUD showSuccess:message];
@@ -232,8 +233,9 @@
             [weakSelf.tableView.mj_footer endRefreshing];
             
             NSDictionary *dic = (NSDictionary *)json;
-            NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-            NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
+            DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+            NSString *result = retmodel.retSuccess ? @"0" : @"1";
+            NSString *message = retmodel.retMsg;
             NSLog(@"---------%@",dic);
             
             if ([result isEqualToString:@"0"]){
@@ -241,7 +243,7 @@
                     [weakSelf.dataSource removeAllObjects];
                 }
                 
-                NSArray<ZCZCreditExchangeModel *>  *dataArr = [ZCZCreditExchangeModel mj_objectArrayWithKeyValuesArray:[dic objectForKey:@"obj"]];
+                NSArray<ZCZCreditExchangeModel *>  *dataArr = [ZCZCreditExchangeModel mj_objectArrayWithKeyValuesArray:retmodel.retData];
                 
                 if ([MyTool isObjectNULL:dataArr]||dataArr.count==0) {
                     if (weakSelf.dataSource.count == 0) {
