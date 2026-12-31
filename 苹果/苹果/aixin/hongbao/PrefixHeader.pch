@@ -152,7 +152,7 @@
 //NavBar高度（按系统状态栏/安全区实际高度自适应，兼容刘海屏、灵动岛机型）
 #define SCREEN_StatuBarHeight (MAX([UIApplication sharedApplication].statusBarFrame.size.height, 20.0))
 #define SCREEN_NavigationBarHeight (SCREEN_StatuBarHeight + 44.0)
-#define SCREEN_TabBarFootHeight (MAX([UIApplication sharedApplication].keyWindow.safeAreaInsets.bottom, 0.0))
+#define SCREEN_TabBarFootHeight (MAX(DHKeyWindow().safeAreaInsets.bottom, 0.0))
 #define SCREEN_TabBarHeight (SCREEN_TabBarFootHeight + 49.0)
 
 //分享页面回来，跳往搜索页

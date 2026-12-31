@@ -8,7 +8,7 @@
 
 #import "JMDropMenu.h"
 
-#define kWindow [UIApplication sharedApplication].keyWindow
+#define kWindow DHKeyWindow()
 #define kCellIdentifier @"cellIdentifier"
 #define kDropMenuCellID @"DropMenuCellID"
 
@@ -83,7 +83,7 @@
         [self.cover addGestureRecognizer:tapCover];
         
         self.backgroundColor = [UIColor clearColor];
-        [[UIApplication sharedApplication].keyWindow addSubview:self];
+        [DHKeyWindow() addSubview:self];
         
         [self addSubview:self.tableView];
     }
@@ -307,7 +307,7 @@
         
         self.titleL = [[UILabel alloc] init];
         self.titleL.textColor = [UIColor blackColor];
-        self.titleL.font = [UIFont systemFontOfSize:15.f];
+        self.titleL.font = [MyTool FONT:15];
         [self.contentView addSubview:self.titleL];
         
         self.line1 = [[UIImageView alloc] init];

@@ -856,7 +856,7 @@
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
         if (indexPath.row == 0){
             cell.textLabel.text = @"房间成员";
-            cell.textLabel.font = [UIFont systemFontOfSize:16];
+            cell.textLabel.font = [MyTool FONT:16];
             cell.accessoryType = UITableViewCellAccessoryNone;
             UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
             line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
@@ -882,7 +882,7 @@
         
         if(indexPath.row == 0){
             cell.textLabel.text = @"房间名称";
-             cell.textLabel.font = [UIFont systemFontOfSize:16];
+             cell.textLabel.font = [MyTool FONT:16];
             UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
             line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
             [cell addSubview:line1];
@@ -891,7 +891,7 @@
             return cell;
         }  if(indexPath.row == 1){
             cell.textLabel.text = @"房间号";
-              cell.textLabel.font = [UIFont systemFontOfSize:16];
+              cell.textLabel.font = [MyTool FONT:16];
             UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width,1)];
             line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
             [cell addSubview:line1];
@@ -901,7 +901,7 @@
             
         }else if (indexPath.row == 2){
             cell.textLabel.text = @"玩法说明";
-              cell.textLabel.font = [UIFont systemFontOfSize:16];
+              cell.textLabel.font = [MyTool FONT:16];
             UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
             line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
             [cell addSubview:line1];
@@ -914,7 +914,7 @@
         WS(weakSelf)
         if(indexPath.row == 3){
             cell.textLabel.text = @"房间二维码";
-            cell.textLabel.font = [UIFont systemFontOfSize:16];
+            cell.textLabel.font = [MyTool FONT:16];
             UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
             line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
             [cell addSubview:line1];

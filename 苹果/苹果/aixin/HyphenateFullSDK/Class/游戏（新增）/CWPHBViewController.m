@@ -90,7 +90,7 @@
         btn.frame=CGRectMake(SCREEN_WIDTH/3*i, CGRectGetMaxY(iView.frame), SCREEN_WIDTH/3, 40);
         [btn setTitle:array[i] forState:UIControlStateNormal];
         [btn setTitleColor:DH_Color_UIColorFromRGB(0x333333) forState:UIControlStateNormal];
-        btn.titleLabel.font=[UIFont systemFontOfSize:15.0f];
+        btn.titleLabel.font=[MyTool FONT:15];
         [btn setTitleColor:DH_Color_UIColorFromRGB(0xFD7138) forState:UIControlStateSelected];
         if (i==0) {
             btn.selected=YES;
@@ -166,7 +166,7 @@
         
         UILabel* numLabel=[[UILabel alloc] initWithFrame:CGRectMake(20, 0, 20, 50)];
         numLabel.text=[NSString stringWithFormat:@"%ld",indexPath.row+1];
-        numLabel.font=[UIFont systemFontOfSize:15.0f];
+        numLabel.font=[MyTool FONT:15];
         [cell.contentView addSubview:numLabel];
         
         UIImageView* iView=[[UIImageView alloc] initWithFrame:CGRectMake(45, 9, 32, 32)];
@@ -177,7 +177,7 @@
         
         UILabel* phoneLabel=[[UILabel alloc] initWithFrame:CGRectMake(CGRectGetMaxX(iView.frame)+15, 15, SCREEN_WIDTH/2, 20)];
         phoneLabel.textColor=[UIColor grayColor];
-        phoneLabel.font=[UIFont systemFontOfSize:13.0f];
+        phoneLabel.font=[MyTool FONT:13];
         if (![dict[@"phone"] isEqualToString:@""]) {
             phoneLabel.text=[dict[@"phone"] stringByReplacingCharactersInRange:NSMakeRange(3, 4) withString:@"****"];
         }
@@ -191,7 +191,7 @@
         {
             personLabel.text=[NSString stringWithFormat:@"￥%@",dict[@"money"]];
         }
-        personLabel.font=[UIFont systemFontOfSize:15.0f];
+        personLabel.font=[MyTool FONT:15];
         personLabel.textAlignment=NSTextAlignmentRight;
         [cell.contentView addSubview:personLabel];
     }

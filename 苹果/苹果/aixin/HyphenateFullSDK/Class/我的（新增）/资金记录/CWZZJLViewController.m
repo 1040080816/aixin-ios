@@ -127,14 +127,14 @@
     NSString * time = [NSString stringWithFormat:@"%@",[MyTool timeIntervalSince1970Format:[dict[@"createTime"] integerValue]/1000]];
     time = [time stringByReplacingOccurrencesOfString:@" " withString:@"\n"];
     timeLabel.text=time;
-    timeLabel.font=[UIFont systemFontOfSize:11.0f];
+    timeLabel.font=[MyTool FONT:11];
     timeLabel.textColor=DH_Color_UIColorFromRGB(0x999999);
     timeLabel.numberOfLines = 2;
     timeLabel.textAlignment = NSTextAlignmentCenter;
     [cell.contentView addSubview:timeLabel];
     
     UILabel* label=[[UILabel alloc] initWithFrame:CGRectMake(SCREEN_WIDTH/4.0, 0, SCREEN_WIDTH/4.0, 50)];
-    label.font=[UIFont systemFontOfSize:11.0f];
+    label.font=[MyTool FONT:11];
     label.textColor=DH_Color_UIColorFromRGB(0x999999);
     label.text = dict[@"transferNickName"];
     label.numberOfLines = 2;
@@ -142,7 +142,7 @@
     [cell.contentView addSubview:label];
     
     UILabel* label1=[[UILabel alloc] initWithFrame:CGRectMake(SCREEN_WIDTH/2.0, 0, SCREEN_WIDTH/4.0, 50)];
-    label1.font=[UIFont systemFontOfSize:11.0f];
+    label1.font=[MyTool FONT:11];
     label1.textColor=DH_Color_UIColorFromRGB(0x999999);
     if ([dict[@"transferType"] integerValue] == 1) {
         label1.text = [NSString stringWithFormat:@"+%0.2f元",[dict[@"money"] floatValue]];
@@ -155,7 +155,7 @@
     
     
     UILabel* label2=[[UILabel alloc] initWithFrame:CGRectMake(SCREEN_WIDTH*3/4.0, 0, SCREEN_WIDTH/4.0, 50)];
-    label2.font=[UIFont systemFontOfSize:11.0f];
+    label2.font=[MyTool FONT:11];
     label2.textColor=DH_Color_UIColorFromRGB(0x999999);
     label2.text = [dict[@"transferType"] integerValue] == 1 ? @"转入" : @"转出";
     label2.numberOfLines = 2;

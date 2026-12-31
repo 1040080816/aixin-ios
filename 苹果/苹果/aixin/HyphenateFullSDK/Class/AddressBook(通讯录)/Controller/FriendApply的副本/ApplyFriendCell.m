@@ -31,7 +31,7 @@
         _titleLabel.accessibilityIdentifier = @"title";
         _titleLabel.backgroundColor = [UIColor clearColor];
         _titleLabel.textColor = [UIColor blackColor];
-        _titleLabel.font = [UIFont boldSystemFontOfSize:15.0];
+        _titleLabel.font = [MyTool BOLD_FONT:15];
         [self.contentView addSubview:_titleLabel];
         
         _contentLabel = [[UILabel alloc] init];
@@ -39,7 +39,7 @@
         _contentLabel.numberOfLines = 0;
         _contentLabel.backgroundColor = [UIColor clearColor];
         _contentLabel.textColor = [UIColor grayColor];
-        _contentLabel.font = [UIFont systemFontOfSize:14.0];
+        _contentLabel.font = [MyTool FONT:14];
         [self.contentView addSubview:_contentLabel];
         
         _addButton = [[UIButton alloc] initWithFrame:CGRectMake(self.frame.size.width - 60, 0, 50, 30)];
@@ -48,7 +48,7 @@
         [_addButton setTitle:NSLocalizedString(@"accept", @"Accept") forState:UIControlStateNormal];
         _addButton.clipsToBounds = YES;
         [_addButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-        _addButton.titleLabel.font = [UIFont systemFontOfSize:14.0];
+        _addButton.titleLabel.font = [MyTool FONT:14];
         [_addButton addTarget:self action:@selector(addFriend) forControlEvents:UIControlEventTouchUpInside];
         [self.contentView addSubview:_addButton];
         
@@ -58,7 +58,7 @@
         [_refuseButton setTitle:NSLocalizedString(@"reject", @"Reject") forState:UIControlStateNormal];
         _refuseButton.clipsToBounds = YES;
         [_refuseButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-        _refuseButton.titleLabel.font = [UIFont systemFontOfSize:14.0];
+        _refuseButton.titleLabel.font = [MyTool FONT:14];
         [_refuseButton addTarget:self action:@selector(refuseFriend) forControlEvents:UIControlEventTouchUpInside];
         [self.contentView addSubview:_refuseButton];
         
@@ -108,7 +108,7 @@
         return 60;
     }
     else{
-        NSDictionary * attrs = [NSDictionary dictionaryWithObjectsAndKeys:[UIFont systemFontOfSize:14.0], NSFontAttributeName,nil];
+        NSDictionary * attrs = [NSDictionary dictionaryWithObjectsAndKeys:[MyTool FONT:14], NSFontAttributeName,nil];
         CGSize size = [content boundingRectWithSize:CGSizeMake(320 - 60 - 120, CGFLOAT_MAX) options:NSStringDrawingUsesLineFragmentOrigin attributes:attrs context:nil].size;
         return size.height > 20 ? (size.height + 40) : 60;
     }

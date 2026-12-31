@@ -65,14 +65,14 @@
     UILabel * lab = [[UILabel alloc]initWithFrame:CGRectMake(0, 0, kScreen_Width, 44)];
     lab.text = @"输入密码";
     lab.textAlignment = NSTextAlignmentCenter;
-    lab.font = [UIFont systemFontOfSize:16.0];
+    lab.font = [MyTool FONT:16];
     [contview addSubview:lab];
     
     UIButton * cancelBtn = [[UIButton alloc]initWithFrame:CGRectMake(kScreen_Width-55, 0, 50, 44)];
     //[cancelBtn setImage:[UIImage imageNamed:@""] forState:0];
     [cancelBtn setTitle:@"×" forState:0];
     [cancelBtn setTitleColor:DH_UIColorFromRGB(0x333333) forState:0];
-    cancelBtn.titleLabel.font = [UIFont systemFontOfSize:25];
+    cancelBtn.titleLabel.font = [MyTool FONT:25];
     [cancelBtn addTarget:self action:@selector(cancelBtn) forControlEvents:UIControlEventTouchUpInside];
     [contview addSubview:cancelBtn];
     
@@ -102,7 +102,7 @@
     [btn setTitle:@"忘记密码?" forState:0];
     [btn setTitleColor:DH_UIColorFromRGB(0xD63D1D) forState:0];
     btn.contentHorizontalAlignment = UIControlContentHorizontalAlignmentRight;
-    btn.titleLabel.font = [UIFont systemFontOfSize:14.0];
+    btn.titleLabel.font = [MyTool FONT:14];
     [btn addTarget:self action:@selector(forgetMethod) forControlEvents:UIControlEventTouchUpInside];
     [contview addSubview:btn];
     
@@ -120,17 +120,17 @@
         }
         if (i == 9) {
             [btn setTitle:@"返回" forState:0];
-            btn.titleLabel.font = [UIFont systemFontOfSize:14];
+            btn.titleLabel.font = [MyTool FONT:14];
             [btn setTitleColor:[UIColor whiteColor] forState:0];
             btn.backgroundColor = [UIColor clearColor];
         }else if (i == 11) {
             [btn setTitle:@"删除" forState:0];
-            btn.titleLabel.font = [UIFont systemFontOfSize:14];
+            btn.titleLabel.font = [MyTool FONT:14];
             [btn setTitleColor:[UIColor whiteColor] forState:0];
             btn.backgroundColor = [UIColor clearColor];
         }else{
             btn.backgroundColor = [UIColor whiteColor];
-            btn.titleLabel.font = [UIFont systemFontOfSize:20];
+            btn.titleLabel.font = [MyTool FONT:20];
             [btn setTitleColor:[UIColor blackColor] forState:0];
             [btn setTitle:[NSString stringWithFormat:@"%d",i+1] forState:0];
             if (i == 10) {
@@ -334,7 +334,7 @@
 ////    BlockButton *moreBtn = ({
 //        BlockButton *clickBtn = [BlockButton buttonWithType:UIButtonTypeCustom];
 //        [clickBtn setTitle:@"忘记密码" forState:UIControlStateNormal];
-//        [clickBtn.titleLabel setFont:[UIFont systemFontOfSize:15]];
+//        [clickBtn.titleLabel setFont:[MyTool FONT:15]];
 //
 //        [clickBtn setBackgroundColor:[UIColor whiteColor]];
 //        [clickBtn setTitleColor:RGB(42, 53, 212) forState:UIControlStateNormal];
@@ -497,7 +497,7 @@
 -(void)show{
     self.inputStr = [[NSMutableString alloc]init];
     [self reloadTFView];
-    [[UIApplication sharedApplication].keyWindow addSubview:self];
+    [DHKeyWindow() addSubview:self];
 }
 -(void)hide{
     [self removeFromSuperview];;

@@ -83,7 +83,7 @@
     {
         cell.textLabel.text=@"红包记录";
     }
-    cell.textLabel.font=[UIFont systemFontOfSize:15.0f];
+    cell.textLabel.font=[MyTool FONT:15];
     
     return cell;
 }

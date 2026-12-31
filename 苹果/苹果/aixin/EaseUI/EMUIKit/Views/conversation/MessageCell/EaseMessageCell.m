@@ -68,19 +68,19 @@ NSString *const EaseMessageCellIdentifierSendFile = @"EaseMessageCellSendFile";
     cell.rightBubbleMargin = UIEdgeInsetsMake(8, 10, 8, 15);
     cell.bubbleMargin = UIEdgeInsetsMake(8, 0, 8, 0);
     
-    cell.messageTextFont = [UIFont systemFontOfSize:15];
+    cell.messageTextFont = [MyTool FONT:15];
     cell.messageTextColor = [UIColor blackColor];
     
-    cell.messageLocationFont = [UIFont systemFontOfSize:10];
+    cell.messageLocationFont = [MyTool FONT:10];
     cell.messageLocationColor = [UIColor whiteColor];
     
     cell.messageVoiceDurationColor = [UIColor grayColor];
-    cell.messageVoiceDurationFont = [UIFont systemFontOfSize:12];
+    cell.messageVoiceDurationFont = [MyTool FONT:12];
     
     cell.messageFileNameColor = [UIColor blackColor];
-    cell.messageFileNameFont = [UIFont systemFontOfSize:13];
+    cell.messageFileNameFont = [MyTool FONT:13];
     cell.messageFileSizeColor = [UIColor grayColor];
-    cell.messageFileSizeFont = [UIFont systemFontOfSize:11];
+    cell.messageFileSizeFont = [MyTool FONT:11];
 }
 
 - (instancetype)initWithStyle:(UITableViewCellStyle)style
@@ -146,7 +146,7 @@ NSString *const EaseMessageCellIdentifierSendFile = @"EaseMessageCellSendFile";
     _hasRead.translatesAutoresizingMaskIntoConstraints = NO;
     _hasRead.text = NSEaseLocalizedString(@"hasRead", @"Read");
     _hasRead.textAlignment = NSTextAlignmentCenter;
-    _hasRead.font = [UIFont systemFontOfSize:12];
+    _hasRead.font = [MyTool FONT:12];
     _hasRead.hidden = YES;
     [_hasRead sizeToFit];
     [self.contentView addSubview:_hasRead];

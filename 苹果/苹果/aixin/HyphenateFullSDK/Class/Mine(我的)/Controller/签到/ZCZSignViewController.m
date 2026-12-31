@@ -132,7 +132,7 @@
     UILabel *creditLb = ({
         UILabel *label = [[UILabel alloc]initWithFrame:CGRectMake(15,15,100,20)];
         label.textAlignment =NSTextAlignmentLeft;
-        label.font = [UIFont systemFontOfSize:15];
+        label.font = [MyTool FONT:15];
         label.textColor = [UIColor whiteColor];
         label.text = @"0积分";
         label;
@@ -181,7 +181,7 @@
         [clickBtn setTitle:@"签到" forState:UIControlStateNormal];
         [clickBtn setTitle:@"已签到" forState:UIControlStateSelected];
         clickBtn.selected = NO;
-        [clickBtn.titleLabel setFont:[UIFont systemFontOfSize:20]];
+        [clickBtn.titleLabel setFont:[MyTool FONT:20]];
         [clickBtn setBackgroundColor:[UIColor clearColor]];
         [clickBtn setTitleColor:RGB(232, 0, 125) forState:UIControlStateNormal];
         [clickBtn setTitleColor:RGBJ(137) forState:UIControlStateSelected];
@@ -194,7 +194,7 @@
         UILabel *label = [[UILabel alloc]initWithFrame:CGRectMake(10, contentView_center_content.frame.size.height/2+7, contentView_center_content.frame.size.width - 20, 32)];
         label.numberOfLines = 2;
         label.textAlignment =NSTextAlignmentCenter;
-        label.font = [UIFont systemFontOfSize:13];
+        label.font = [MyTool FONT:13];
         label.textColor = RGB(232, 0, 125);
         label.text = @"连续签到0天";
         label;
@@ -204,7 +204,7 @@
     _signPromptLb = ({
         UILabel *label = [[UILabel alloc]initWithFrame:CGRectMake(10,contentView.frame.origin.y + contentView.frame.size.height +10, topView.frame.size.width - 20, 25)];
         label.textAlignment =NSTextAlignmentCenter;
-        label.font = [UIFont systemFontOfSize:14];
+        label.font = [MyTool FONT:14];
         label.textColor = [UIColor whiteColor];
         label.text = @"今日未签到，签到获得15积分";
         label;

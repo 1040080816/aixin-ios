@@ -68,7 +68,7 @@
     UILabel *label1 = [[UILabel alloc]init];
     label1.text = @"返回";
     label1.textColor = [UIColor whiteColor];
-    label1.font = [UIFont systemFontOfSize:16.0f];
+    label1.font = [MyTool FONT:16];
     [view1 addSubview:label1];
     [label1 mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.equalTo(btn1.mas_right).offset(5);

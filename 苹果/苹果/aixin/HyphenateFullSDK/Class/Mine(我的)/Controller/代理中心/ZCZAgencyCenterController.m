@@ -101,7 +101,7 @@
     BlockButton *memberCenterButton = [[BlockButton alloc] initWithFrame:CGRectMake(0, 0, 80, 20)];
     [memberCenterButton setTitle:@"我的会员"  forState:UIControlStateNormal];
     [memberCenterButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-    [memberCenterButton.titleLabel setFont:[UIFont systemFontOfSize:14]];
+    [memberCenterButton.titleLabel setFont:[MyTool FONT:14]];
     WS(weakSelf)
     memberCenterButton.block = ^(BlockButton *btn) {
         ZCZAgencyMamberOneController *vc = [[ZCZAgencyMamberOneController alloc]init];
@@ -202,7 +202,7 @@
     UILabel *qCodeTitleLb = ({
         UILabel *label = [[UILabel alloc]initWithFrame:CGRectMake(20,20,CGRectGetWidth(_qCodeIV.frame)-40,30)];
         label.textAlignment =NSTextAlignmentCenter;
-        label.font = [UIFont systemFontOfSize:20];
+        label.font = [MyTool FONT:20];
         label.textColor = RGB(43, 47, 48);
         if ([self.userModel.proxy isEqualToString:@"1"]) {
             label.text = @"一级代理邀请码";
@@ -216,7 +216,7 @@
     UILabel *qCodeContentLb = ({
         UILabel *label = [[UILabel alloc]initWithFrame:CGRectMake(20,CGRectGetHeight(_qCodeIV.frame) -10 - 50,CGRectGetWidth(_qCodeIV.frame) - 40,50)];
         label.textAlignment =NSTextAlignmentCenter;
-        label.font = [UIFont systemFontOfSize:35];
+        label.font = [MyTool FONT:35];
         label.textColor = RGB(32, 160, 51);
         label.text = self.userModel.inviteCode;
         label;
@@ -225,14 +225,14 @@
     
 //    //日收益、月收益
 //    self.dayProfit = [[UILabel alloc]initWithFrame:CGRectMake(0, kScreen_Width*3/5-40, kScreen_Width/2.0, 50)];
-//    self.dayProfit.font = [UIFont systemFontOfSize:16.0];
+//    self.dayProfit.font = [MyTool FONT:16];
 //    self.dayProfit.textAlignment = NSTextAlignmentCenter;
 //    self.dayProfit.text = @"日收益：0.00";
 //    self.dayProfit.backgroundColor = [UIColor whiteColor];
 //    [self.tableHeadView addSubview:self.dayProfit];
 //
 //    self.monthProfit = [[UILabel alloc]initWithFrame:CGRectMake(kScreen_Width/2.0, kScreen_Width*3/5-40, kScreen_Width/2.0, 50)];
-//    self.monthProfit.font = [UIFont systemFontOfSize:16.0];
+//    self.monthProfit.font = [MyTool FONT:16];
 //    self.monthProfit.textAlignment = NSTextAlignmentCenter;
 //    self.monthProfit.text = @"月收益：0.00";
 //    self.monthProfit.backgroundColor = [UIColor whiteColor];
@@ -252,7 +252,7 @@
 //        UIButton *clickBtn = [UIButton buttonWithType:UIButtonTypeRoundedRect];
 //        [clickBtn setTitle:@"查看邀请二维码" forState:UIControlStateNormal];
 //        clickBtn.frame = CGRectMake(self.tableHeadView.frame.size.width/2-50, _qCodeIV.frame.origin.y + _qCodeIV.frame.size.height + 15, 100, 30);
-//        [clickBtn.titleLabel setFont:[UIFont systemFontOfSize:14]];
+//        [clickBtn.titleLabel setFont:[MyTool FONT:14]];
 //        [clickBtn setBackgroundColor:[UIColor clearColor]];
 //        [clickBtn setTitleColor:RGB(169, 155, 140) forState:UIControlStateNormal];
 //        [clickBtn addTarget:self action:@selector(showCodeView) forControlEvents:UIControlEventTouchDown];
@@ -278,7 +278,7 @@
             UILabel *label = [[UILabel alloc]initWithFrame:CGRectMake(view.frame.size.width/2 - 50,0,100,40)];
             label.textAlignment =NSTextAlignmentCenter;
             label.backgroundColor = [UIColor whiteColor];
-            label.font = [UIFont systemFontOfSize:16];
+            label.font = [MyTool FONT:16];
             label.textColor = RGB(219, 82, 60);
             label.text = @"收益说明";
             label;
@@ -297,7 +297,7 @@
             
             UILabel *label = [[UILabel alloc]initWithFrame:CGRectMake(llbGap,40,CGRectGetWidth(view.frame) - 2*llbGap,0)];
             label.textAlignment =NSTextAlignmentLeft;
-            label.font = [UIFont systemFontOfSize:14];
+            label.font = [MyTool FONT:14];
             label.textColor = RGB(29, 33, 41);
             label.numberOfLines = 0;
             label.text = contentStr;
@@ -351,7 +351,7 @@
 //        _leftBtn = ({
 //            UIButton *clickBtn = [UIButton buttonWithType:UIButtonTypeRoundedRect];
 //            [clickBtn setTitle:@"日收益:0元" forState:UIControlStateNormal];
-//            [clickBtn.titleLabel setFont:[UIFont systemFontOfSize:14]];
+//            [clickBtn.titleLabel setFont:[MyTool FONT:14]];
 ////            [clickBtn setBackgroundColor:RGB(247, 213, 148)];
 //            [clickBtn setBackgroundColor:[UIColor whiteColor]];
 //
@@ -366,7 +366,7 @@
 //        _rightBtn = ({
 //            UIButton *clickBtn = [UIButton buttonWithType:UIButtonTypeRoundedRect];
 //            [clickBtn setTitle:@"月收益:0元" forState:UIControlStateNormal];
-//            [clickBtn.titleLabel setFont:[UIFont systemFontOfSize:14]];
+//            [clickBtn.titleLabel setFont:[MyTool FONT:14]];
 //            [clickBtn setBackgroundColor:[UIColor whiteColor]];
 //            [clickBtn setTitleColor:RGBJ(108) forState:UIControlStateNormal];
 //            clickBtn.tag = 1;
@@ -388,7 +388,7 @@
             UILabel *label = [[UILabel alloc]initWithFrame:CGRectMake(15,0,100,50)];
             label.textAlignment =NSTextAlignmentLeft;
             label.backgroundColor = [UIColor whiteColor];
-            label.font = [UIFont systemFontOfSize:15];
+            label.font = [MyTool FONT:15];
             label.textColor = RGBJ(98);
             label.text = @"收益明细";
             label;

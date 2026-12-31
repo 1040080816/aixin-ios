@@ -26,7 +26,7 @@
     [self.titleButton setTitle:titleString forState:0];
     [self.titleButton setTitleColor:DH_UIColorFromRGB(0x666666) forState:0];
     self.titleButton.backgroundColor = [UIColor whiteColor];
-    self.titleButton.titleLabel.font = [UIFont systemFontOfSize:16];
+    self.titleButton.titleLabel.font = [MyTool FONT:16];
     self.titleButton.titleLabel.numberOfLines = 2;
     self.titleButton.contentEdgeInsets = UIEdgeInsetsMake(0, 15, 0, 15);
     [self.contentView addSubview:self.titleButton];
@@ -38,7 +38,7 @@
         [otherButton setTitle:title forState:0];
         [otherButton setTitleColor:DH_UIColorFromRGB(0x303030) forState:0];
         otherButton.backgroundColor = [UIColor whiteColor];
-        otherButton.titleLabel.font = [UIFont systemFontOfSize:16];
+        otherButton.titleLabel.font = [MyTool FONT:16];
         otherButton.titleLabel.numberOfLines = 2;
         otherButton.contentEdgeInsets = UIEdgeInsetsMake(0, 15, 0, 15);
         [otherButton addTarget:self action:@selector(otherButtonMethod:) forControlEvents:UIControlEventTouchUpInside];
@@ -49,7 +49,7 @@
     [self.cancelButton setTitle:@"取消" forState:0];
     [self.cancelButton setTitleColor:DH_UIColorFromRGB(0x303030) forState:0];
     self.cancelButton.backgroundColor = [UIColor whiteColor];
-    self.cancelButton.titleLabel.font = [UIFont systemFontOfSize:16];
+    self.cancelButton.titleLabel.font = [MyTool FONT:16];
     self.cancelButton.titleLabel.numberOfLines = 2;
     self.cancelButton.contentEdgeInsets = UIEdgeInsetsMake(0, 15, SCREEN_TabBarHeight-49, 15);
     [self.cancelButton addTarget:self action:@selector(cancelButtonMethod) forControlEvents:UIControlEventTouchUpInside];
@@ -83,7 +83,7 @@
 }
 
 -(void)show{
-    [[UIApplication sharedApplication].keyWindow addSubview:self];
+    [DHKeyWindow() addSubview:self];
     [UIView animateWithDuration:self.buttonTitles.count*0.04+0.1 animations:^{
         self.contentView.frame = CGRectMake(0, self.frame.size.height-self.contentView.frame.size.height, SCREEN_WIDTH, self.contentView.frame.size.height);
     }];

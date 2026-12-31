@@ -67,14 +67,14 @@
     CGFloat textW = cardW - textX - 16.0f;
 
     UILabel *nameLabel = [[UILabel alloc] initWithFrame:CGRectMake(textX, 26.0f, textW, 22.0f)];
-    nameLabel.font = [UIFont boldSystemFontOfSize:17.0f];
+    nameLabel.font = [MyTool BOLD_FONT:17];
     nameLabel.textColor = DH_UIColorFromRGB(0x333333);
     nameLabel.text = self.roomName.length > 0 ? self.roomName : @"房间";
     nameLabel.lineBreakMode = NSLineBreakByTruncatingTail;
     [card addSubview:nameLabel];
 
     UILabel *numberLabel = [[UILabel alloc] initWithFrame:CGRectMake(textX, CGRectGetMaxY(nameLabel.frame) + 4.0f, textW, 18.0f)];
-    numberLabel.font = [UIFont systemFontOfSize:13.0f];
+    numberLabel.font = [MyTool FONT:13];
     numberLabel.textColor = DH_UIColorFromRGB(0x999999);
     numberLabel.text = [NSString stringWithFormat:@"房间号：%@", self.roomNumber.length > 0 ? self.roomNumber : @"--"];
     numberLabel.lineBreakMode = NSLineBreakByTruncatingTail;
@@ -95,14 +95,14 @@
     qrView.image = [self cw_qrImageWithSize:qrSize content:payload];
 
     UILabel *hintLabel = [[UILabel alloc] initWithFrame:CGRectMake(16.0f, CGRectGetMaxY(qrView.frame) + 14.0f, cardW - 32.0f, 18.0f)];
-    hintLabel.font = [UIFont systemFontOfSize:12.0f];
+    hintLabel.font = [MyTool FONT:12];
     hintLabel.textColor = DH_UIColorFromRGB(0x999999);
     hintLabel.textAlignment = NSTextAlignmentCenter;
     hintLabel.text = @"扫一扫上面的二维码，加入房间";
     [card addSubview:hintLabel];
 
     UILabel *tipLabel = [[UILabel alloc] initWithFrame:CGRectMake(16.0f, CGRectGetMaxY(hintLabel.frame) + 10.0f, cardW - 32.0f, 18.0f)];
-    tipLabel.font = [UIFont systemFontOfSize:12.0f];
+    tipLabel.font = [MyTool FONT:12];
     tipLabel.textColor = DH_UIColorFromRGB(0xBBBBBB);
     tipLabel.textAlignment = NSTextAlignmentCenter;
     tipLabel.text = @"该二维码仅用于加入本房间";
@@ -338,7 +338,7 @@
                 label.textAlignment=NSTextAlignmentRight;
                 label.text=self.homeListModel.name;
                 label.textColor=[UIColor grayColor];
-                label.font=[UIFont systemFontOfSize:14.0f];
+                label.font=[MyTool FONT:14];
                 label.lineBreakMode=NSLineBreakByTruncatingTail;
                 label.numberOfLines=1;
                 [cell.contentView addSubview:label];

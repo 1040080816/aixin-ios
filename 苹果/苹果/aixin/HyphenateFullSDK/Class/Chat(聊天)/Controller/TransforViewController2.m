@@ -40,7 +40,7 @@ static ZCZPeopleHXModel *extracted(TransforViewController2 *object) {
     self.navigationItem.rightBarButtonItem = ({
         BlockButton *clickBtn = [BlockButton buttonWithType:UIButtonTypeRoundedRect];
         [clickBtn setTitle:@"转账记录" forState:UIControlStateNormal];
-        [clickBtn.titleLabel setFont:[UIFont systemFontOfSize:15]];
+        [clickBtn.titleLabel setFont:[MyTool FONT:15]];
         
         [clickBtn setBackgroundColor:[UIColor clearColor]];
         [clickBtn setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];

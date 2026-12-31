@@ -7,6 +7,26 @@
 //
 
 #import <Foundation/Foundation.h>
+#import <UIKit/UIKit.h>
+
+static inline UIWindow *DHKeyWindow(void) {
+    UIWindow *window = [UIApplication sharedApplication].keyWindow;
+    if (!window) {
+        for (UIWindow *w in [UIApplication sharedApplication].windows) {
+            if (w.isKeyWindow) {
+                window = w;
+                break;
+            }
+        }
+    }
+    if (!window) {
+        NSArray *windows = [UIApplication sharedApplication].windows;
+        if (windows.count > 0) {
+            window = windows.firstObject;
+        }
+    }
+    return window;
+}
 
 #pragma -mark 设备大小
 //-------------------获取设备大小-------------------------
@@ -194,7 +214,7 @@ do {                                                                      \
 //----------------------其他----------------------------
 
 //方正黑体简体字体定义
-#define DH_FONT(F) [UIFont fontWithName:@"FZHTJW--GB1-0" size:F]
+#define DH_FONT(F) (([UIFont fontWithName:@"FZHTJW--GB1-0" size:F]) ?: [[UIFontMetrics defaultMetrics] scaledFontForFont:[UIFont systemFontOfSize:F] maximumPointSize:(F) * 1.3])
 
 //程序的本地化,引用国际化的文件
 #define DH_MyLocal(x, ...) NSLocalizedString(x, nil)

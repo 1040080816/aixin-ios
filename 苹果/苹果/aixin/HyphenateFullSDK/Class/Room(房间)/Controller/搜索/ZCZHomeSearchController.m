@@ -104,7 +104,7 @@
         [naviBtn setTitle:@"取消" forState:UIControlStateNormal];
         naviBtn.frame = CGRectMake(0,0,40,20);
         [naviBtn setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-        naviBtn.titleLabel.font = [UIFont systemFontOfSize:14];
+        naviBtn.titleLabel.font = [MyTool FONT:14];
         [naviBtn addTarget:self action:@selector(backClick) forControlEvents:UIControlEventTouchUpInside];
         
         UIBarButtonItem * naviButtonItem = [[UIBarButtonItem alloc] initWithCustomView:naviBtn];
@@ -136,7 +136,7 @@
         UILabel *promptLb = ({
             UILabel *label = [[UILabel alloc]initWithFrame:CGRectMake(0,0,CGRectGetWidth(tableHeadView.frame),CGRectGetHeight(tableHeadView.frame))];
             label.textAlignment =NSTextAlignmentCenter;
-            label.font = [UIFont systemFontOfSize:18];
+            label.font = [MyTool FONT:18];
             label.textColor = RGBJ(134);
             label.text = @"房间号搜索房间";
             label;

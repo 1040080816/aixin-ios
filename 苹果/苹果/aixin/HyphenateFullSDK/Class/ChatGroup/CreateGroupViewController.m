@@ -58,7 +58,7 @@
     
     UIButton *addButton = [[UIButton alloc] initWithFrame:CGRectMake(0, 0, 60, 44)];
     addButton.accessibilityIdentifier = @"add_member";
-    addButton.titleLabel.font = [UIFont systemFontOfSize:14.0];
+    addButton.titleLabel.font = [MyTool FONT:14];
     [addButton setTitle:NSLocalizedString(@"group.create.addOccupant", @"add members") forState:UIControlStateNormal];
     [addButton setTitleColor:[UIColor colorWithRed:32 / 255.0 green:134 / 255.0 blue:158 / 255.0 alpha:1.0] forState:UIControlStateNormal];
     [addButton setTitleColor:[UIColor whiteColor] forState:UIControlStateHighlighted];
@@ -98,7 +98,7 @@
         _textField.contentVerticalAlignment = UIControlContentVerticalAlignmentCenter;
         _textField.leftViewMode = UITextFieldViewModeAlways;
         _textField.clearButtonMode = UITextFieldViewModeWhileEditing;
-        _textField.font = [UIFont systemFontOfSize:15.0];
+        _textField.font = [MyTool FONT:15];
         _textField.backgroundColor = [UIColor whiteColor];
         _textField.placeholder = NSLocalizedString(@"group.create.inputName", @"please enter the group name");
         _textField.returnKeyType = UIReturnKeyDone;
@@ -116,7 +116,7 @@
         _textView.layer.borderColor = [[UIColor lightGrayColor] CGColor];
         _textView.layer.borderWidth = 0.5;
         _textView.layer.cornerRadius = 3;
-        _textView.font = [UIFont systemFontOfSize:14.0];
+        _textView.font = [MyTool FONT:14];
         _textView.backgroundColor = [UIColor whiteColor];
         _textView.placeholder = NSLocalizedString(@"group.create.inputDescribe", @"please enter a group description");
         _textView.returnKeyType = UIReturnKeyDone;
@@ -135,7 +135,7 @@
         CGFloat oY = 0;
         UILabel *label = [[UILabel alloc] initWithFrame:CGRectMake(0, oY, 100, 35)];
         label.backgroundColor = [UIColor clearColor];
-        label.font = [UIFont systemFontOfSize:14.0];
+        label.font = [MyTool FONT:14];
         label.numberOfLines = 2;
         label.text = NSLocalizedString(@"group.create.groupPermission", @"group permission");
         [_switchView addSubview:label];
@@ -147,7 +147,7 @@
         
         _groupTypeLabel = [[UILabel alloc] initWithFrame:CGRectMake(switchControl.frame.origin.x + switchControl.frame.size.width + 5, oY, 100, 35)];
         _groupTypeLabel.backgroundColor = [UIColor clearColor];
-        _groupTypeLabel.font = [UIFont systemFontOfSize:12.0];
+        _groupTypeLabel.font = [MyTool FONT:12];
         _groupTypeLabel.textColor = [UIColor grayColor];
         _groupTypeLabel.text = NSLocalizedString(@"group.create.private", @"private group");
         _groupTypeLabel.numberOfLines = 2;
@@ -155,7 +155,7 @@
         
         oY += (35 + 20);
         _groupMemberTitleLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, oY, 100, 35)];
-        _groupMemberTitleLabel.font = [UIFont systemFontOfSize:14.0];
+        _groupMemberTitleLabel.font = [MyTool FONT:14];
         _groupMemberTitleLabel.backgroundColor = [UIColor clearColor];
         _groupMemberTitleLabel.text = NSLocalizedString(@"group.create.occupantPermissions", @"members invite permissions");
         _groupMemberTitleLabel.numberOfLines = 2;
@@ -168,7 +168,7 @@
         
         _groupMemberLabel = [[UILabel alloc] initWithFrame:CGRectMake(_groupMemberSwitch.frame.origin.x + _groupMemberSwitch.frame.size.width + 5, oY, 150, 35)];
         _groupMemberLabel.backgroundColor = [UIColor clearColor];
-        _groupMemberLabel.font = [UIFont systemFontOfSize:12.0];
+        _groupMemberLabel.font = [MyTool FONT:12];
         _groupMemberLabel.textColor = [UIColor grayColor];
         _groupMemberLabel.numberOfLines = 2;
         _groupMemberLabel.text = NSLocalizedString(@"group.create.unallowedOccupantInvite", @"don't allow group members to invite others");

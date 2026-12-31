@@ -53,7 +53,7 @@
     }];
     self.phoneTF = [[UITextField alloc]init];
     self.phoneTF.placeholder = @"图形验证码";
-    self.phoneTF.font = [UIFont systemFontOfSize:14];
+    self.phoneTF.font = [MyTool FONT:14];
     self.phoneTF.keyboardType = UIKeyboardTypeNumberPad;
     [view1 addSubview:self.phoneTF];
     [self.phoneTF mas_updateConstraints:^(MASConstraintMaker *make) {
@@ -94,7 +94,7 @@
     
     self.yzTF = [[UITextField alloc]init];
     self.yzTF.placeholder = @"请输入验证码";
-    self.yzTF.font = [UIFont systemFontOfSize:14];
+    self.yzTF.font = [MyTool FONT:14];
     self.yzTF.keyboardType = UIKeyboardTypeNumberPad;
     [view2 addSubview:self.yzTF];
     [self.yzTF mas_updateConstraints:^(MASConstraintMaker *make) {
@@ -107,7 +107,7 @@
     [self.getCodeBtn setTitle:@"获取验证码" forState:UIControlStateNormal];
     [self.getCodeBtn setTitleColor:DH_Color_UIColorFromRGB(0xD63D1D) forState:UIControlStateNormal];
     [self.getCodeBtn addTarget:self action:@selector(getyz) forControlEvents:UIControlEventTouchUpInside];
-    self.getCodeBtn.titleLabel.font = [UIFont systemFontOfSize:12];
+    self.getCodeBtn.titleLabel.font = [MyTool FONT:12];
     [view2 addSubview:self.getCodeBtn];
     [self.getCodeBtn mas_makeConstraints:^(MASConstraintMaker *make) {
         make.top.bottom.right.equalTo(view2);

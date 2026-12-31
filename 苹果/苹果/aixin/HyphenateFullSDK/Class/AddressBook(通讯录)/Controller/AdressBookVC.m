@@ -532,7 +532,7 @@
     }
     _currentLongPressIndex = indexPath;
     UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:NSLocalizedString(@"cancel", @"Cancel") destructiveButtonTitle:@"删除联系人" otherButtonTitles:nil, nil];
-    [actionSheet showInView:[[UIApplication sharedApplication] keyWindow]];
+    [actionSheet showInView:DHKeyWindow()];
 }
 
 #pragma mark - EMSearchControllerDelegate

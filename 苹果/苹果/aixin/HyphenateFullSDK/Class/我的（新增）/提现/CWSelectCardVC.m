@@ -33,7 +33,7 @@
         
         UILabel * lab = [[UILabel alloc]initWithFrame:CGRectMake(15, 0, kScreen_Width-30, 60)];
         lab.text = [NSString stringWithFormat:@"支付宝(%@)",dAppManager.currentUser.alipay];;
-        lab.font = [UIFont systemFontOfSize:15.0];
+        lab.font = [MyTool FONT:15];
         lab.textColor = DH_UIColorFromRGB(0x333333);
         lab.numberOfLines = 2;
         [ctrl addSubview:lab];
@@ -50,7 +50,7 @@
         
         UILabel * lab = [[UILabel alloc]initWithFrame:CGRectMake(15, 0, kScreen_Width-30, 60)];
         lab.text = [NSString stringWithFormat:@"%@(%@)",dAppManager.currentUser.bankName,dAppManager.currentUser.bankNumber];
-        lab.font = [UIFont systemFontOfSize:15.0];
+        lab.font = [MyTool FONT:15];
         lab.textColor = DH_UIColorFromRGB(0x333333);
         lab.numberOfLines = 2;
         [ctrl addSubview:lab];

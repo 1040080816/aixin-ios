@@ -140,12 +140,12 @@
     [_scView addSubview:view1];
     UILabel* label1=[[UILabel alloc] initWithFrame:CGRectMake(15, 0, SCREEN_WIDTH/2, 50)];
     label1.text=@"红包个数";
-    label1.font=[UIFont systemFontOfSize:15];
+    label1.font=[MyTool FONT:15];
     label1.textColor=DH_Color_UIColorFromRGB(0x333333);
     [view1 addSubview:label1];
     UILabel* label2=[[UILabel alloc] initWithFrame:CGRectMake(SCREEN_WIDTH/2, 0, SCREEN_WIDTH/2-15, 50)];
     label2.text=[NSString stringWithFormat:@"%@个",self.dict[@"amount"]];
-    label2.font=[UIFont systemFontOfSize:15];
+    label2.font=[MyTool FONT:15];
     label2.textColor=DH_Color_UIColorFromRGB(0x333333);
     label2.textAlignment = NSTextAlignmentRight;
     [view1 addSubview:label2];
@@ -155,7 +155,7 @@
     [_scView addSubview:view2];
     UILabel* label3=[[UILabel alloc] initWithFrame:CGRectMake(15, 0, 80, 50)];
     label3.text=@"金额";
-    label3.font=[UIFont systemFontOfSize:15];
+    label3.font=[MyTool FONT:15];
     label3.textColor=DH_Color_UIColorFromRGB(0x333333);
     [view2 addSubview:label3];
     
@@ -164,7 +164,7 @@
     _moneyTF.layer.cornerRadius=3.0f;
     _moneyTF.layer.masksToBounds=YES;
     _moneyTF.delegate=self;
-    _moneyTF.font=[UIFont systemFontOfSize:15.0f];
+    _moneyTF.font=[MyTool FONT:15];
     _moneyTF.placeholder=[NSString stringWithFormat:@"红包范围%@-%@",self.moneyMin,self.moneyMax];
     _moneyTF.keyboardType=UIKeyboardTypeNumberPad;
     _moneyTF.textAlignment = NSTextAlignmentRight;
@@ -172,13 +172,13 @@
     
     UILabel* label4=[[UILabel alloc] initWithFrame:CGRectMake(SCREEN_WIDTH-30, 0, 30, 50)];
     label4.text=@"元";
-    label4.font=[UIFont systemFontOfSize:15];
+    label4.font=[MyTool FONT:15];
     label4.textColor=DH_Color_UIColorFromRGB(0x333333);
     [view2 addSubview:label4];
     
     UILabel* setLabel=[[UILabel alloc] initWithFrame:CGRectMake(15, 130, SCREEN_WIDTH-30, 20)];
     setLabel.text=@"雷点选择";
-    setLabel.font=[UIFont systemFontOfSize:15];
+    setLabel.font=[MyTool FONT:15];
     setLabel.textColor=DH_Color_UIColorFromRGB(0x333333);
     [_scView addSubview:setLabel];
     
@@ -207,7 +207,7 @@
         [btn setTitle:[NSString stringWithFormat:@"%d",i] forState:UIControlStateNormal];
         [btn setTitleColor:DH_Color_UIColorFromRGB(0xd64f47) forState:UIControlStateNormal];
         [btn setTitleColor:[UIColor whiteColor] forState:UIControlStateSelected];
-        btn.titleLabel.font=[UIFont systemFontOfSize:15.0f];
+        btn.titleLabel.font=[MyTool FONT:15];
         btn.tag=600+i;
         [btn addTarget:self action:@selector(btnAct:) forControlEvents:UIControlEventTouchUpInside];
         [_leiView addSubview:btn];
@@ -216,7 +216,7 @@
     _blLabel=[[UILabel alloc] initWithFrame:CGRectMake(15, CGRectGetMaxY(_leiView.frame)+15, SCREEN_WIDTH-30, 15)];
     _blLabel.text=@"多雷请选择多个数字,游戏倍数0";
     _blLabel.textColor=[UIColor grayColor];
-    _blLabel.font=[UIFont systemFontOfSize:12.0f];
+    _blLabel.font=[MyTool FONT:12];
     [_scView addSubview:_blLabel];
     
     UIButton* fabtn=[UIButton buttonWithType:UIButtonTypeCustom];
@@ -226,14 +226,14 @@
     fabtn.layer.masksToBounds=YES;
     [fabtn setTitle:@"发红包" forState:UIControlStateNormal];
     [fabtn setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-    fabtn.titleLabel.font=[UIFont systemFontOfSize:15.0f];
+    fabtn.titleLabel.font=[MyTool FONT:15];
     [fabtn addTarget:self action:@selector(faAct:) forControlEvents:UIControlEventTouchUpInside];
     [_scView addSubview:fabtn];
     
     UILabel* tsLabel=[[UILabel alloc] initWithFrame:CGRectMake(0, CGRectGetMaxY(fabtn.frame)+20, SCREEN_WIDTH, 15)];
     tsLabel.text=@"未领取的红包，将3分钟后退款";
     tsLabel.textAlignment=NSTextAlignmentCenter;
-    tsLabel.font=[UIFont systemFontOfSize:15.0f];
+    tsLabel.font=[MyTool FONT:15];
     [_scView addSubview:tsLabel];
 }
 

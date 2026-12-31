@@ -98,7 +98,7 @@
         _pdView.backgroundColor = [UIColor whiteColor];
         UILabel *label1 = [[UILabel alloc]initWithFrame:CGRectMake(0,10 , _pdView.width, 40)];
         label1.text = @"输入密码";
-        label1.font = [UIFont systemFontOfSize:22];
+        label1.font = [MyTool FONT:22];
         label1.textColor = [UIColor colorWithRed:17/255.0 green:139/255.0 blue:226/255.0 alpha:1.0];
         label1.textAlignment = NSTextAlignmentCenter;
         [_pdView addSubview:label1];

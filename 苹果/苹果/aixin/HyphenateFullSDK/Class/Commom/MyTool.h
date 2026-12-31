@@ -138,6 +138,7 @@
 //判断是否有表情
 + (BOOL)isContainsTwoEmoji:(NSString *)string;
 +(UIFont*)FONT:(int)size;
++(UIFont*)BOLD_FONT:(int)size;
 +(NSDictionary *)DictionaryWithJsonString:(NSString *)jsonString;
 //转换编码
 + (NSString *)replaceUnicode:(NSString *)unicodeStr;

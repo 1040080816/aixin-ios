@@ -178,7 +178,7 @@
     UILabel *label1 = [[UILabel alloc]init];
     label1.text = @"返回";
     label1.textColor = [UIColor whiteColor];
-    label1.font = [UIFont systemFontOfSize:16.0f];
+    label1.font = [MyTool FONT:16];
     [view1 addSubview:label1];
     [label1 mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.equalTo(btn1.mas_right).offset(5);
@@ -191,7 +191,7 @@
     UILabel *titleLb = ({
         UILabel *label = [[UILabel alloc]init];
         label.text = @"红包详情";
-        label.font = [UIFont systemFontOfSize:17.0f];
+        label.font = [MyTool FONT:17];
         label.textColor = [UIColor whiteColor];
         label;
     });
@@ -437,7 +437,7 @@
 //
 //            NSRange range22=[[attri string]rangeOfString:@"免死"];
 //            [attri addAttribute:NSForegroundColorAttributeName value:[UIColor redColor] range:range22];
-//            [attri addAttribute:NSFontAttributeName value:[UIFont systemFontOfSize:12] range:range22];
+//            [attri addAttribute:NSFontAttributeName value:[MyTool FONT:12] range:range22];
 //            cell.cellStatusStrLb.attributedText = attri;
 //        }
 ////        if ([model.isPunish isEqualToString:@"2"] && [_homeListModel.type isEqualToString:homeType_CL]) {
@@ -453,7 +453,7 @@
 ////
 ////                NSRange range22=[[attri string]rangeOfString:@"不幸中雷"];
 ////                [attri addAttribute:NSForegroundColorAttributeName value:RGB(255, 0, 0) range:range22];
-////                [attri addAttribute:NSFontAttributeName value:[UIFont systemFontOfSize:12] range:range22];
+////                [attri addAttribute:NSFontAttributeName value:[MyTool FONT:12] range:range22];
 ////
 ////                cell.cellStatusStrLb.attributedText = attri;
 ////            }
@@ -483,7 +483,7 @@
 //
 //                        NSRange range22=[[attri string]rangeOfString:@"不幸中雷"];
 //                        [attri addAttribute:NSForegroundColorAttributeName value:RGB(255, 0, 0) range:range22];
-//                        [attri addAttribute:NSFontAttributeName value:[UIFont systemFontOfSize:12] range:range22];
+//                        [attri addAttribute:NSFontAttributeName value:[MyTool FONT:12] range:range22];
 //
 //                        UIImage *img = [UIImage imageNamed:@"img_sqzj"];
 //                        NSTextAttachment *textAttach = [[NSTextAttachment alloc]init];
@@ -494,7 +494,7 @@
 //
 //                        NSRange range11=[[attri string]rangeOfString:@"手气最佳"];
 //                        [attri addAttribute:NSForegroundColorAttributeName value:RGB(255, 118, 57) range:range11];
-//                        [attri addAttribute:NSFontAttributeName value:[UIFont systemFontOfSize:12] range:range11];
+//                        [attri addAttribute:NSFontAttributeName value:[MyTool FONT:12] range:range11];
 //
 //                        cell.cellStatusStrLb.attributedText = attri;
 //                    }
@@ -510,7 +510,7 @@
 //
 //                        NSRange range11=[[attri string]rangeOfString:@"手气最佳"];
 //                        [attri addAttribute:NSForegroundColorAttributeName value:RGB(255, 118, 57) range:range11];
-//                        [attri addAttribute:NSFontAttributeName value:[UIFont systemFontOfSize:12] range:range11];
+//                        [attri addAttribute:NSFontAttributeName value:[MyTool FONT:12] range:range11];
 //
 //                        cell.cellStatusStrLb.attributedText = attri;
 //                    }
@@ -540,7 +540,7 @@
 //
 //                            NSRange range22=[[attri string]rangeOfString:@"不幸中雷"];
 //                            [attri addAttribute:NSForegroundColorAttributeName value:RGB(255, 0, 0) range:range22];
-//                            [attri addAttribute:NSFontAttributeName value:[UIFont systemFontOfSize:12] range:range22];
+//                            [attri addAttribute:NSFontAttributeName value:[MyTool FONT:12] range:range22];
 //
 //
 //                            UIImage *img = [UIImage imageNamed:@"img_sqzc"];
@@ -552,7 +552,7 @@
 //
 //                            NSRange range11=[[attri string]rangeOfString:@"手气最差"];
 //                            [attri addAttribute:NSForegroundColorAttributeName value:[UIColor redColor] range:range11];
-//                            [attri addAttribute:NSFontAttributeName value:[UIFont systemFontOfSize:12] range:range11];
+//                            [attri addAttribute:NSFontAttributeName value:[MyTool FONT:12] range:range11];
 //
 //                            cell.cellStatusStrLb.attributedText = attri;
 //                        }
@@ -568,7 +568,7 @@
 //
 //                            NSRange range11=[[attri string]rangeOfString:@"手气最差"];
 //                            [attri addAttribute:NSForegroundColorAttributeName value:RGBJ(163) range:range11];
-//                            [attri addAttribute:NSFontAttributeName value:[UIFont systemFontOfSize:12] range:range11];
+//                            [attri addAttribute:NSFontAttributeName value:[MyTool FONT:12] range:range11];
 //
 //                            cell.cellStatusStrLb.attributedText = attri;
 //                        }

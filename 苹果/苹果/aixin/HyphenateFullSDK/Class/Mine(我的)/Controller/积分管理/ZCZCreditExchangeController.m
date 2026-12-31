@@ -30,7 +30,7 @@
      self.navigationItem.rightBarButtonItem = ({
         BlockButton *clickBtn = [BlockButton buttonWithType:UIButtonTypeRoundedRect];
         [clickBtn setTitle:@"兑换记录" forState:UIControlStateNormal];
-        [clickBtn.titleLabel setFont:[UIFont systemFontOfSize:14]];
+        [clickBtn.titleLabel setFont:[MyTool FONT:14]];
         
         [clickBtn setBackgroundColor:[UIColor clearColor]];
         [clickBtn setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
@@ -88,7 +88,7 @@
         
         UILabel *label = [[UILabel alloc]initWithFrame:tableHeaderView.frame];
         label.textAlignment =NSTextAlignmentCenter;
-        label.font = [UIFont systemFontOfSize:15];
+        label.font = [MyTool FONT:15];
         label.textColor = [UIColor blackColor];
         label.text = [NSString stringWithFormat:@"%@：%@        积分：%@",moneyStr_normal,self.userModel.funMoney,self.userModel.credit];
         [tableHeaderView addSubview:label];
@@ -112,7 +112,7 @@
         UILabel *title = ({
             UILabel *label = [[UILabel alloc]initWithFrame:CGRectMake(20,0,100,CGRectGetHeight(bgIV.frame)/6)];
             label.textAlignment =NSTextAlignmentCenter;
-            label.font = [UIFont systemFontOfSize:13];
+            label.font = [MyTool FONT:13];
             label.textColor = [UIColor whiteColor];
             label.text = @"如何获取积分";
             label;
@@ -125,7 +125,7 @@
             float llbGap = 20;
             UILabel *label = [[UILabel alloc]initWithFrame:CGRectMake(llbGap,CGRectGetHeight(bgIV.frame)/6,CGRectGetWidth(bgIV.frame) - 2*llbGap,CGRectGetHeight(bgIV.frame)*5/6)];
             label.textAlignment =NSTextAlignmentLeft;
-            label.font = [UIFont systemFontOfSize:15];
+            label.font = [MyTool FONT:15];
             label.textColor = [UIColor whiteColor];
             label.numberOfLines = 0;
             label.text = @"（1）注册就送1000积分。\n（2）每日签到可获得500个积分。\n（3）每日分享一次可获得500个积分。\n（4）密切关注平台通知另有赠送积分活动。";

@@ -695,7 +695,7 @@
 //            btn.layer.cornerRadius=5.0f;
 //            btn.layer.masksToBounds=YES;
 //            btn.tag=500+i;
-//            btn.titleLabel.font=[UIFont systemFontOfSize:15.0f];
+//            btn.titleLabel.font=[MyTool FONT:15];
 //            [btn setTitle:array[i] forState:UIControlStateNormal];
 //            [btn addTarget:self action:@selector(btnAct:) forControlEvents:UIControlEventTouchUpInside];
 //            [downView addSubview:btn];

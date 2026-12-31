@@ -101,7 +101,7 @@
     label.text=@"扫一扫上面的二维码，加我爱信";
     label.textColor=[UIColor grayColor];
     label.textAlignment=NSTextAlignmentCenter;
-    label.font=[UIFont systemFontOfSize:12.0f];
+    label.font=[MyTool FONT:12];
     [bgView addSubview:label];
 }
 

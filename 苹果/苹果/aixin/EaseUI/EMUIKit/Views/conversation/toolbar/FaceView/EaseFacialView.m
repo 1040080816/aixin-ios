@@ -26,9 +26,9 @@
     //UIEdgeInsetsMake(CGFloat top, CGFloat left, CGFloat bottom, CGFloat right)
     CGSize titleSize;
     if ([NSString instancesRespondToSelector:@selector(sizeWithAttributes:)]) {
-        titleSize = [title sizeWithAttributes:@{NSFontAttributeName:[UIFont systemFontOfSize:10]}];
+        titleSize = [title sizeWithAttributes:@{NSFontAttributeName:[MyTool FONT:10]}];
     } else {
-        titleSize = [title sizeWithFont:[UIFont systemFontOfSize:10]];
+        titleSize = [title sizeWithFont:[MyTool FONT:10]];
     }
     [self.imageView setContentMode:UIViewContentModeScaleAspectFit];
     [self setImageEdgeInsets:UIEdgeInsetsMake(0,
@@ -39,7 +39,7 @@
     
     [self.titleLabel setContentMode:UIViewContentModeCenter];
     [self.titleLabel setBackgroundColor:[UIColor clearColor]];
-    [self.titleLabel setFont:[UIFont systemFontOfSize:10]];
+    [self.titleLabel setFont:[MyTool FONT:10]];
     [self setTitleColor:[UIColor blackColor] forState:stateType];
     [self setTitleEdgeInsets:UIEdgeInsetsMake(CGRectGetHeight(self.bounds)-20,
                                               -image.size.width,

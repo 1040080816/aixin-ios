@@ -27,7 +27,7 @@ CGFloat const EaseMessageTimeCellPadding = 5;
     // UIAppearance Proxy Defaults
     EaseMessageTimeCell *cell = [self appearance];
     cell.titleLabelColor = [UIColor grayColor];
-    cell.titleLabelFont = [UIFont systemFontOfSize:12];
+    cell.titleLabelFont = [MyTool FONT:12];
 }
 
 - (instancetype)initWithStyle:(UITableViewCellStyle)style

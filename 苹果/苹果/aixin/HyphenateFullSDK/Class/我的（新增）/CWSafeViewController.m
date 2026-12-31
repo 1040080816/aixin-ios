@@ -69,7 +69,7 @@
     
     UILabel* label=[[UILabel alloc] initWithFrame:CGRectMake(15, CGRectGetMaxY(_tabView.frame)+10, SCREEN_WIDTH-30, 40)];
     label.text=@"如果遇到账号信息泄露、忘记密码、诈骗等账号问题，可前往爱信安全中心。";
-    label.font=[UIFont systemFontOfSize:13.0f];
+    label.font=[MyTool FONT:13];
     label.textColor=[UIColor grayColor];
     label.numberOfLines=0;
     [self.view addSubview:label];

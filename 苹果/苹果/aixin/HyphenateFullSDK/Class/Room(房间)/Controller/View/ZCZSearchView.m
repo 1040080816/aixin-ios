@@ -37,7 +37,7 @@
         UILabel *promptLb =  ({
             UILabel *label = [[UILabel alloc]initWithFrame:CGRectMake(10,0,view.frame.size.width-20,view.frame.size.height)];
             label.textAlignment =NSTextAlignmentLeft;
-            label.font = [UIFont systemFontOfSize:14];
+            label.font = [MyTool FONT:14];
             label.textColor = RGBJ(160);
             label.text = @"请输入房间号";
             label;
@@ -50,7 +50,7 @@
     BlockButton *moreBtn = ({
         BlockButton *clickBtn = [BlockButton buttonWithType:UIButtonTypeRoundedRect];
         [clickBtn setTitle:@"搜索" forState:UIControlStateNormal];
-        [clickBtn.titleLabel setFont:[UIFont systemFontOfSize:15]];
+        [clickBtn.titleLabel setFont:[MyTool FONT:15]];
         
         [clickBtn setBackgroundColor:main_btnColor];
         [clickBtn setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];

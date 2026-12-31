@@ -52,7 +52,7 @@
 
     UILabel *hint = [[UILabel alloc] init];
     hint.text = @"点击更换头像";
-    hint.font = [UIFont systemFontOfSize:13];
+    hint.font = [MyTool FONT:13];
     hint.textColor = [UIColor grayColor];
     hint.textAlignment = NSTextAlignmentCenter;
     [self.view addSubview:hint];
@@ -64,7 +64,7 @@
     self.nicknameTF = [[UITextField alloc] init];
     self.nicknameTF.placeholder = @"请输入昵称";
     self.nicknameTF.borderStyle = UITextBorderStyleRoundedRect;
-    self.nicknameTF.font = [UIFont systemFontOfSize:15];
+    self.nicknameTF.font = [MyTool FONT:15];
     self.nicknameTF.text = dAppManager.currentUser.nickName;
     self.nicknameTF.delegate = self;
     [self.view addSubview:self.nicknameTF];
@@ -181,7 +181,7 @@
     [regBtn setTitle:@"注册" forState:UIControlStateNormal];
     [regBtn setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     regBtn.backgroundColor = [UIColor colorWithRed:0.0078 green:0.7294 blue:0.0 alpha:1.0];
-    regBtn.titleLabel.font = [UIFont systemFontOfSize:16];
+    regBtn.titleLabel.font = [MyTool FONT:16];
     regBtn.layer.cornerRadius = 6.0f;
     regBtn.layer.masksToBounds = YES;
     [regBtn addTarget:self action:@selector(cw_register) forControlEvents:UIControlEventTouchUpInside];
@@ -237,7 +237,7 @@
     UITextField *tf = [[UITextField alloc] init];
     tf.placeholder = placeholder;
     tf.borderStyle = UITextBorderStyleRoundedRect;
-    tf.font = [UIFont systemFontOfSize:15];
+    tf.font = [MyTool FONT:15];
     tf.secureTextEntry = secure;
     tf.delegate = self;
     return tf;
@@ -510,7 +510,7 @@
     UIButton *regBtn = [UIButton buttonWithType:UIButtonTypeCustom];
     [regBtn setTitle:@"立即注册" forState:UIControlStateNormal];
     [regBtn setTitleColor:[UIColor colorWithRed:0.0078 green:0.6 blue:0.0 alpha:1.0] forState:UIControlStateNormal];
-    regBtn.titleLabel.font = [UIFont systemFontOfSize:16];
+    regBtn.titleLabel.font = [MyTool FONT:16];
     [regBtn addTarget:self action:@selector(registerAction:) forControlEvents:UIControlEventTouchUpInside];
     regBtn.translatesAutoresizingMaskIntoConstraints = NO;
     [forgetBtn.superview addSubview:regBtn];

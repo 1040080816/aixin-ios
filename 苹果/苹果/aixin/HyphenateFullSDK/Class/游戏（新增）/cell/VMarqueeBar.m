@@ -59,7 +59,7 @@
  */
 - (void)initStatus {
     _tintColor  = [UIColor redColor];               //默认颜色
-    _textFont   = [UIFont systemFontOfSize:15];     //默认文字大小
+    _textFont   = [MyTool FONT:15];     //默认文字大小
     self.backgroundColor    = [UIColor blackColor];
     self.clipsToBounds      = YES;
 }

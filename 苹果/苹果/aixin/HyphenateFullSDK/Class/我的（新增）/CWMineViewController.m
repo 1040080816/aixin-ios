@@ -98,7 +98,7 @@
     _nameLabel.textColor=RGBA(70, 70, 70, 1);
     
     _phoneLabel=[[UILabel alloc] initWithFrame:CGRectMake(85, 45, SCREEN_WIDTH/2, 20)];
-    _phoneLabel.font=[UIFont systemFontOfSize:15.0f];
+    _phoneLabel.font=[MyTool FONT:15];
     _phoneLabel.text=@"爱信号：";
     _phoneLabel.textColor=RGBA(70, 70, 70, 1);
     

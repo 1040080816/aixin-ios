@@ -50,7 +50,7 @@
     }];
     UILabel *label1 = [[UILabel alloc]init];
     label1.text = @"你的余额不足";
-    label1.font = [UIFont systemFontOfSize:14];
+    label1.font = [MyTool FONT:14];
     label1.textAlignment = NSTextAlignmentCenter;
     [view1 addSubview:label1];
     [label1 mas_makeConstraints:^(MASConstraintMaker *make) {
@@ -60,7 +60,7 @@
     }];
     UILabel *label2 = [[UILabel alloc]init];
     label2.text = @"请充值余额再来购买";
-    label2.font = [UIFont systemFontOfSize:14];
+    label2.font = [MyTool FONT:14];
     label2.textAlignment = NSTextAlignmentCenter;
     [view1 addSubview:label2];
     [label2 mas_makeConstraints:^(MASConstraintMaker *make) {

@@ -19,7 +19,7 @@
     MBProgressHUD *hud = [MBProgressHUD showHUDAddedTo:view animated:YES];
     hud.detailsLabelText = text;
     hud.mode = MBProgressHUDModeText;
-    hud.detailsLabelFont = [UIFont systemFontOfSize:15];
+    hud.detailsLabelFont = [MyTool FONT:15];
     // 隐藏时候从父控件中移除
     
     // 设置图片
@@ -44,7 +44,7 @@
     // 快速显示一个提示信息
     MBProgressHUD *hud = [MBProgressHUD showHUDAddedTo:view animated:YES];
     hud.detailsLabelText = text;
-    hud.detailsLabelFont = [UIFont systemFontOfSize:15];
+    hud.detailsLabelFont = [MyTool FONT:15];
     // 再设置模式
     hud.mode = MBProgressHUDModeText;
     // 隐藏时候从父控件中移除
@@ -101,7 +101,7 @@
         return;
     }
 
-    [self showError:error toView:[UIApplication sharedApplication].keyWindow];
+    [self showError:error toView:DHKeyWindow()];
 
 }
 

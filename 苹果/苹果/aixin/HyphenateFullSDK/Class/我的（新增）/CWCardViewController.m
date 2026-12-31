@@ -42,7 +42,7 @@
 {
     UILabel* label=[[UILabel alloc] initWithFrame:CGRectMake(15, 12, SCREEN_WIDTH-30, 15)];
     label.text=@"请绑定本人支付宝账号";
-    label.font=[UIFont systemFontOfSize:13.0f];
+    label.font=[MyTool FONT:13];
     label.textColor=DH_Color_UIColorFromRGB(0x666666);
     [self.view addSubview:label];
     
@@ -67,14 +67,14 @@
     
     _cardTF=[[UITextField alloc] initWithFrame:CGRectMake(110, 20, SCREEN_WIDTH-110-15, 20)];
     _cardTF.textColor=DH_Color_UIColorFromRGB(0x333333);
-    _cardTF.font=[UIFont systemFontOfSize:15.0f];
+    _cardTF.font=[MyTool FONT:15];
     _cardTF.placeholder=@"请输入支付宝账号";
     _cardTF.textAlignment=NSTextAlignmentRight;
     [bgView addSubview:_cardTF];
     
     _nameTF=[[UITextField alloc] initWithFrame:CGRectMake(110, 80, SCREEN_WIDTH-110-15, 20)];
     _nameTF.textColor=DH_Color_UIColorFromRGB(0x333333);
-    _nameTF.font=[UIFont systemFontOfSize:15.0f];
+    _nameTF.font=[MyTool FONT:15];
     _nameTF.placeholder=@"请输入真实姓名";
     _nameTF.textAlignment=NSTextAlignmentRight;
     [bgView addSubview:_nameTF];
@@ -84,7 +84,7 @@
     timeLabel.numberOfLines=0;
     timeLabel.textAlignment=NSTextAlignmentCenter;
     timeLabel.textColor=DH_Color_UIColorFromRGB(0x999999);
-    timeLabel.font=[UIFont systemFontOfSize:13.0f];
+    timeLabel.font=[MyTool FONT:13];
     [self.view addSubview:timeLabel];
     
     UIButton* btn=[UIButton buttonWithType:UIButtonTypeCustom];
@@ -92,7 +92,7 @@
     btn.backgroundColor=DH_Color_UIColorFromRGB(0xF13C27);
     [btn setTitle:@"确认绑定" forState:UIControlStateNormal];
     [btn setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-    btn.titleLabel.font=[UIFont systemFontOfSize:15.0f];
+    btn.titleLabel.font=[MyTool FONT:15];
     [btn addTarget:self action:@selector(btnAct:) forControlEvents:UIControlEventTouchUpInside];
     [self.view addSubview:btn];
     

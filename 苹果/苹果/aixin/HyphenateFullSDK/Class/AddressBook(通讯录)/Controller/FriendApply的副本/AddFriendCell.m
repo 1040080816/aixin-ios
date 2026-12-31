@@ -28,7 +28,7 @@
         _addLabel.layer.masksToBounds = YES;
         _addLabel.layer.cornerRadius = 4;
         _addLabel.textColor = [UIColor whiteColor];
-        _addLabel.font = [UIFont systemFontOfSize:14.0];
+        _addLabel.font = [MyTool FONT:14];
         [self.contentView addSubview:_addLabel];
     }
     return self;

@@ -85,7 +85,7 @@
             }
         }
     };
-    UIWindow * window = [UIApplication sharedApplication].keyWindow;
+    UIWindow * window = DHKeyWindow();
     [window addSubview:_sendSingleView];
     [_sendSingleView setHidden:YES];
 }
@@ -188,7 +188,7 @@
         cell.titleLabelFont=[UIFont systemFontOfSize:16.0f weight:UIFontWeightMedium];
         cell.titleLabel.lineBreakMode = NSLineBreakByTruncatingTail;
         cell.titleLabel.numberOfLines = 1;
-        cell.detailLabelFont=[UIFont systemFontOfSize:15.0f];
+        cell.detailLabelFont=[MyTool FONT:15];
         
         if (model.conversation.type == EMChatTypeChat) {
             ZCZPeopleHXModel *peopleModel  = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:[model.conversation.conversationId stringByReplacingOccurrencesOfString:@"-aixin" withString:@""]]];
@@ -434,7 +434,7 @@
     _homePsdStr = nil;
     [self.sendSingleView setHidden:NO];
     
-    UIWindow * window = [UIApplication sharedApplication].keyWindow;
+    UIWindow * window = DHKeyWindow();
     [window bringSubviewToFront:self.sendSingleView];
 }
 

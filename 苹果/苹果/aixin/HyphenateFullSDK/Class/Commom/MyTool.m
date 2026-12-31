@@ -7,6 +7,7 @@
 //
 
 #import "MyTool.h"
+#import <objc/runtime.h>
 #import "MyAPI.h"
 
 #define userListDataPath [[NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) lastObject] stringByAppendingPathComponent:@"Archiver_userList.json"]
@@ -548,25 +549,44 @@
 +(UIFont*)FONT:(int)size{
     CGFloat height = [UIScreen mainScreen].bounds.size.height;
     CGFloat width = [UIScreen mainScreen].bounds.size.width;
-    // 4 / 4s
+    CGFloat s = size;
     if (height <= 480.0) {
-        return [UIFont systemFontOfSize:size - 4];
+        s = size - 4;
+    } else if (height <= 568.0) {
+        s = size - 3;
+    } else if (width <= 375.0) {
+        s = size;
+    } else if (width <= 414.0) {
+        s = size + 1;
+    } else {
+        s = size * MIN(width / 390.0, 1.12);
     }
-    // 5 / 5s
-    if (height <= 568.0) {
-        return [UIFont systemFontOfSize:size - 3];
+    UIFont *font = [UIFont systemFontOfSize:s];
+    if (@available(iOS 11.0, *)) {
+        return [[UIFontMetrics defaultMetrics] scaledFontForFont:font maximumPointSize:font.pointSize * 1.3];
     }
-    // 6 / 7 / 8 / SE2 / SE3
-    if (width <= 375.0) {
-        return [UIFont systemFontOfSize:size];
+    return font;
+}
++(UIFont*)BOLD_FONT:(int)size{
+    CGFloat height = [UIScreen mainScreen].bounds.size.height;
+    CGFloat width = [UIScreen mainScreen].bounds.size.width;
+    CGFloat s = size;
+    if (height <= 480.0) {
+        s = size - 4;
+    } else if (height <= 568.0) {
+        s = size - 3;
+    } else if (width <= 375.0) {
+        s = size;
+    } else if (width <= 414.0) {
+        s = size + 1;
+    } else {
+        s = size * MIN(width / 390.0, 1.12);
     }
-    // 6P / 7P / 8P
-    if (width <= 414.0) {
-        return [UIFont systemFontOfSize:size + 1];
+    UIFont *font = [UIFont boldSystemFontOfSize:s];
+    if (@available(iOS 11.0, *)) {
+        return [[UIFontMetrics defaultMetrics] scaledFontForFont:font maximumPointSize:font.pointSize * 1.3];
     }
-    // 全面屏机型按宽度适度放大，最高 1.12 倍
-    CGFloat scale = MIN(width / 390.0, 1.12);
-    return [UIFont systemFontOfSize:size * scale];
+    return font;
 }
 //将json字符串转化为数组
 +(NSArray *)ArrayWithJsonString:(NSString *)jsonString {
@@ -860,5 +880,46 @@
         return nil;
     }
     return [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
+}
+@end
+
+
+@interface UILabel (DHAutoFit)
+@end
+@implementation UILabel (DHAutoFit)
++ (void)load {
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        Method original = class_getInstanceMethod(self, @selector(setFont:));
+        Method swizzled = class_getInstanceMethod(self, @selector(dh_setFont:));
+        if (original && swizzled) {
+            method_exchangeImplementations(original, swizzled);
+        }
+    });
+}
+- (void)dh_setFont:(UIFont *)font {
+    [self dh_setFont:font];
+    self.adjustsFontSizeToFitWidth = YES;
+    self.minimumScaleFactor = 0.7;
+}
+@end
+
+@interface UITextField (DHAutoFit)
+@end
+@implementation UITextField (DHAutoFit)
++ (void)load {
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        Method original = class_getInstanceMethod(self, @selector(setFont:));
+        Method swizzled = class_getInstanceMethod(self, @selector(dh_setFont:));
+        if (original && swizzled) {
+            method_exchangeImplementations(original, swizzled);
+        }
+    });
+}
+- (void)dh_setFont:(UIFont *)font {
+    [self dh_setFont:font];
+    self.adjustsFontSizeToFitWidth = YES;
+    self.minimumFontSize = 10.0;
 }
 @end

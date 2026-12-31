@@ -36,11 +36,11 @@
     self.view.backgroundColor  = [UIColor whiteColor];
     UILabel *label1 = [[UILabel alloc]initWithFrame:CGRectMake(10, 0, self.view.width-10, 45)];
     label1.text =@"给自己取个好听的名字吧!";
-    label1.font = [UIFont systemFontOfSize:14.0];
+    label1.font = [MyTool FONT:14];
     label1.textColor = [UIColor colorWithRed:179/255.0 green:179/255.0 blue:179/255.0 alpha:1.0];
     [self.view addSubview:label1];
     self.nckNameTF.placeholder = @"请输入昵称";
-    self.nckNameTF.font = [UIFont systemFontOfSize:15];
+    self.nckNameTF.font = [MyTool FONT:15];
     [self.nckNameTF becomeFirstResponder];
     self.nckNameTF.text =  dAppManager.currentUser.nickName;
     UIView *view1 = [[UIView alloc]initWithFrame:CGRectMake(0, 45, self.view.width, 55)];

@@ -62,7 +62,7 @@
     NSMutableParagraphStyle *paragraphStyle = [[NSMutableParagraphStyle alloc] init];
     paragraphStyle.lineSpacing = 4;
     NSDictionary *attributes = @{
-        NSFontAttributeName: [UIFont systemFontOfSize:15],
+        NSFontAttributeName: [MyTool FONT:15],
         NSForegroundColorAttributeName: [UIColor colorWithWhite:0.18 alpha:1.0],
         NSParagraphStyleAttributeName: paragraphStyle
     };
@@ -274,7 +274,7 @@
         _pdView.backgroundColor = [UIColor whiteColor];
         UILabel *label1 = [[UILabel alloc]initWithFrame:CGRectMake(0,10 , _pdView.width, 40)];
         label1.text = @"输入雷点";
-        label1.font = [UIFont systemFontOfSize:22];
+        label1.font = [MyTool FONT:22];
         label1.textColor = [UIColor colorWithRed:17/255.0 green:139/255.0 blue:226/255.0 alpha:1.0];
         label1.textAlignment = NSTextAlignmentCenter;
         [_pdView addSubview:label1];
@@ -855,7 +855,7 @@
     self.topView.alpha=0.7;
     [self.view addSubview:self.topView];
 //    self.label1 = [[UILabel alloc]initWithFrame:CGRectMake(10, 0, kScreen_Width-20, 40)];
-//    self.label1.font = [UIFont systemFontOfSize:15];
+//    self.label1.font = [MyTool FONT:15];
 //    self.label1.textColor = DH_UIColorFromRGB(0x666666);
 //    [self.topView addSubview:self.label1];
     

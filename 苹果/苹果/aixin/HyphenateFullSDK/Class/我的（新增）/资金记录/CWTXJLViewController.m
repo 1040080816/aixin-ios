@@ -128,7 +128,7 @@
     NSString * time = [NSString stringWithFormat:@"%@",[MyTool timeIntervalSince1970Format:[dict[@"createTime"] integerValue]/1000]];
     time = [time stringByReplacingOccurrencesOfString:@" " withString:@"\n"];
     timeLabel.text=time;
-    timeLabel.font=[UIFont systemFontOfSize:11.0f];
+    timeLabel.font=[MyTool FONT:11];
     timeLabel.textColor=DH_Color_UIColorFromRGB(0x999999);
     [cell.contentView addSubview:timeLabel];
     timeLabel.textAlignment = NSTextAlignmentCenter;
@@ -136,7 +136,7 @@
     
     UILabel* statusLabel=[[UILabel alloc] initWithFrame:CGRectMake(SCREEN_WIDTH*2/3.0, 0, SCREEN_WIDTH/3.0, 50)];
     statusLabel.textAlignment=NSTextAlignmentCenter;
-    statusLabel.font=[UIFont systemFontOfSize:11.0f];
+    statusLabel.font=[MyTool FONT:11];
     statusLabel.textColor=DH_Color_UIColorFromRGB(0x999999);
     statusLabel.numberOfLines = 2;
     NSInteger status = [dict[@"status"] integerValue];
@@ -157,7 +157,7 @@
     priceLabel.textAlignment=NSTextAlignmentRight;
     priceLabel.text=[NSString stringWithFormat:@"￥%.2f",[dict[@"money"] floatValue]];
     priceLabel.textColor=DH_Color_UIColorFromRGB(0x999999);
-    priceLabel.font=[UIFont systemFontOfSize:11.0f];
+    priceLabel.font=[MyTool FONT:11];
     priceLabel.textAlignment = NSTextAlignmentCenter;
     priceLabel.numberOfLines = 2;
     [cell.contentView addSubview:priceLabel];

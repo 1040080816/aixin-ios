@@ -190,7 +190,7 @@ static NSString *kGroupName = @"GroupName";
     UILabel* nameLabel=[[UILabel alloc] initWithFrame:CGRectMake(0, 0, 0, 0)];
     nameLabel.text=noticeContent;
     nameLabel.numberOfLines=0;
-    nameLabel.font=[UIFont systemFontOfSize:15.0f];
+    nameLabel.font=[MyTool FONT:15];
     nameLabel.textColor=[UIColor darkGrayColor];
     NSMutableParagraphStyle  *paragraphStyle = [[NSMutableParagraphStyle alloc] init];
     // 行间距设置为30
@@ -297,7 +297,7 @@ static NSString *kGroupName = @"GroupName";
 
 -(void)setNavBar{
     UIColor *navBackgroundColor = DH_UIColorFromRGB(0x363636);
-    NSDictionary *navTitleAttributes = [NSDictionary dictionaryWithObjectsAndKeys:[UIColor whiteColor],NSForegroundColorAttributeName,[UIFont systemFontOfSize:18.0],NSFontAttributeName, nil];
+    NSDictionary *navTitleAttributes = [NSDictionary dictionaryWithObjectsAndKeys:[UIColor whiteColor],NSForegroundColorAttributeName,[MyTool FONT:18],NSFontAttributeName, nil];
     UINavigationBar *appearanceBar = [UINavigationBar appearance];
     if (@available(iOS 13.0, *)) {
         UINavigationBarAppearance *navigationBarAppearance = [[UINavigationBarAppearance alloc] init];
@@ -341,7 +341,7 @@ static NSString *kGroupName = @"GroupName";
     //1.设置普通状态下文字的属性
     NSMutableDictionary *textAttrs = [NSMutableDictionary dictionary];
     //设置字体
-    textAttrs[NSFontAttributeName] = [UIFont systemFontOfSize:16.0];
+    textAttrs[NSFontAttributeName] = [MyTool FONT:16];
     
     //设置颜色为橙色
     textAttrs[NSForegroundColorAttributeName] = [UIColor whiteColor];
@@ -365,15 +365,29 @@ static NSString *kGroupName = @"GroupName";
     [UITabBar appearance].tintColor = DH_Color_UIColorFromRGB(0x05B804);//设置Tabbar选中的颜色
     [UITabBar appearance].backgroundColor = [UIColor whiteColor];
     [UITabBar appearance].shadowImage = [self imageWithColor:DH_UIColorFromRGB(0xF2F2F2) size:CGSizeMake(SCREEN_WIDTH, 0.5)];
-    [[UITabBarItem appearance] setTitleTextAttributes:[NSDictionary dictionaryWithObjectsAndKeys:DH_Color_UIColorFromRGB(0x9C9C9C),NSForegroundColorAttributeName,[UIFont systemFontOfSize:10],NSFontAttributeName, nil] forState:0];//6E777E DCE0E3
-    [[UITabBarItem appearance] setTitleTextAttributes:[NSDictionary dictionaryWithObjectsAndKeys:DH_Color_UIColorFromRGB(0x05B804),NSForegroundColorAttributeName,[UIFont systemFontOfSize:10],NSFontAttributeName, nil] forState:UIControlStateSelected];
+    if (@available(iOS 13.0, *)) {
+        UITabBarAppearance *tabAppearance = [[UITabBarAppearance alloc] init];
+        [tabAppearance configureWithOpaqueBackground];
+        tabAppearance.backgroundColor = [UIColor whiteColor];
+        tabAppearance.shadowColor = DH_UIColorFromRGB(0xF2F2F2);
+        UITabBarItemAppearance *itemAppearance = [[UITabBarItemAppearance alloc] init];
+        itemAppearance.normal.titleTextAttributes = @{NSForegroundColorAttributeName: DH_Color_UIColorFromRGB(0x9C9C9C), NSFontAttributeName: [MyTool FONT:10]};
+        itemAppearance.selected.titleTextAttributes = @{NSForegroundColorAttributeName: DH_Color_UIColorFromRGB(0x05B804), NSFontAttributeName: [MyTool FONT:10]};
+        tabAppearance.stackedLayoutAppearance = itemAppearance;
+        tabAppearance.inlineLayoutAppearance = itemAppearance;
+        tabAppearance.compactInlineLayoutAppearance = itemAppearance;
+        [UITabBar appearance].standardAppearance = tabAppearance;
+        [UITabBar appearance].scrollEdgeAppearance = tabAppearance;
+    }
+    [[UITabBarItem appearance] setTitleTextAttributes:[NSDictionary dictionaryWithObjectsAndKeys:DH_Color_UIColorFromRGB(0x9C9C9C),NSForegroundColorAttributeName,[MyTool FONT:10],NSFontAttributeName, nil] forState:0];//6E777E DCE0E3
+    [[UITabBarItem appearance] setTitleTextAttributes:[NSDictionary dictionaryWithObjectsAndKeys:DH_Color_UIColorFromRGB(0x05B804),NSForegroundColorAttributeName,[MyTool FONT:10],NSFontAttributeName, nil] forState:UIControlStateSelected];
     //    if (DH_IOSVersion >= 10.0) {
     //        [UITabBar appearance].unselectedItemTintColor = [UIColor blueColor];//设置Tabbar不选中的颜色
-    //        [[UITabBarItem appearance] setTitleTextAttributes:[NSDictionary dictionaryWithObjectsAndKeys:[UIFont systemFontOfSize:12],NSFontAttributeName, nil] forState:0];
-    //        [[UITabBarItem appearance] setTitleTextAttributes:[NSDictionary dictionaryWithObjectsAndKeys:[UIFont systemFontOfSize:12],NSFontAttributeName, nil] forState:UIControlStateSelected];
+    //        [[UITabBarItem appearance] setTitleTextAttributes:[NSDictionary dictionaryWithObjectsAndKeys:[MyTool FONT:12],NSFontAttributeName, nil] forState:0];
+    //        [[UITabBarItem appearance] setTitleTextAttributes:[NSDictionary dictionaryWithObjectsAndKeys:[MyTool FONT:12],NSFontAttributeName, nil] forState:UIControlStateSelected];
     //    }else{
-    //        [[UITabBarItem appearance] setTitleTextAttributes:[NSDictionary dictionaryWithObjectsAndKeys:[UIColor blueColor],NSForegroundColorAttributeName,[UIFont systemFontOfSize:12],NSFontAttributeName, nil] forState:0];
-    //        [[UITabBarItem appearance] setTitleTextAttributes:[NSDictionary dictionaryWithObjectsAndKeys:[UIColor redColor],NSForegroundColorAttributeName,[UIFont systemFontOfSize:12],NSFontAttributeName, nil] forState:UIControlStateSelected];
+    //        [[UITabBarItem appearance] setTitleTextAttributes:[NSDictionary dictionaryWithObjectsAndKeys:[UIColor blueColor],NSForegroundColorAttributeName,[MyTool FONT:12],NSFontAttributeName, nil] forState:0];
+    //        [[UITabBarItem appearance] setTitleTextAttributes:[NSDictionary dictionaryWithObjectsAndKeys:[UIColor redColor],NSForegroundColorAttributeName,[MyTool FONT:12],NSFontAttributeName, nil] forState:UIControlStateSelected];
     //    }
     
     self.delegate = self;

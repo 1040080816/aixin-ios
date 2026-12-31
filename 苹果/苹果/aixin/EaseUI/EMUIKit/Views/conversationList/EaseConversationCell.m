@@ -37,11 +37,11 @@ CGFloat const EaseConversationCellPadding = 10;
     /** @brief 默认配置 */
     EaseConversationCell *cell = [self appearance];
     cell.titleLabelColor = DH_UIColorFromRGB(0x333333);
-    cell.titleLabelFont = [UIFont systemFontOfSize:17];
+    cell.titleLabelFont = [MyTool FONT:17];
     cell.detailLabelColor = DH_UIColorFromRGB(0x999999);
-    cell.detailLabelFont = [UIFont systemFontOfSize:15];
+    cell.detailLabelFont = [MyTool FONT:15];
     cell.timeLabelColor = DH_UIColorFromRGB(0x999999);
-    cell.timeLabelFont = [UIFont systemFontOfSize:12];
+    cell.timeLabelFont = [MyTool FONT:12];
 }
 
 - (instancetype)initWithStyle:(UITableViewCellStyle)style

@@ -33,7 +33,7 @@
     UILabel * labIntroudction= [[UILabel alloc] initWithFrame:CGRectMake((SCREEN_WIDTH-300)/2, CGRectGetMaxY(imageView.frame)+10, 300, 40)];
     labIntroudction.backgroundColor = [UIColor clearColor];
     labIntroudction.numberOfLines=0;
-    labIntroudction.font=[UIFont systemFontOfSize:13.0f];
+    labIntroudction.font=[MyTool FONT:13];
     labIntroudction.textAlignment=NSTextAlignmentCenter;
     labIntroudction.textColor=[UIColor whiteColor];
     labIntroudction.text=@"将二维码图像置于矩形方框内,即可自动扫描";
@@ -52,7 +52,7 @@
     albumButton.backgroundColor = [UIColor colorWithWhite:0.0f alpha:0.45f];
     albumButton.layer.cornerRadius = 22.0f;
     albumButton.layer.masksToBounds = YES;
-    albumButton.titleLabel.font = [UIFont systemFontOfSize:16.0f];
+    albumButton.titleLabel.font = [MyTool FONT:16];
     [albumButton setTitle:@"从相册选择" forState:UIControlStateNormal];
     [albumButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     [albumButton addTarget:self action:@selector(cw_chooseFromAlbum) forControlEvents:UIControlEventTouchUpInside];

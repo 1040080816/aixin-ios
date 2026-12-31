@@ -31,7 +31,7 @@
     EaseImageView *imageView = [self appearance];
     imageView.badgeBackgroudColor = [UIColor redColor];
     imageView.badgeTextColor = [UIColor whiteColor];
-    imageView.badgeFont = [UIFont boldSystemFontOfSize:11];
+    imageView.badgeFont = [MyTool BOLD_FONT:11];
     imageView.imageCornerRadius = 16;
     imageView.badgeSize = 20;
 }

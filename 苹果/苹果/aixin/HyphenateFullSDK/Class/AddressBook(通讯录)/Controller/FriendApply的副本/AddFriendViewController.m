@@ -114,7 +114,7 @@
     }];
     
     self.textField = [[UITextField alloc]init];
-    self.textField.font = [UIFont systemFontOfSize:12];
+    self.textField.font = [MyTool FONT:12];
     self.textField.textColor = DH_UIColorFromRGB(0x333333);
     self.textField.placeholder = @"账号/手机号";
     [headview1 addSubview:self.textField];
@@ -128,7 +128,7 @@
     UIButton * btn = [[UIButton alloc]init];
     [btn setTitle:@"搜索" forState:0];
     [btn setTitleColor:DH_UIColorFromRGB(0xFE575D) forState:0];
-    btn.titleLabel.font = [UIFont systemFontOfSize:12.0];
+    btn.titleLabel.font = [MyTool FONT:12];
     btn.contentHorizontalAlignment = UIControlContentHorizontalAlignmentRight;
     btn.contentEdgeInsets = UIEdgeInsetsMake(0, 0, 0, 10);
     [btn addTarget:self action:@selector(searchMethod) forControlEvents:UIControlEventTouchUpInside];
@@ -180,7 +180,7 @@
     UILabel * lab1 = [[UILabel alloc]init];
     lab1.text = @"扫一扫";
     lab1.textColor = DH_UIColorFromRGB(0x333333);
-    lab1.font = [UIFont systemFontOfSize:12];
+    lab1.font = [MyTool FONT:12];
     [ctrl1 addSubview:lab1];
     [lab1 mas_updateConstraints:^(MASConstraintMaker *make) {
         make.left.equalTo(ctrl1).offset(65);
@@ -198,7 +198,7 @@
     UILabel * lab2 = [[UILabel alloc]init];
     lab2.text = @"手机联系人";
     lab2.textColor = DH_UIColorFromRGB(0x333333);
-    lab2.font = [UIFont systemFontOfSize:12];
+    lab2.font = [MyTool FONT:12];
     [ctrl2 addSubview:lab2];
     [lab2 mas_updateConstraints:^(MASConstraintMaker *make) {
         make.left.equalTo(ctrl2).offset(65);

@@ -11,7 +11,7 @@
 
 + (void)show:(NSString *)text icon:(NSString *)icon view:(UIView *)view
 {
-    if (view == nil) view = [UIApplication sharedApplication].keyWindow;
+    if (view == nil) view = DHKeyWindow();
    
     MBProgressHUD *hud = [MBProgressHUD showHUDAddedTo:view animated:YES];
     hud.labelText = text;
@@ -33,7 +33,7 @@
 }
 
 + (MBProgressHUD *)showMessag:(NSString *)message toView:(UIView *)view {
-    if (view == nil) view = [UIApplication sharedApplication].keyWindow;
+    if (view == nil) view = DHKeyWindow();
     MBProgressHUD *hud = [MBProgressHUD showHUDAddedTo:view animated:YES];
     hud.labelText = message;
     hud.removeFromSuperViewOnHide = YES;

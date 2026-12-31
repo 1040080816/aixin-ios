@@ -117,7 +117,7 @@
     
     _moneyTF=[[UITextField alloc] initWithFrame:CGRectMake(view2.frame.size.width/2, 15, view2.frame.size.width/2-40, 20)];
     _moneyTF.textAlignment=NSTextAlignmentRight;
-    _moneyTF.font=[UIFont systemFontOfSize:15.0f];
+    _moneyTF.font=[MyTool FONT:15];
     _moneyTF.placeholder=@"0.00";
     _moneyTF.keyboardType=UIKeyboardTypeNumberPad;
     [_moneyTF addTarget:self action:@selector(changedTextField:) forControlEvents:UIControlEventEditingChanged];
@@ -130,7 +130,7 @@
     
     UILabel* labell=[[UILabel alloc] initWithFrame:CGRectMake(15, CGRectGetMaxY(view2.frame)+10, SCREEN_WIDTH-30, 20)];
     labell.textColor=[UIColor grayColor];
-    labell.font=[UIFont systemFontOfSize:13.0f];
+    labell.font=[MyTool FONT:13];
     labell.text=[NSString stringWithFormat:@"红包发布范围：%@-%@元",self.moneyMin,self.moneyMax];
     [self.view addSubview:labell];
     
@@ -161,7 +161,7 @@
     
     _pointTF=[[UITextField alloc] initWithFrame:CGRectMake(view1.frame.size.width/2, 15, view1.frame.size.width/2-15, 20)];
     _pointTF.textAlignment=NSTextAlignmentRight;
-    _pointTF.font=[UIFont systemFontOfSize:15.0f];
+    _pointTF.font=[MyTool FONT:15];
     _pointTF.placeholder=@"请输入雷点";
     _pointTF.delegate=self;
     _pointTF.keyboardType=UIKeyboardTypeNumberPad;
@@ -169,14 +169,14 @@
     
     UILabel* label=[[UILabel alloc] initWithFrame:CGRectMake(15, CGRectGetMaxY(view3.frame)+10, SCREEN_WIDTH-30, 20)];
     label.textColor=[UIColor grayColor];
-    label.font=[UIFont systemFontOfSize:13.0f];
+    label.font=[MyTool FONT:13];
     label.text=@"雷数存在0~9";
     [self.view addSubview:label];
     
     _priceLabel=[[UILabel alloc] initWithFrame:CGRectMake(0, CGRectGetMaxY(view3.frame)+50, SCREEN_WIDTH, 30)];
     _priceLabel.text=@"￥0.00";
     _priceLabel.textAlignment=NSTextAlignmentCenter;
-    _priceLabel.font=[UIFont systemFontOfSize:30.0f];
+    _priceLabel.font=[MyTool FONT:30];
     [self.view addSubview:_priceLabel];
     
     UIButton* btn=[UIButton buttonWithType:UIButtonTypeCustom];
@@ -186,14 +186,14 @@
     btn.layer.masksToBounds=YES;
     [btn setTitle:@"塞钱进红包" forState:UIControlStateNormal];
     [btn setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-    btn.titleLabel.font=[UIFont systemFontOfSize:15.0f];
+    btn.titleLabel.font=[MyTool FONT:15];
     [btn addTarget:self action:@selector(btnAct:) forControlEvents:UIControlEventTouchUpInside];
     [self.view addSubview:btn];
     
     UILabel* tsLabel=[[UILabel alloc] initWithFrame:CGRectMake(0, CGRectGetMaxY(btn.frame)+20, SCREEN_WIDTH, 15)];
     tsLabel.text=@"未领取的红包，将3分钟后退款";
     tsLabel.textAlignment=NSTextAlignmentCenter;
-    tsLabel.font=[UIFont systemFontOfSize:15.0f];
+    tsLabel.font=[MyTool FONT:15];
     [self.view addSubview:tsLabel];
 }
 

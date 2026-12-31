@@ -129,7 +129,7 @@
     timeLabel.text=time;
     timeLabel.numberOfLines = 2;
     timeLabel.textAlignment=NSTextAlignmentCenter;
-    timeLabel.font=[UIFont systemFontOfSize:11.0f];
+    timeLabel.font=[MyTool FONT:11];
     timeLabel.textColor=DH_Color_UIColorFromRGB(0x999999);
     [cell.contentView addSubview:timeLabel];
     
@@ -137,13 +137,13 @@
     priceLabel.textAlignment=NSTextAlignmentCenter;
     priceLabel.text=[NSString stringWithFormat:@"￥%.2f",[dict[@"money"] floatValue]];
     priceLabel.textColor=DH_Color_UIColorFromRGB(0x999999);
-    priceLabel.font=[UIFont systemFontOfSize:14.0f];
+    priceLabel.font=[MyTool FONT:14];
     [cell.contentView addSubview:priceLabel];
     
     UILabel* label=[[UILabel alloc] initWithFrame:CGRectMake(SCREEN_WIDTH*2/3.0, 0, SCREEN_WIDTH/3.0, 50)];
     label.text=@"充值";
     label.textAlignment=NSTextAlignmentCenter;
-    label.font=[UIFont systemFontOfSize:11.0f];
+    label.font=[MyTool FONT:11];
     label.textColor=DH_Color_UIColorFromRGB(0x999999);
     [cell.contentView addSubview:label];
     

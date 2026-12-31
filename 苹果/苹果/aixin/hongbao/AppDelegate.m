@@ -393,7 +393,7 @@ didFinishLaunchingWithOptions:launchOptions
         return;
     }
     dispatch_async(dispatch_get_main_queue(), ^{
-        UIWindow *window = [UIApplication sharedApplication].keyWindow;
+        UIWindow *window = DHKeyWindow();
         UIViewController *rootVC = window.rootViewController;
         if (rootVC == nil || rootVC.presentedViewController != nil) {
             return;

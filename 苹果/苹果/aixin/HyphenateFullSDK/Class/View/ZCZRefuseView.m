@@ -52,7 +52,7 @@
    UILabel *content_topLb =  ({
         UILabel *label = [[UILabel alloc]initWithFrame:CGRectMake(0,0,CGRectGetWidth(contentView.frame),60)];
         label.textAlignment =NSTextAlignmentCenter;
-        label.font = [UIFont boldSystemFontOfSize:18];
+        label.font = [MyTool BOLD_FONT:18];
         label.textColor = [UIColor whiteColor];
         label.backgroundColor = RGB(243, 160, 160);
         label.text = @"请输入拒绝的理由";
@@ -63,7 +63,7 @@
     _content_promptLb =  ({
         UILabel *label = [[UILabel alloc]initWithFrame:CGRectMake(25, 76,CGRectGetWidth(contentView.frame)-50,20)];
         label.textAlignment =NSTextAlignmentLeft;
-        label.font = [UIFont boldSystemFontOfSize:14];
+        label.font = [MyTool BOLD_FONT:14];
         label.textColor = RGB(125, 126, 128);
         label.text = @"请输入拒绝内容";
         label;
@@ -74,7 +74,7 @@
         UITextView *textView = [[UITextView alloc]initWithFrame:CGRectMake(20, 70, CGRectGetWidth(contentView.frame)-40, CGRectGetHeight(contentView.frame) - 150)];
         textView.delegate = self;
         textView.backgroundColor = [UIColor clearColor];
-        textView.font = [UIFont systemFontOfSize:14];
+        textView.font = [MyTool FONT:14];
         textView;
     });
     [contentView addSubview:_content_contentTV];
@@ -82,7 +82,7 @@
     BlockButton *moreBtn = ({
         BlockButton *clickBtn = [BlockButton buttonWithType:UIButtonTypeCustom];
         [clickBtn setTitle:@"确认拒绝" forState:UIControlStateNormal];
-        [clickBtn.titleLabel setFont:[UIFont systemFontOfSize:15]];
+        [clickBtn.titleLabel setFont:[MyTool FONT:15]];
         
         [clickBtn setBackgroundColor:main_btnColor];
         [clickBtn setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];

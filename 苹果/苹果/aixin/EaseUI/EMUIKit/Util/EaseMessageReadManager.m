@@ -49,7 +49,7 @@ static EaseMessageReadManager *detailInstance = nil;
 {
     if(_keyWindow == nil)
     {
-        _keyWindow = [[UIApplication sharedApplication] keyWindow];
+        _keyWindow = DHKeyWindow();
     }
     
     return _keyWindow;

@@ -61,7 +61,7 @@ static SendSingleView * _sendSingleView;
     }else if (_state == state_CL) {
         titleLabel.text = @"踩雷红包";
     }
-    titleLabel.font = [UIFont systemFontOfSize:24];
+    titleLabel.font = [MyTool FONT:24];
     titleLabel.textColor = [UIColor whiteColor];
     titleLabel.textAlignment = NSTextAlignmentCenter;
     [contentView addSubview:titleLabel];
@@ -118,14 +118,14 @@ static SendSingleView * _sendSingleView;
     UIButton * nextBtn = [[UIButton alloc]initWithFrame:CGRectMake(0, _contentHeight, contentW/2.0, 50)];
     [nextBtn setTitle:@"确定" forState:UIControlStateNormal];
     [nextBtn setTitleColor:DH_Color_UIColorFromRGB(0xdb5943) forState:UIControlStateNormal];
-    nextBtn.titleLabel.font = [UIFont systemFontOfSize:16];
+    nextBtn.titleLabel.font = [MyTool FONT:16];
     [nextBtn addTarget:self action:@selector(nextbtnCLick) forControlEvents:UIControlEventTouchUpInside];
     [contentView addSubview:nextBtn];
     
     UIButton * cancelBtn = [[UIButton alloc]initWithFrame:CGRectMake(contentW/2.0, _contentHeight, contentW/2.0, 50)];
     [cancelBtn setTitle:@"取消" forState:UIControlStateNormal];
     [cancelBtn setTitleColor:DH_Color_UIColorFromRGB(0x625e5d) forState:UIControlStateNormal];
-    cancelBtn.titleLabel.font = [UIFont systemFontOfSize:16];
+    cancelBtn.titleLabel.font = [MyTool FONT:16];
     [cancelBtn addTarget:self action:@selector(cancelBtnClick) forControlEvents:UIControlEventTouchUpInside];
     [contentView addSubview:cancelBtn];
     

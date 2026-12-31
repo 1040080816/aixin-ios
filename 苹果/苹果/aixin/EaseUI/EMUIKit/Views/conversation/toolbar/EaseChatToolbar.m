@@ -406,7 +406,7 @@
     _inputTextView.layer.borderWidth = 0.5f;
     _inputTextView.layer.cornerRadius = 6.0f;
     _inputTextView.layer.masksToBounds = YES;
-    _inputTextView.font = [UIFont systemFontOfSize:17.0f];
+    _inputTextView.font = [MyTool FONT:17];
     _inputTextView.textContainerInset = UIEdgeInsetsMake(7.0f, 5.0f, 7.0f, 5.0f);
     _inputTextView.placeHolderTextColor = [UIColor colorWithRed:0.71f green:0.71f blue:0.71f alpha:1.0f];
     //_inputTextView.tag = 10086;
@@ -435,7 +435,7 @@
     //record
     self.recordButton = [[UIButton alloc] initWithFrame:self.inputTextView.frame];
     self.recordButton.accessibilityIdentifier = @"record";
-    self.recordButton.titleLabel.font = [UIFont systemFontOfSize:15.0];
+    self.recordButton.titleLabel.font = [MyTool FONT:15];
     [self.recordButton setTitleColor:[UIColor darkGrayColor] forState:UIControlStateNormal];
     [self.recordButton setBackgroundImage:nil forState:UIControlStateNormal];
     [self.recordButton setBackgroundImage:nil forState:UIControlStateHighlighted];

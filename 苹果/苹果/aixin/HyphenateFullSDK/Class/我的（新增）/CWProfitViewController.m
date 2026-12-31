@@ -164,13 +164,13 @@
     _personLabel=[[UILabel alloc] initWithFrame:CGRectMake(0, CGRectGetMaxY(label.frame)+5, SCREEN_WIDTH-30, 15)];
     _personLabel.text=@"我的团队总人数0人";
     _personLabel.textAlignment=NSTextAlignmentCenter;
-    _personLabel.font=[UIFont systemFontOfSize:13.0f];
+    _personLabel.font=[MyTool FONT:13];
     _personLabel.textColor=[UIColor grayColor];
     [bgView addSubview:_personLabel];
     
     _moneyLabel=[[UILabel alloc] initWithFrame:CGRectMake(0, CGRectGetMaxY(label.frame)+35, (SCREEN_WIDTH-30)/2, 20)];
     _moneyLabel.textColor=DH_UIColorFromRGB(0x999999);
-    _moneyLabel.font = [UIFont systemFontOfSize:14.0f];
+    _moneyLabel.font = [MyTool FONT:14];
     NSString* testString=@"今日收益0元";
     NSMutableAttributedString  *setString = [[NSMutableAttributedString alloc] initWithString:testString];
     NSMutableParagraphStyle *paragraphStyle = [[NSMutableParagraphStyle alloc] init];
@@ -188,7 +188,7 @@
     
     _allMoneyLabel=[[UILabel alloc] initWithFrame:CGRectMake((SCREEN_WIDTH-30)/2, CGRectGetMaxY(label.frame)+35, (SCREEN_WIDTH-30)/2, 20)];
     _allMoneyLabel.textColor=DH_UIColorFromRGB(0x999999);
-    _allMoneyLabel.font = [UIFont systemFontOfSize:14.0f];
+    _allMoneyLabel.font = [MyTool FONT:14];
     NSString* testStrin=@"月总收益0元";
     NSMutableAttributedString  *setStrin = [[NSMutableAttributedString alloc] initWithString:testStrin];
     NSMutableParagraphStyle *paragraphStyl = [[NSMutableParagraphStyle alloc] init];
@@ -215,7 +215,7 @@
     for (int i=0; i<4; i++) {
         UILabel* label=[[UILabel alloc] initWithFrame:CGRectMake(SCREEN_WIDTH/4*i, 0, SCREEN_WIDTH/4, 36)];
         label.textAlignment=NSTextAlignmentCenter;
-        label.font=[UIFont systemFontOfSize:14.0f];
+        label.font=[MyTool FONT:14];
         label.text=array[i];
         label.textColor = [UIColor whiteColor];
         [tableH addSubview:label];
@@ -282,7 +282,7 @@
         for (int i=0; i<4; i++) {
             UILabel* label=[[UILabel alloc] initWithFrame:CGRectMake(SCREEN_WIDTH/4*i, 0, SCREEN_WIDTH/4, 50)];
             label.textAlignment=NSTextAlignmentCenter;
-            label.font=[UIFont systemFontOfSize:13.0f];
+            label.font=[MyTool FONT:13];
             label.text=array[i];
             label.textColor=DH_Color_UIColorFromRGB(0x333333);
             label.numberOfLines = 2;

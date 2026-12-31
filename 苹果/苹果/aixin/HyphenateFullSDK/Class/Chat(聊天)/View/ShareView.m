@@ -36,7 +36,7 @@
         lb.text = arr1[i];
         lb.textAlignment = NSTextAlignmentCenter;
         lb.textColor = [UIColor blackColor];
-        lb.font = [UIFont systemFontOfSize:12];
+        lb.font = [MyTool FONT:12];
         [btn addSubview:lb];
         [self addSubview:btn];
         [btn mas_makeConstraints:^(MASConstraintMaker *make) {

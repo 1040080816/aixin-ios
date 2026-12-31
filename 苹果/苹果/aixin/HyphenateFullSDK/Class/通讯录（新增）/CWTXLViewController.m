@@ -266,7 +266,7 @@
     if (!_searchBar) {
         _searchBar = [[UITextField alloc]initWithFrame:CGRectMake(15, 10, SCREEN_WIDTH-30, 40)];
         _searchBar.backgroundColor = [UIColor whiteColor];
-        _searchBar.font = [UIFont systemFontOfSize:15];
+        _searchBar.font = [MyTool FONT:15];
         _searchBar.layer.cornerRadius=3.0f;
         _searchBar.layer.masksToBounds=YES;
         _searchBar.textColor = DH_Color_UIColorFromRGB(0x333333);

@@ -134,7 +134,7 @@
 //        chongzhiLab.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
 //        chongzhiLab.text = @"充值";
 //        chongzhiLab.textAlignment = NSTextAlignmentCenter;
-//        chongzhiLab.font = [UIFont systemFontOfSize:13];
+//        chongzhiLab.font = [MyTool FONT:13];
 ////        [_scrollview addSubview:chongzhiLab];
 //        btnCount++;
 //        
@@ -148,7 +148,7 @@
 //        UILabel *tixianLab = [[UILabel alloc]initWithFrame:CGRectMake((btnCount%4)*(insets+CHAT_BUTTON_SIZE) + insets*0.5, (btnCount/4)*(CHAT_BUTTON_SIZE+40)+10+CHAT_BUTTON_SIZE, CHAT_BUTTON_SIZE+insets , 30)];
 //        tixianLab.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
 //        tixianLab.text = @"提现";
-//        tixianLab.font = [UIFont systemFontOfSize:13];
+//        tixianLab.font = [MyTool FONT:13];
 //        tixianLab.textAlignment = NSTextAlignmentCenter;
 //        [_scrollview addSubview:tixianLab];
 //        btnCount++;
@@ -163,7 +163,7 @@
 //        UILabel *kefuLab = [[UILabel alloc]initWithFrame:CGRectMake((btnCount%4)*(insets+CHAT_BUTTON_SIZE) + insets*0.5, (btnCount/4)*(CHAT_BUTTON_SIZE+40)+10+CHAT_BUTTON_SIZE, CHAT_BUTTON_SIZE+insets , 30)];
 //        kefuLab.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
 //        [_scrollview addSubview:kefuLab];
-//        kefuLab.font = [UIFont systemFontOfSize:13];
+//        kefuLab.font = [MyTool FONT:13];
 //        kefuLab.textAlignment = NSTextAlignmentCenter;
 //        kefuLab.text = @"客服";
 //        
@@ -181,7 +181,7 @@
         label3.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
         label3.text = @"拍照";
         label3.textAlignment = NSTextAlignmentCenter;
-        label3.font = [UIFont systemFontOfSize:13];
+        label3.font = [MyTool FONT:13];
         [_scrollview addSubview:label3];
         
         _photoButton =[UIButton buttonWithType:UIButtonTypeCustom];
@@ -195,7 +195,7 @@
         label1.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
         label1.text = @"图片";
         label1.textAlignment = NSTextAlignmentCenter;
-        label1.font = [UIFont systemFontOfSize:13];
+        label1.font = [MyTool FONT:13];
         [_scrollview addSubview:label1];
         
         UIButton *transferAccounts = [UIButton buttonWithType:UIButtonTypeCustom];
@@ -208,7 +208,7 @@
         label2.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
         label2.text = @"转账";
         label2.textAlignment = NSTextAlignmentCenter;
-        label2.font = [UIFont systemFontOfSize:13];
+        label2.font = [MyTool FONT:13];
         [_scrollview addSubview:label2];
 
         UIButton *hongbaoButton = [UIButton buttonWithType:UIButtonTypeCustom];
@@ -221,7 +221,7 @@
         label4.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
         label4.text = @"转账记录";
         label4.textAlignment = NSTextAlignmentCenter;
-        label4.font = [UIFont systemFontOfSize:13];
+        label4.font = [MyTool FONT:13];
         [_scrollview addSubview:label4];
         
         frame.size.height = CHAT_BUTTON_SIZE + 50;
@@ -250,7 +250,7 @@
         UILabel *paizhaoLab = [[UILabel alloc]initWithFrame:CGRectMake((btnCount%4)*(insets+CHAT_BUTTON_SIZE) + insets*0.5, (btnCount/4)*(CHAT_BUTTON_SIZE+40)+10+CHAT_BUTTON_SIZE, CHAT_BUTTON_SIZE+insets , 30)];
         paizhaoLab.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
         paizhaoLab.text = @"拍照";
-        paizhaoLab.font = [UIFont systemFontOfSize:13];
+        paizhaoLab.font = [MyTool FONT:13];
         paizhaoLab.textAlignment = NSTextAlignmentCenter;
         [_scrollview addSubview:paizhaoLab];
         btnCount++;
@@ -264,7 +264,7 @@
         UILabel *picLab = [[UILabel alloc]initWithFrame:CGRectMake((btnCount%4)*(insets+CHAT_BUTTON_SIZE) + insets*0.5, (btnCount/4)*(CHAT_BUTTON_SIZE+40)+10+CHAT_BUTTON_SIZE, CHAT_BUTTON_SIZE+insets , 30)];
         picLab.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
         picLab.text = @"图片";
-        picLab.font = [UIFont systemFontOfSize:13];
+        picLab.font = [MyTool FONT:13];
         picLab.textAlignment = NSTextAlignmentCenter;
         [_scrollview addSubview:picLab];
         btnCount++;
@@ -281,14 +281,14 @@
             hongbaoButton.layer.cornerRadius = 8;
             [hongbaoButton setTitle:[NSString stringWithFormat:@"%@",dict[@"amount"]] forState:0];
             [hongbaoButton setTitleColor:DH_UIColorFromRGB(0x6e7377) forState:0];
-            hongbaoButton.titleLabel.font = [UIFont boldSystemFontOfSize:28];
+            hongbaoButton.titleLabel.font = [MyTool BOLD_FONT:28];
             hongbaoButton.backgroundColor = [UIColor whiteColor];
             [_scrollview addSubview:hongbaoButton];
             UILabel *label1 = [[UILabel alloc]initWithFrame:CGRectMake((btnCount%4)*(insets+CHAT_BUTTON_SIZE) + insets*0.5, (btnCount/4)*(CHAT_BUTTON_SIZE+40)+10+CHAT_BUTTON_SIZE, CHAT_BUTTON_SIZE+insets , 30)];
             label1.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
             label1.text = @"发红包";
             label1.textAlignment = NSTextAlignmentCenter;
-            label1.font = [UIFont systemFontOfSize:13];
+            label1.font = [MyTool FONT:13];
             [_scrollview addSubview:label1];
             btnCount++;
         }
@@ -303,7 +303,7 @@
         chongzhiLab.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
         chongzhiLab.text = @"充值";
         chongzhiLab.textAlignment = NSTextAlignmentCenter;
-        chongzhiLab.font = [UIFont systemFontOfSize:13];
+        chongzhiLab.font = [MyTool FONT:13];
         [_scrollview addSubview:chongzhiLab];
         btnCount++;
         
@@ -317,7 +317,7 @@
         UILabel *tixianLab = [[UILabel alloc]initWithFrame:CGRectMake((btnCount%4)*(insets+CHAT_BUTTON_SIZE) + insets*0.5, (btnCount/4)*(CHAT_BUTTON_SIZE+40)+10+CHAT_BUTTON_SIZE, CHAT_BUTTON_SIZE+insets , 30)];
         tixianLab.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
         tixianLab.text = @"提现";
-        tixianLab.font = [UIFont systemFontOfSize:13];
+        tixianLab.font = [MyTool FONT:13];
         tixianLab.textAlignment = NSTextAlignmentCenter;
         [_scrollview addSubview:tixianLab];
         btnCount++;
@@ -332,7 +332,7 @@
         UILabel *zdLab = [[UILabel alloc]initWithFrame:CGRectMake((btnCount%4)*(insets+CHAT_BUTTON_SIZE) + insets*0.5, (btnCount/4)*(CHAT_BUTTON_SIZE+40)+10+CHAT_BUTTON_SIZE, CHAT_BUTTON_SIZE+insets , 30)];
         zdLab.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
         [_scrollview addSubview:zdLab];
-        zdLab.font = [UIFont systemFontOfSize:13];
+        zdLab.font = [MyTool FONT:13];
         zdLab.textAlignment = NSTextAlignmentCenter;
         zdLab.text = @"账单";
         btnCount++;
@@ -347,7 +347,7 @@
         UILabel *kefuLab = [[UILabel alloc]initWithFrame:CGRectMake((btnCount%4)*(insets+CHAT_BUTTON_SIZE) + insets*0.5, (btnCount/4)*(CHAT_BUTTON_SIZE+40)+10+CHAT_BUTTON_SIZE, CHAT_BUTTON_SIZE+insets , 30)];
         kefuLab.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
         [_scrollview addSubview:kefuLab];
-        kefuLab.font = [UIFont systemFontOfSize:13];
+        kefuLab.font = [MyTool FONT:13];
         kefuLab.textAlignment = NSTextAlignmentCenter;
         kefuLab.text = @"人工充值";
         btnCount++;
@@ -362,7 +362,7 @@
         UILabel *lxLab = [[UILabel alloc]initWithFrame:CGRectMake((btnCount%4)*(insets+CHAT_BUTTON_SIZE) + insets*0.5, (btnCount/4)*(CHAT_BUTTON_SIZE+40)+10+CHAT_BUTTON_SIZE, CHAT_BUTTON_SIZE+insets , 30)];
         lxLab.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
         [_scrollview addSubview:lxLab];
-        lxLab.font = [UIFont systemFontOfSize:13];
+        lxLab.font = [MyTool FONT:13];
         lxLab.textAlignment = NSTextAlignmentCenter;
         lxLab.text = @"联系群主";
         

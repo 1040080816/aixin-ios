@@ -64,7 +64,7 @@
         _searchBar.backgroundColor = [UIColor whiteColor];
         _searchBar.layer.masksToBounds = YES;
         _searchBar.layer.cornerRadius = 15;
-        _searchBar.font = [UIFont systemFontOfSize:13];
+        _searchBar.font = [MyTool FONT:13];
         _searchBar.textColor = DH_Color_UIColorFromRGB(0x333333);
         _searchBar.textAlignment = NSTextAlignmentCenter;
         _searchBar.placeholder = @"搜索手机号";
@@ -204,7 +204,7 @@
         [_networkStateView addSubview:imageView];
         
         UILabel *label = [[UILabel alloc] initWithFrame:CGRectMake(CGRectGetMaxX(imageView.frame) + 5, 0, _networkStateView.frame.size.width - (CGRectGetMaxX(imageView.frame) + 15), _networkStateView.frame.size.height)];
-        label.font = [UIFont systemFontOfSize:15.0];
+        label.font = [MyTool FONT:15];
         label.textColor = [UIColor grayColor];
         label.backgroundColor = [UIColor clearColor];
         label.text = NSLocalizedString(@"network.disconnection", @"Network disconnection");

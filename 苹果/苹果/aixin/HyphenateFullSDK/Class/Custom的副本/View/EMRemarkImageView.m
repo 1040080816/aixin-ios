@@ -46,7 +46,7 @@
        
         _remarkLabel.numberOfLines = 0;
         _remarkLabel.textAlignment = NSTextAlignmentCenter;
-        _remarkLabel.font = [UIFont systemFontOfSize:10.0];
+        _remarkLabel.font = [MyTool FONT:10];
         
         _remarkLabel.backgroundColor = [UIColor colorWithRed:17/255.0 green:139/255.0 blue:226/255.0 alpha:1.0];
         _remarkLabel.layer.cornerRadius = 5;
@@ -59,7 +59,7 @@
         _label1 = [[UILabel alloc]init];
         _label1.textAlignment = NSTextAlignmentCenter;
       
-        _label1.font = [UIFont systemFontOfSize:11];
+        _label1.font = [MyTool FONT:11];
         _label1.textColor = [UIColor lightGrayColor];
         [self addSubview:_label1];
         [_label1 mas_makeConstraints:^(MASConstraintMaker *make) {

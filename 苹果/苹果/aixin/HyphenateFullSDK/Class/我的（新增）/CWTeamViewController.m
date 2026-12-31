@@ -93,7 +93,7 @@
 //    UILabel* label=[[UILabel alloc] initWithFrame:CGRectMake(15, 0, SCREEN_WIDTH-30, 40)];
 //    label.text=@"#直属下级";
 //    label.textColor=DH_Color_UIColorFromRGB(0x333333);
-//    label.font=[UIFont systemFontOfSize:14.0f];
+//    label.font=[MyTool FONT:14];
 //    [self.view addSubview:label];
     
     _tabView=[[UITableView alloc] initWithFrame:CGRectMake(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT-SCREEN_NavigationBarHeight-SCREEN_TabBarFootHeight)];
@@ -151,13 +151,13 @@
         }else{
             phoneLabel.text=@"无";
         }
-        phoneLabel.font=[UIFont systemFontOfSize:14.0f];
+        phoneLabel.font=[MyTool FONT:14];
         [cell.contentView addSubview:phoneLabel];
         
         UILabel* ztLabel=[[UILabel alloc] initWithFrame:CGRectMake(SCREEN_WIDTH/2, 15, SCREEN_WIDTH/2-15, 20)];
         ztLabel.text= [NSString stringWithFormat:@"%d",model.oneLevelNum];
         ztLabel.textAlignment=NSTextAlignmentRight;
-        ztLabel.font=[UIFont systemFontOfSize:15.0f];
+        ztLabel.font=[MyTool FONT:15];
         [cell.contentView addSubview:ztLabel];
     }
     

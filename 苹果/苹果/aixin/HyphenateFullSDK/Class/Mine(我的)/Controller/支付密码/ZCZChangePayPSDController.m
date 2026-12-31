@@ -59,7 +59,7 @@
         }
         naviBtn.frame = CGRectMake(0,0,40,20);
         [naviBtn setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-        naviBtn.titleLabel.font = [UIFont systemFontOfSize:14];
+        naviBtn.titleLabel.font = [MyTool FONT:14];
         
         WS(weakSelf)
         naviBtn.block = ^(BlockButton *btn) {
@@ -81,7 +81,7 @@
                         
                         [self.view endEditing:NO];
                         
-                        [[UIApplication sharedApplication].keyWindow endEditing:NO];
+                        [DHKeyWindow() endEditing:NO];
                         
                         self.oldPayPsdStr=[NSString stringWithFormat:@"%@%@%@%@%@%@",_payPsdTF_one.text,_payPsdTF_two.text,_payPsdTF_three.text,_payPsdTF_four.text,_payPsdTF_five.text,_payPsdTF_six.text];
                         

@@ -227,7 +227,7 @@
     [btn1 setBackgroundColor:[UIColor redColor]];
     [btn1 addTarget:self action:@selector(getyz) forControlEvents:UIControlEventTouchUpInside];
     btn1.layer.cornerRadius = 15;
-    btn1.titleLabel.font = [UIFont systemFontOfSize:15];
+    btn1.titleLabel.font = [MyTool FONT:15];
     btn1.layer.masksToBounds = YES;
     self.getCodeBtn = btn1;
     [view2 addSubview:btn1];
@@ -261,7 +261,7 @@
     }];
     UILabel *label1 = [[UILabel alloc]init];
     label1.text = @"已经看过并且同意";
-    label1.font = [UIFont systemFontOfSize:12];
+    label1.font = [MyTool FONT:12];
     label1.textColor = [UIColor colorWithRed:183/255.0 green:183/255.0 blue:183/255.0 alpha:1.0];
     [self.view addSubview:label1];
     [label1 mas_makeConstraints:^(MASConstraintMaker *make) {
@@ -272,7 +272,7 @@
     }];
     UILabel *label2 = [[UILabel alloc]init];
     label2.text = @"《抢红包APP使用协议》";
-    label2.font = [UIFont systemFontOfSize:12];
+    label2.font = [MyTool FONT:12];
     label2.textColor = [UIColor colorWithRed:216/255.0 green:76/255.0 blue:80/255.0 alpha:1.0];
     [self.view addSubview:label2];
     [label2 mas_makeConstraints:^(MASConstraintMaker *make) {
@@ -289,7 +289,7 @@
     
     [btn3 addTarget:self action:@selector(registerBtnClick) forControlEvents:UIControlEventTouchUpInside];
     btn3.layer.cornerRadius = 15;
-    btn3.titleLabel.font = [UIFont systemFontOfSize:15];
+    btn3.titleLabel.font = [MyTool FONT:15];
     btn3.layer.masksToBounds = YES;
     [self.view addSubview:btn3];
     self.registerBtn = btn3;

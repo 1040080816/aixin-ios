@@ -33,7 +33,7 @@ CGFloat const EaseUserCellPadding = 7;
     /** @brief 默认配置 */
     EaseUserCell *cell = [self appearance];
     cell.titleLabelColor = [UIColor blackColor];
-    cell.titleLabelFont = [UIFont systemFontOfSize:18];
+    cell.titleLabelFont = [MyTool FONT:18];
 }
 
 - (instancetype)initWithStyle:(UITableViewCellStyle)style

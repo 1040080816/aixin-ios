@@ -28,7 +28,7 @@
         [self addSubview:_deleteButton];
         _nameLabel = [[UILabel alloc]initWithFrame:CGRectMake(0, _imageView.height, _imageView.width, 30)];
         _nameLabel.textColor = [UIColor blackColor];
-        _nameLabel.font = [UIFont systemFontOfSize:13];
+        _nameLabel.font = [MyTool FONT:13];
         _nameLabel.textAlignment = NSTextAlignmentCenter;
          [self addSubview:_nameLabel];
     }

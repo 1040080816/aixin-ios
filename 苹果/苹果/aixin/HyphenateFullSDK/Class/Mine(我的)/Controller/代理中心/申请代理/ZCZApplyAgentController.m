@@ -45,7 +45,7 @@
     BlockButton *rightButton= [[BlockButton alloc] initWithFrame:CGRectMake(0, 0, 80, 20)];
     [rightButton setTitle:@"申请记录"  forState:UIControlStateNormal];
     [rightButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-    [rightButton.titleLabel setFont:[UIFont systemFontOfSize:14]];
+    [rightButton.titleLabel setFont:[MyTool FONT:14]];
     WS(weakSelf)
     rightButton.block = ^(BlockButton *btn) {
         ZCZApplyRecordController *vc = [ZCZApplyRecordController new];

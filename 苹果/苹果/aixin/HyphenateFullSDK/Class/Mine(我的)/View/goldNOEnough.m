@@ -45,9 +45,9 @@
     label1.textColor = [UIColor whiteColor];
     label1.textAlignment = NSTextAlignmentCenter;
     if ([UIScreen mainScreen].bounds.size.height>= 667.000000) {
-         label1.font = [UIFont boldSystemFontOfSize:32];
+         label1.font = [MyTool BOLD_FONT:32];
     }else{
-         label1.font = [UIFont boldSystemFontOfSize:30];
+         label1.font = [MyTool BOLD_FONT:30];
     }
    
     [img addSubview:label1];
@@ -63,7 +63,7 @@
     self.label2 = label2;
     label2.textColor = [UIColor whiteColor];
     label2.textAlignment = NSTextAlignmentCenter;
-    label2.font = [UIFont systemFontOfSize:12];
+    label2.font = [MyTool FONT:12];
     [img addSubview:label2];
     [label2 mas_makeConstraints:^(MASConstraintMaker *make) {
         make.top.equalTo(label1.mas_bottom).offset(10);

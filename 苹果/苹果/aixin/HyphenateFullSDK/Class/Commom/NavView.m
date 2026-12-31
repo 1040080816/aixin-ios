@@ -26,7 +26,7 @@
     label1.center = bgView.center;
     label1.y = 27;
     label1.textAlignment = NSTextAlignmentCenter;
-    label1.font = [UIFont systemFontOfSize:20];
+    label1.font = [MyTool FONT:20];
     label1.textColor = [UIColor colorWithRed:244/255.0 green:42/255.0 blue:89/255.0 alpha:1.0];
     [bgView addSubview:label1];
     UIButton *btn2 = [[UIButton alloc]initWithFrame:CGRectMake(self.bounds.size.width-30, 30, 25, 30)];
@@ -62,7 +62,7 @@
     UILabel *label = [[UILabel alloc]initWithFrame:CGRectMake(self.width-110, 35, 100, 20)];
     label.text = rightTitle;
         label.textAlignment = NSTextAlignmentRight;
-    label.font = [UIFont systemFontOfSize:16];
+    label.font = [MyTool FONT:16];
     label.textColor = [UIColor whiteColor];
     [bgView addSubview:label];
     
@@ -75,7 +75,7 @@
     label1.center = bgView.center;
     label1.y = 25;
     label1.textAlignment = NSTextAlignmentCenter;
-    label1.font = [UIFont systemFontOfSize:18];
+    label1.font = [MyTool FONT:18];
     label1.textColor = [UIColor whiteColor];
     [bgView addSubview:label1];
     [self addSubview:bgView];
@@ -104,7 +104,7 @@
     label1.center = bgView.center;
     label1.y = 25;
     label1.textAlignment = NSTextAlignmentCenter;
-    label1.font = [UIFont systemFontOfSize:18];
+    label1.font = [MyTool FONT:18];
     label1.textColor = [UIColor whiteColor];
     [bgView addSubview:label1];
     [self addSubview:bgView];
@@ -139,7 +139,7 @@
         UILabel *label = [[UILabel alloc]initWithFrame:CGRectMake(self.width-110, 35, 100, 20)];
         label.text = rightTitle;
         label.textAlignment = NSTextAlignmentRight;
-        label.font = [UIFont systemFontOfSize:16];
+        label.font = [MyTool FONT:16];
         label.textColor = [UIColor whiteColor];
         [bgView addSubview:label];
         
@@ -152,7 +152,7 @@
     label1.center = bgView.center;
     label1.y = 25;
     label1.textAlignment = NSTextAlignmentCenter;
-    label1.font = [UIFont systemFontOfSize:18];
+    label1.font = [MyTool FONT:18];
     label1.textColor = [UIColor whiteColor];
     [bgView addSubview:label1];
     [self addSubview:bgView];

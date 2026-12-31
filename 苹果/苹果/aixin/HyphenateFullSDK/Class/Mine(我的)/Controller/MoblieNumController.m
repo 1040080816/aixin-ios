@@ -54,7 +54,7 @@
     UIColor *color = DefaoutBtnColor;
     UILabel *label1 = [[UILabel alloc]initWithFrame:CGRectMake(20, 20, self.view.width-40, 20)];
     label1.text = @"更换后的信息不变，下次登录可以使用新的爱信号登录";
-    label1.font = [UIFont systemFontOfSize:14];
+    label1.font = [MyTool FONT:14];
     label1.numberOfLines = 0;
     label1.lineBreakMode = NSLineBreakByWordWrapping;
     label1.textColor = [UIColor grayColor];

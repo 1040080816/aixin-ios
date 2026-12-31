@@ -141,7 +141,7 @@
         [_doneButton setBackgroundColor:[UIColor colorWithRed:10 / 255.0 green:82 / 255.0 blue:104 / 255.0 alpha:1.0]];
         [_doneButton setTitle:NSLocalizedString(@"accept", @"Accept") forState:UIControlStateNormal];
         [_doneButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-        _doneButton.titleLabel.font = [UIFont systemFontOfSize:14.0];
+        _doneButton.titleLabel.font = [MyTool FONT:14];
         [_doneButton setTitle:NSLocalizedString(@"ok", @"OK") forState:UIControlStateNormal];
         [_doneButton addTarget:self action:@selector(doneAction:) forControlEvents:UIControlEventTouchUpInside];
         [_footerView addSubview:_doneButton];

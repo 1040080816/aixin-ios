@@ -97,7 +97,7 @@
         self.labelReadying = [[UILabel alloc]initWithFrame:labelReadyRect];
         _labelReadying.backgroundColor = [UIColor clearColor];
         _labelReadying.textColor  = [UIColor whiteColor];
-        _labelReadying.font = [UIFont systemFontOfSize:18.];
+        _labelReadying.font = [MyTool FONT:18];
         _labelReadying.text = text;
         
         [self addSubview:_labelReadying];

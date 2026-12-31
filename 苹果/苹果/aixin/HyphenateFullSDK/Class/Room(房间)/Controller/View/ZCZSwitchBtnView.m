@@ -38,7 +38,7 @@
     BlockButton *leftBtn = ({
         BlockButton *clickBtn = [BlockButton buttonWithType:UIButtonTypeCustom];
         
-        [clickBtn.titleLabel setFont:[UIFont systemFontOfSize:15]];
+        [clickBtn.titleLabel setFont:[MyTool FONT:15]];
         
         [clickBtn setBackgroundColor:[UIColor clearColor]];
         
@@ -73,7 +73,7 @@
     BlockButton *rightBtn = ({
         BlockButton *clickBtn = [BlockButton buttonWithType:UIButtonTypeCustom];
         
-        [clickBtn.titleLabel setFont:[UIFont systemFontOfSize:15]];
+        [clickBtn.titleLabel setFont:[MyTool FONT:15]];
         
         [clickBtn setBackgroundColor:[UIColor clearColor]];
         

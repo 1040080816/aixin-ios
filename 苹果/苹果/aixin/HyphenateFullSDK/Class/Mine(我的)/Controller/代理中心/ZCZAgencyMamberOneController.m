@@ -96,7 +96,7 @@
                 UILabel *naviLb = ({
                     UILabel *label = [[UILabel alloc]initWithFrame:CGRectMake(0,0,120,20)];
                     label.textAlignment =NSTextAlignmentRight;
-                    label.font = [UIFont systemFontOfSize:14];
+                    label.font = [MyTool FONT:14];
                     label.textColor = [UIColor whiteColor];
                     label.text = [NSString stringWithFormat:@"总计:%@人",commonStr];
                     label;

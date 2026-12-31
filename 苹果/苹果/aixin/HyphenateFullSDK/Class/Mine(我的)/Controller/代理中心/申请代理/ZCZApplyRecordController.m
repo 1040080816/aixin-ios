@@ -80,7 +80,7 @@
      ZCZApplyListModel *model  = [ZCZApplyListModel mj_objectWithKeyValues:_dataSource[indexPath.row]];
     if ([model.status isEqualToString:@"2"]) {
         NSString *contentStr = model.content;
-        CGFloat f = contentStr.length>0 ?[contentStr heightWithFont:[UIFont systemFontOfSize:14.0f] constrainedToWidth:((kScreen_Width - 109) )] : 0;
+        CGFloat f = contentStr.length>0 ?[contentStr heightWithFont:[MyTool FONT:14] constrainedToWidth:((kScreen_Width - 109) )] : 0;
         return 122 + f - 10;
       
     }else{
@@ -113,7 +113,7 @@
         [cell.cellRefusalPromptLb setHidden:NO];
         cell.cellRefusalReasonLb.text = model.content;
         NSString *contentStr = model.content;
-        CGFloat f = contentStr.length>0 ?[contentStr heightWithFont:[UIFont systemFontOfSize:14.0f] constrainedToWidth:((kScreen_Width - 109) )] : 0;
+        CGFloat f = contentStr.length>0 ?[contentStr heightWithFont:[MyTool FONT:14] constrainedToWidth:((kScreen_Width - 109) )] : 0;
         float height =  f-4 ;
         
 //        CGRect frame = cell.cellRefusalReasonLb.frame;

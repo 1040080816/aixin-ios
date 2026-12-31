@@ -172,7 +172,7 @@
         make.top.equalTo(tf1.mas_bottom).offset(15);
         make.width.mas_equalTo(100);
     }];
-    btn1.titleLabel.font = [UIFont systemFontOfSize:14];
+    btn1.titleLabel.font = [MyTool FONT:14];
     // 登录按钮
     UIButton *btn2 = [[UIButton alloc]init];
     [btn2 setTitle:@"登录" forState:UIControlStateNormal];
@@ -191,7 +191,7 @@
     UIButton *btn3 = [[UIButton alloc]init];
     [btn3 setTitle:@"还没有账号，立即注册" forState:UIControlStateNormal];
     [btn3 addTarget:self action:@selector(registerClick) forControlEvents:UIControlEventTouchUpInside];
-    btn3.titleLabel.font = [UIFont systemFontOfSize:14];
+    btn3.titleLabel.font = [MyTool FONT:14];
     [self.view addSubview:btn3];
     [btn3 mas_makeConstraints:^(MASConstraintMaker *make) {
         make.bottom.equalTo(bgImageView.mas_bottom).offset(-20);

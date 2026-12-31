@@ -43,7 +43,7 @@
     UILabel *timeLb = ({
         UILabel *label = [[UILabel alloc]initWithFrame:CGRectMake(border,0,CGRectGetWidth(bgView.frame)-2*border,40)];
         label.textAlignment =NSTextAlignmentLeft;
-        label.font = [UIFont systemFontOfSize:14];
+        label.font = [MyTool FONT:14];
         label.numberOfLines = 0;
         label.textColor = [UIColor blackColor];
         label.text = _platformNoticeModel.createTime;
@@ -55,13 +55,13 @@
     UILabel *contentLb = ({
         UILabel *label = [[UILabel alloc]init];
         label.textAlignment =NSTextAlignmentLeft;
-        label.font = [UIFont systemFontOfSize:14];
+        label.font = [MyTool FONT:14];
         label.textColor = RGBJ(113);
         label.numberOfLines = 0;
          label.backgroundColor = [UIColor whiteColor];
         label.text = _platformNoticeModel.content;
         
-        CGFloat f = label.text.length>0 ?[label.text heightWithFont:[UIFont systemFontOfSize:14.0f] constrainedToWidth:CGRectGetWidth(bgView.frame)-2*border] : 0 ;
+        CGFloat f = label.text.length>0 ?[label.text heightWithFont:[MyTool FONT:14] constrainedToWidth:CGRectGetWidth(bgView.frame)-2*border] : 0 ;
         label.frame = CGRectMake(border,CGRectGetMaxY(timeLb.frame),CGRectGetWidth(bgView.frame)-2*border,f + 20);
         
         label;
