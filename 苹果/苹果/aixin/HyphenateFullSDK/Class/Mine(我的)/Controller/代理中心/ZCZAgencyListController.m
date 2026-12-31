@@ -66,6 +66,7 @@
 {
     [MyBaseAPI post:[NSString stringWithFormat:@"%@/api/frontBase/user/monthMoney",mainUrl_Base] params:nil success:^(NSURLSessionDataTask * _Nullable task, id  _Nullable responseObject) {
         NSDictionary* dic=responseObject;
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:responseObject];
 
         if ([[NSString stringWithFormat:@"%@",retmodel.retData] rangeOfString:@"."].location == NSNotFound) {
             NSLog(@"string 不存在 martin");
