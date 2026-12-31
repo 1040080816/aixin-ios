@@ -490,7 +490,12 @@
         }
         else{
             [self showHint:NSLocalizedString(@"friend.sendApplySuccess", @"send successfully")];
-            
+            NSMutableDictionary *applyDic = [NSMutableDictionary dictionary];
+            [applyDic setObject:(self.model.nickname.length > 0 ? self.model.nickname : buddyName) forKey:@"title"];
+            [applyDic setObject:buddyName forKey:@"username"];
+            [applyDic setObject:(message.length > 0 ? message : @"申请加为好友") forKey:@"applyMessage"];
+            [applyDic setObject:[NSNumber numberWithInteger:ApplyStyleFriend] forKey:@"applyStyle"];
+            [[ApplyViewController shareController] addNewApply:applyDic];
             [self.view endEditing:YES];
             [self.navigationController popViewControllerAnimated:YES];
         }

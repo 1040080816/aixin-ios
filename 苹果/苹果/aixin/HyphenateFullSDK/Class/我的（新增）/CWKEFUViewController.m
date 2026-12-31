@@ -141,7 +141,13 @@
         
         DHResultModel * retmodel = [DHResultModel dh_setModelByData:json];
         if (retmodel.retSuccess) {
-            weakSelf.dataSource = [NSMutableArray arrayWithArray:retmodel.retData];
+            NSMutableArray *cleanList = [NSMutableArray array];
+            for (id item in retmodel.retData) {
+                if ([item isKindOfClass:[NSDictionary class]] && item[@"id"] != nil && ![[NSString stringWithFormat:@"%@", item[@"id"]] isEqualToString:@"(null)"]) {
+                    [cleanList addObject:item];
+                }
+            }
+            weakSelf.dataSource = cleanList;
             [weakSelf.tableView reloadData];
             [weakSelf.dataSource enumerateObjectsUsingBlock:^(NSDictionary * _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
                 
