@@ -28,7 +28,8 @@
 }
 -(void)loadData{
     
-    ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:self.username]];
+    NSString *plainUsername = [self.username stringByReplacingOccurrencesOfString:@"-aixin" withString:@""];
+    ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:plainUsername]];
     _peopleModel = peopleModel;
     
     if ([self.username isEqualToString:@"admin"]) {
@@ -37,6 +38,7 @@
         self.usernameLabel.text = self.username;
         //昵称
         self.nicknameLabel.text = self.username;
+        self.phone.text = [NSString stringWithFormat:@"爱信号：%@", peopleModel.phone ?: @""];
     }else{
         //头像
         if ([peopleModel.proxy isEqualToString:@"11"]) {
@@ -54,6 +56,7 @@
         
         //昵称
         self.nicknameLabel.text = [NSString stringWithFormat:@"昵    称：%@",peopleModel.nickname];
+        self.phone.text = [NSString stringWithFormat:@"爱信号：%@", peopleModel.phone ?: @""];
     }
 }
 -(void)configUI{

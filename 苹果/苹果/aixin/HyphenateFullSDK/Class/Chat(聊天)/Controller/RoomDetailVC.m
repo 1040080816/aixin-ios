@@ -8,6 +8,7 @@
 
 #import "RoomDetailVC.h"
 #import "CWGroupQRCodeVC.h"
+#import "PeopleInfoViewController.h"
 #import "ContactView.h"
 #import "ExitCell.h"
 #import "AddFViewController.h"
@@ -561,6 +562,9 @@
 }
 
 - (NSInteger)currentOccupantsCount {
+    if (self.dataSource.count > 0) {
+        return self.dataSource.count;
+    }
     if (self.isChatroom) {
         return self.chatroom.occupantsCount;
     }
@@ -586,25 +590,29 @@
 
 - (void)loadMemberProfiles
 {
-    if (self.dataSource.count == 0) {
+    if (_homeListModel == nil || _homeListModel.id.length == 0) {
         [self refreshScrollView];
         if (self.isLoadData) {
             [self scrollViewData];
         }
         return;
     }
-    NSArray *usernames = [self.dataSource copy];
-    NSString *idsJson = [MyTool arrayToJson:usernames];
+    NSDictionary *params = @{@"roomId": _homeListModel.id ?: @""};
     __weak typeof(self) weakSelf = self;
-    [MyAPI AppgetNickNamesWithNames:idsJson WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
-        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+    [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/api/redPacket/room/getMembers", mainUrl_Base] Param:params Result:^(id obj, id responseObject) {
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:responseObject];
         if (retmodel.retSuccess) {
             NSArray *arr = [retmodel.retData isKindOfClass:[NSArray class]] ? retmodel.retData : @[];
+            NSMutableArray *usernames = [NSMutableArray array];
             for (NSDictionary *item in arr) {
                 ZCZPeopleHXModel *model = [ZCZPeopleHXModel mj_objectWithKeyValues:item];
                 if (model.userid.length > 0) {
                     [MyTool savePeopleMsg:model AndHomeId:model.userid];
+                    [usernames addObject:[NSString stringWithFormat:@"%@-aixin", model.userid]];
                 }
+            }
+            if (usernames.count > 0) {
+                weakSelf.dataSource = [NSMutableArray arrayWithArray:usernames];
             }
         }
         dispatch_async(dispatch_get_main_queue(), ^{
@@ -612,8 +620,10 @@
             if (weakSelf.isLoadData) {
                 [weakSelf scrollViewData];
             }
+            weakSelf.navigationItem.title = [NSString stringWithFormat:@"%@(%d)",weakSelf.titleName,(int)([weakSelf currentOccupantsCount])];
+            [weakSelf.tableView reloadData];
         });
-    } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
+    } FailureBlock:^(NSError *error) {
         dispatch_async(dispatch_get_main_queue(), ^{
             [weakSelf refreshScrollView];
             if (weakSelf.isLoadData) {
@@ -737,8 +747,8 @@
                     [contactView.imageView sd_setImageWithURL:[NSURL URLWithString:main_ImageURLWithDetail(peopleModel.avatarUrl)] placeholderImage:[UIImage imageNamed:@"defaoutUser"]];
                 }
                 
-//                UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(iconAction:)];
-//                [contactView addGestureRecognizer:tap];
+                UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(iconAction:)];
+                [contactView addGestureRecognizer:tap];
                 [self.scrollView addSubview:contactView];
             }
             else{
@@ -782,35 +792,18 @@
 }
 //点击头像的点击事件
 -(void)iconAction:(UITapGestureRecognizer *)tap{
-    NSString *username = self.userModel.userid;
-     NSString *username1 = [self.dataSource objectAtIndex:tap.view.tag];
-    
-    if ([username1 isEqualToString:username]) {
-//        PeopleInfoViewController1 *vc= [[PeopleInfoViewController1 alloc]init];
-//        vc.username = username;
-//        vc.isSelf = YES;
-//        [self.navigationController pushViewController:vc animated:YES];
-
-    }else{
-        
-    BOOL isFriend = NO;
-        for (NSString *str in self.contactsSource) {
-            if ([username1 isEqualToString:str]) {
-                isFriend = YES;
-//                PeopleInfoViewController1 *vc= [[PeopleInfoViewController1 alloc]init];
-//                vc.username = str;
-//                vc.isSelf = NO;
-//                [self.navigationController pushViewController:vc animated:YES];
-                break;
-            }
-        }
-        if (isFriend == NO) {
-//            PeopleInfoViewController *vc= [[PeopleInfoViewController alloc]init];
-//            vc.username = username1;
-//            [self.navigationController pushViewController:vc animated:YES];
-        }
+    if (tap.view.tag < 0 || tap.view.tag >= self.dataSource.count) {
+        return;
     }
-   
+    NSString *username1 = [self.dataSource objectAtIndex:tap.view.tag];
+    NSString *username = self.userModel.userid;
+    if ([username1 isEqualToString:username]) {
+        return;
+    }
+    PeopleInfoViewController *vc = [[PeopleInfoViewController alloc] init];
+    vc.username = username1;
+    vc.chatType = @"room";
+    [self.navigationController pushViewController:vc animated:YES];
 }
 #pragma mark - Table view data source
 

@@ -359,7 +359,11 @@
     manager.requestSerializer = requestSerializer;
     manager.responseSerializer = [AFHTTPResponseSerializer serializer];
     manager.responseSerializer.acceptableContentTypes = [NSSet setWithObjects:@"application/json", @"text/json", @"text/javascript", @"text/html",@"text/plain", nil];
-    [manager POST:url parameters:nil constructingBodyWithBlock:block progress:^(NSProgress * _Nonnull uploadProgress) {
+    NSString *fullUrl = url;
+    if (![url hasPrefix:@"http"]) {
+        fullUrl = [NSString stringWithFormat:@"%@/%@", mainUrl_Base, url];
+    }
+    [manager POST:fullUrl parameters:nil constructingBodyWithBlock:block progress:^(NSProgress * _Nonnull uploadProgress) {
         //打印下上传进度
         NSLog(@"文件上传进度：%lf",1.0 *uploadProgress.completedUnitCount / uploadProgress.totalUnitCount);
     } success:^(NSURLSessionDataTask * _Nonnull task, id  _Nullable responseObject) {
