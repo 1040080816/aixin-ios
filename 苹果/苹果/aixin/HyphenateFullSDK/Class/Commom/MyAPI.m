@@ -484,7 +484,12 @@
     
     NSLog(@"---%@",params);
     
-    return [MyBaseAPI post:[NSString stringWithFormat:@"%@/api/frontBase/user/listUserByids",mainUrl_Base] params:params success:SUCCESS failure:FAILURE];
+    [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/api/frontBase/user/listUserByids",mainUrl_Base] Param:params Result:SUCCESS FailureBlock:^(NSError * _Nonnull error) {
+        if (FAILURE) {
+            FAILURE(nil, error);
+        }
+    }];
+    return nil;
 }
 //根据用户信息，查询用户详情
 +(NSURLSessionDataTask*)AppCheckUserInfoWithName:(NSString *)name WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE{
