@@ -34,16 +34,7 @@
 
 #import <SDWebImage/UIImageView+WebCache.h>
 
-#pragma mark - 群二维码
-
-@interface CWGroupQRCodeVC : UIViewController
-@property (nonatomic, copy) NSString *roomName;
-@property (nonatomic, copy) NSString *roomNumber;
-@property (nonatomic, copy) NSString *roomAvatar;
-@property (nonatomic, copy) NSString *roomChatId;
-@property (nonatomic, copy) NSString *roomPassword;
-@property (nonatomic, assign) NSInteger roomType;
-@end
+#import "CWGroupQRCodeVC.h"
 
 @implementation CWGroupQRCodeVC
 

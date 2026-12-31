@@ -7,6 +7,7 @@
 //
 
 #import "RoomDetailVC.h"
+#import "CWGroupQRCodeVC.h"
 #import "ContactView.h"
 #import "ExitCell.h"
 #import "AddFViewController.h"
@@ -789,7 +790,7 @@
     if (section == 0) {
         return 2;
     }else{
-        return 4;
+        return 5;
     }
     
 }
@@ -866,7 +867,7 @@
             UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width,1)];
             line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
             [cell addSubview:line1];
-            cell.detailTextLabel.text = _homeListModel.id;
+            cell.detailTextLabel.text = _homeListModel.roomNumber.length > 0 ? _homeListModel.roomNumber : _homeListModel.id;
             cell.accessoryType = UITableViewCellAccessoryNone;
             return cell;
             
@@ -884,6 +885,15 @@
         
         WS(weakSelf)
         if(indexPath.row == 3){
+            cell.textLabel.text = @"房间二维码";
+            cell.textLabel.font = [UIFont systemFontOfSize:16];
+            UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
+            line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
+            [cell addSubview:line1];
+            cell.detailTextLabel.text = @"";
+            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            return cell;
+        }else if(indexPath.row == 4){
             ExitCell *cell = [_tableView dequeueReusableCellWithIdentifier:@"ExitCell" forIndexPath:indexPath];
             if(cell == nil){
                 cell = [[ExitCell alloc]initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"ExitCell"];
@@ -941,20 +951,26 @@
             vc.navTitle = @"玩法说明";
             [self.navigationController pushViewController: vc animated:YES];
         }else if (indexPath.row == 3) {
-            
-//            if ( [_homeListModel.type isEqualToString:homeType_CL]) {
-//                ZCZCreateCLHomeController *vc = [ZCZCreateCLHomeController new];
-//                vc.homeListModel = _homeListModel;
-//                [self.navigationController pushViewController:vc animated:YES];
-//            }else{
-//                ZCZCreateJLHomeController *vc = [ZCZCreateJLHomeController new];
-//                vc.homeListModel = _homeListModel;
-//                [self.navigationController pushViewController:vc animated:YES];
-//            }
-            
-            //            SolitaireViewController *vc = [SolitaireViewController new];
-            //            vc.homeListModel = _homeListModel;
-            //            [self.navigationController pushViewController:vc animated:YES];
+            CWGroupQRCodeVC *vc = [[CWGroupQRCodeVC alloc] init];
+            NSString *name = _homeListModel.name;
+            if ([MyTool JudgeIsEmpty:name]) {
+                name = self.titleName;
+            }
+            vc.roomName = name;
+            NSString *number = _homeListModel.roomNumber;
+            if ([MyTool JudgeIsEmpty:number]) {
+                number = _homeListModel.id;
+            }
+            vc.roomNumber = number;
+            if (![MyTool JudgeIsEmpty:_homeListModel.roomUrl]) {
+                vc.roomAvatar = main_ImageURLWithDetail(_homeListModel.roomUrl);
+            } else if (![MyTool JudgeIsEmpty:_homeListModel.roomImg]) {
+                vc.roomAvatar = main_ImageURLWithDetail(_homeListModel.roomImg);
+            }
+            vc.roomChatId = self.chatroomId;
+            vc.roomPassword = _homeListModel.password;
+            vc.roomType = [_homeListModel.type integerValue];
+            [self.navigationController pushViewController:vc animated:YES];
         }else if (indexPath.row == 4){
             //        GroupSettingViewController *settingController = [[GroupSettingViewController alloc] initWithGroup:_chatGroup];
             //        [self.navigationController pushViewController:settingController animated:YES];
@@ -1116,7 +1132,7 @@
     
     _shareModel = [ZCZShareModel new];
     _shareModel.title = @"爱信红包";
-    _shareModel.desc = [NSString stringWithFormat:@"房间:%@,房间号:%@,欢迎加入!",_homeListModel.name,_homeListModel.id];
+    _shareModel.desc = [NSString stringWithFormat:@"房间:%@,房间号:%@,欢迎加入!",_homeListModel.name,_homeListModel.roomNumber.length > 0 ? _homeListModel.roomNumber : _homeListModel.id];
     _shareModel.thumbs = nil;
     
     //客户要求必须是域名

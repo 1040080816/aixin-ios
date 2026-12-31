@@ -1086,7 +1086,7 @@
     vc.addTime = self.addTime;
     vc.notices = self.notices;
     vc.roomHeadUrl = self.roomHeadUrl;
-    vc.roomId = self.roomNum;
+    vc.roomId = self.homeListModel.roomNumber.length > 0 ? self.homeListModel.roomNumber : self.homeListModel.id;
     vc.roomType = self.roomType;
     vc.roomPd = self.roomPd;
     vc.multiple = self.multiple;
