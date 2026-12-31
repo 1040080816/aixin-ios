@@ -70,6 +70,7 @@
 @property (strong, nonatomic) ContactView *selectedContact;
 //群
 @property (strong, nonatomic) EMGroup *chatGroup;
+@property (strong, nonatomic) EMChatroom *chatroom;
 @property (nonatomic, strong) NSString *cursor;
 @property (nonatomic,strong)NSMutableArray* dataArray;
 //删除是否加载
@@ -208,6 +209,11 @@
 
 - (void)pushSwitchChanged:(id)sender
 {
+    if (self.isChatroom) {
+        UISwitch *sw = (UISwitch *)sender;
+        [self changeHomeMsgIsEnablePush:sw.isOn ? @"1" : @"0"];
+        return;
+    }
     if (_group.isPushNotificationEnabled) {
         [self changeHomeMsgIsEnablePush:@"0"];
         
@@ -243,6 +249,9 @@
 
 - (void)saveAction:(id)sender
 {
+    if (self.isChatroom) {
+        return;
+    }
     if (_blockSwitch.isOn != _group.isBlocked) {
         __weak typeof(self) weakSelf = self;
         [self showHudInView:self.view hint:NSLocalizedString(@"group.setting.save", @"set properties")];
@@ -282,7 +291,7 @@
     }
     self.kContactSize  = (self.view.width -20 )/ self.kColOfRow;
     self.view.backgroundColor = [UIColor whiteColor];
-    self.navigationItem.title = [NSString stringWithFormat:@"%@(%d)",self.titleName,(int)(self.chatGroup.occupantsCount)];
+    self.navigationItem.title = [NSString stringWithFormat:@"%@(%d)",self.titleName,(int)([self currentOccupantsCount])];
      _tableView = [[UITableView alloc]initWithFrame:CGRectMake(0, 0, kScreen_Width, kScreen_Height-64) style:UITableViewStylePlain];
     _tableView.delegate = self;
     _tableView.dataSource = self;
@@ -319,12 +328,12 @@
 }
 //房间人员发送变化
 -(void)newPeople{
-    self.navigationItem.title = [NSString stringWithFormat:@"%@(%d)",self.titleName,(int)(self.chatGroup.occupantsCount)];
+    self.navigationItem.title = [NSString stringWithFormat:@"%@(%d)",self.titleName,(int)([self currentOccupantsCount])];
     self.isLoadDis = NO;
     [self fetchChatroomInfo];
 }
 -(void)Navtitle{
-    self.navigationItem.title = [NSString stringWithFormat:@"%@(%d)",self.titleName,(int)(self.chatGroup.occupantsCount)];
+    self.navigationItem.title = [NSString stringWithFormat:@"%@(%d)",self.titleName,(int)([self currentOccupantsCount])];
     self.isLoadData = NO;
     [self fetchChatroomInfo];
 }
@@ -493,14 +502,14 @@
     
 }
 -(void)newAction1:(NSNotification*)not{
-    self.navigationItem.title = [NSString stringWithFormat:@"%@(%d)",self.titleName,(int)(self.chatGroup.occupantsCount)];
+    self.navigationItem.title = [NSString stringWithFormat:@"%@(%d)",self.titleName,(int)([self currentOccupantsCount])];
     self.notices = not.userInfo[@"value"];
     self.isLoadData = NO;
     [self fetchChatroomInfo];
 }
 -(void)newAction2:(NSNotification*)not{
      self.titleName = not.userInfo[@"value"];
-   self.navigationItem.title = [NSString stringWithFormat:@"%@(%d)",self.titleName,(int)(self.chatGroup.occupantsCount)];
+   self.navigationItem.title = [NSString stringWithFormat:@"%@(%d)",self.titleName,(int)([self currentOccupantsCount])];
     [self.tableView reloadData];
 }
 
@@ -510,6 +519,19 @@
 
 {
     __weak typeof(self) weakSelf = self;
+    if (self.isChatroom) {
+        dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^(){
+            EMError *error = nil;
+            EMChatroom *room = [[EMClient sharedClient].roomManager getChatroomSpecificationFromServerWithId:weakSelf.chatGroup.groupId error:&error];
+            if (!error && room) {
+                weakSelf.chatroom = room;
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    [weakSelf reloadDataSource];
+                });
+            }
+        });
+        return;
+    }
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^(){
         EMError *error = nil;
         EMGroup *group = [[EMClient sharedClient].groupManager fetchGroupInfo:weakSelf.chatGroup.groupId includeMembersList:YES error:&error];
@@ -537,10 +559,21 @@
    
 }
 
+- (NSInteger)currentOccupantsCount {
+    if (self.isChatroom) {
+        return self.chatroom.occupantsCount;
+    }
+    return self.chatGroup.occupantsCount;
+}
+
 - (void)reloadDataSource
 {
     [self.dataSource removeAllObjects];
-    [self.dataSource addObjectsFromArray:self.chatGroup.occupants];
+    if (self.isChatroom) {
+        [self.dataSource addObjectsFromArray:self.chatroom.memberList];
+    } else {
+        [self.dataSource addObjectsFromArray:self.chatGroup.occupants];
+    }
     
      __weak typeof(self) weakSelf = self;
     dispatch_async(dispatch_get_main_queue(), ^{
@@ -551,7 +584,7 @@
         
         [weakSelf hideHud];
     });
-     self.navigationItem.title = [NSString stringWithFormat:@"%@(%d)",self.titleName,(int)(self.chatGroup.occupantsCount)];
+     self.navigationItem.title = [NSString stringWithFormat:@"%@(%d)",self.titleName,(int)([self currentOccupantsCount])];
 }
 - (void)didReceiveMemoryWarning {
     [super didReceiveMemoryWarning];
@@ -799,7 +832,7 @@
             UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
             line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
             [cell addSubview:line1];
-            cell.detailTextLabel.text = [NSString stringWithFormat:@"%lu人",(unsigned long)self.chatGroup.occupantsCount];
+            cell.detailTextLabel.text = [NSString stringWithFormat:@"%lu人",(unsigned long)[self currentOccupantsCount]];
             return cell;
         }else{
             cell.selectionStyle = main_BGSelected_style;

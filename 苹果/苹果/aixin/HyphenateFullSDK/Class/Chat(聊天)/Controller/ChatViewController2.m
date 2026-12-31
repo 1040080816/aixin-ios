@@ -1076,6 +1076,7 @@
     UIBarButtonItem *barButtonItem = [[UIBarButtonItem alloc] initWithTitle:@"返回" style:UIBarButtonItemStyleDone target:nil action:nil];
     self.navigationItem.backBarButtonItem = barButtonItem;
     RoomDetailVC *vc = [[RoomDetailVC alloc] initWithGroupId:self.conversation.conversationId];;
+    vc.isChatroom = (self.conversation.type == EMConversationTypeChatRoom);
     
     vc.titleName = self.titleName;
     

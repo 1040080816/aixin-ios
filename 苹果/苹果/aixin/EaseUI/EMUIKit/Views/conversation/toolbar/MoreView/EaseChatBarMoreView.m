@@ -286,7 +286,7 @@
             [_scrollview addSubview:hongbaoButton];
             UILabel *label1 = [[UILabel alloc]initWithFrame:CGRectMake((btnCount%4)*(insets+CHAT_BUTTON_SIZE) + insets*0.5, (btnCount/4)*(CHAT_BUTTON_SIZE+40)+10+CHAT_BUTTON_SIZE, CHAT_BUTTON_SIZE+insets , 30)];
             label1.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
-            label1.text = @"发红包";
+            label1.text = @"踩雷红包";
             label1.textAlignment = NSTextAlignmentCenter;
             label1.font = [UIFont systemFontOfSize:13];
             [_scrollview addSubview:label1];
@@ -308,7 +308,7 @@
         [_scrollview addSubview:punishBtn];
         UILabel *punishLab = [[UILabel alloc]initWithFrame:CGRectMake((btnCount%4)*(insets+CHAT_BUTTON_SIZE) + insets*0.5, (btnCount/4)*(CHAT_BUTTON_SIZE+40)+10+CHAT_BUTTON_SIZE, CHAT_BUTTON_SIZE+insets, 30)];
         punishLab.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
-        punishLab.text = @"发红包";
+        punishLab.text = @"带惩罚红包";
         punishLab.textAlignment = NSTextAlignmentCenter;
         punishLab.font = [UIFont systemFontOfSize:13];
         [_scrollview addSubview:punishLab];
@@ -329,7 +329,7 @@
         [_scrollview addSubview:noPushBtn];
         UILabel *noPushLab = [[UILabel alloc]initWithFrame:CGRectMake((btnCount%4)*(insets+CHAT_BUTTON_SIZE) + insets*0.5, (btnCount/4)*(CHAT_BUTTON_SIZE+40)+10+CHAT_BUTTON_SIZE, CHAT_BUTTON_SIZE+insets, 30)];
         noPushLab.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
-        noPushLab.text = @"发红包";
+        noPushLab.text = @"不带惩罚红包";
         noPushLab.textAlignment = NSTextAlignmentCenter;
         noPushLab.font = [UIFont systemFontOfSize:13];
         [_scrollview addSubview:noPushLab];

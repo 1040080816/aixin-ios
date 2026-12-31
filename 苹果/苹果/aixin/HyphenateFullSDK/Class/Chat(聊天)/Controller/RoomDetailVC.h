@@ -34,5 +34,6 @@
 @property (nonatomic,copy)NSString *bagAcount;
 //红包金额
 @property (nonatomic,copy)NSString *bagMoney;
+@property (nonatomic,assign)BOOL isChatroom;
 //@property (strong, nonatomic) EMGroup *chatroom;
 @end

@@ -44,9 +44,9 @@
 -   (void)getMianData
 {
     [MyBaseAPI post:[NSString stringWithFormat:@"%@/api/dictionary/getByParentAndItem",mainUrl_Base] params:@{@"parentCode":@"COMMON_CONFIG",@"itemCode":@"YU_MING"} success:^(NSURLSessionDataTask * _Nonnull task, id  _Nonnull responseObject) {
-        NSDictionary *dic = (NSDictionary *)responseObject;
-        if ([dic[@"result"] integerValue]==0&&![dic[@"obj"] isEqualToString:@""]){
-            _objStr=dic[@"obj"];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:responseObject];
+        if (retmodel.retSuccess && retmodel.retData && ![retmodel.retData isKindOfClass:[NSNull class]]) {
+            _objStr = [NSString stringWithFormat:@"%@", retmodel.retData];
         }
         [self createView];
     } failure:^(NSURLSessionDataTask * _Nonnull task, NSError * _Nonnull error) {
