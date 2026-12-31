@@ -111,18 +111,15 @@
     [self showHudInView:self.view hint:@"正在投诉"];
     [MyAPI AppComplainWithDesc:tempString WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         [weakSelf hideHud];
-        NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
-        NSLog(@"---------%@",dic);
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
         
         
-        if ([result isEqualToString:@"0"]){
-            [weakSelf showHint:message];
+        if (retmodel.retSuccess) {
+            [weakSelf showHint:retmodel.retMsg];
             [weakSelf.navigationController popViewControllerAnimated:YES];
         }else{
         
-            [MBProgressHUD showError:message];
+            [MBProgressHUD showError:retmodel.retMsg];
         }
  
     } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {

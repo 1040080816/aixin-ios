@@ -94,7 +94,7 @@
 //                NSString *result = dic[@"status"];
 //                NSString *message = dic[@"info"];
 //
-//                if ([result boolValue] == YES){
+//                if (retmodel.retSuccess) {
 //                    ChatViewController2 *chatVC = [[ChatViewController2 alloc]initWithConversationChatter:model.Id conversationType:EMConversationTypeGroupChat];
 //                    chatVC.titleName = model.name;
 //                    chatVC.roomId =model.Id;
@@ -106,7 +106,7 @@
 //
 //                }else{
 //                    if(![message isEqualToString:@"用户已经在房间了，无需再次加入"]){
-//                        [MBProgressHUD showError:message];
+//                        [MBProgressHUD showError:retmodel.retMsg];
 //                    }
 //                }
 //            } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
@@ -191,12 +191,10 @@
     [self showHudInView:self.view hint:@"正在搜索...."];
     [MyAPI AppSearchWithWhereText:self.textField.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         [self hideHud];
-        NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = dic[@"status"];
-        NSString *message = dic[@"info"];
-        if ([result boolValue] == YES){
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        if (retmodel.retSuccess) {
             [self.view endEditing:YES];
-            NSArray *arr1 = [MyTool ArrayWithJsonString: dic[@"data"]];
+            NSArray *arr1 = retmodel.retData;
             for (NSDictionary *dic1 in arr1) {
                 ChatRoomModel1 *model = [[ChatRoomModel1 alloc] initWithDictionary:dic1 error:nil];
                 [self.dataArray addObject:model];
@@ -214,7 +212,7 @@
             [self.tableView reloadData];
                       
         }else{
-            [MBProgressHUD showError:message];
+            [MBProgressHUD showError:retmodel.retMsg];
         }
     } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
         [self hideHud];
@@ -333,48 +331,40 @@
                 
                 [KVNProgress showWithStatus:@"正在加入房间"];
                 
-//                NSString *username = [MyTool GetInfoWith:@"username"];
-//                [MyAPI AppJoinRoomWithRoomId:model.Id WithName:username WithType:model.type WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
-//                    [KVNProgress dismiss];
-//                    NSDictionary *dic = (NSDictionary *)json;
-//                    NSString *result = dic[@"status"];
-//                    NSString *message = dic[@"info"];
-//                    if ([result boolValue] == YES){
-//                        ChatViewController2 *chatVC = [[ChatViewController2 alloc]initWithConversationChatter:model.Id conversationType:EMConversationTypeGroupChat];
-//                        weakself.roomId = model.Id;
-//                        chatVC.titleName = model.name;
-//                        chatVC.roomId =weakself.roomId;
-//                        chatVC.roomMasterName = model.loginName;
-//                        chatVC.addTime = model.addTime;
-//                        chatVC.notices = model.notice;
-//                        chatVC.roomNum = model.roomNum;
-//                        chatVC.roomHeadUrl = model.head;
-//                        chatVC.roomType = model.type;
-//                        chatVC.roomName = model.name;
-//                        chatVC.bagAcount = model.bagAmount;
-//                        chatVC.bagMoney = model.money;
-//                        chatVC.num = model.punishmentRank;
-//                        chatVC.puishMoney = model.punishmentMoney;
-//                        chatVC.multiple = model.multiple;
-//                        chatVC.surplusTime = model.surplusTime;
-//                        chatVC.time = model.surplusTime;
-//                        chatVC.roomPd = model.roomPwd;
-//                        [weakself.navigationController pushViewController:chatVC animated:YES];
-//                        [MyTool SetInfoWith:model.Id AndValue:model.Id];
-//
-//
-//                    }else{
-//                        if(![message isEqualToString:@"用户已经在房间了，无需再次加入"]){
-//
-//                            [MBProgressHUD showError:message];
-//                        }
-//
-//                    }
-//                } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
-//
-//                    [KVNProgress dismiss];
-//                    [MBProgressHUD showError:@"连接超时"];
-//                }];
+                [MyAPI AppJoinRoomWithGroupId:model.Id withPassword:model.roomPwd WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+                    [KVNProgress dismiss];
+                    DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+                    if (retmodel.retSuccess) {
+                        ChatViewController2 *chatVC = [[ChatViewController2 alloc]initWithConversationChatter:model.Id conversationType:EMConversationTypeGroupChat];
+                        weakself.roomId = model.Id;
+                        chatVC.titleName = model.name;
+                        chatVC.roomId = weakself.roomId;
+                        chatVC.roomMasterName = model.loginName;
+                        chatVC.addTime = model.addTime;
+                        chatVC.notices = model.notice;
+                        chatVC.roomNum = model.roomNum;
+                        chatVC.roomHeadUrl = model.head;
+                        chatVC.roomType = model.type;
+                        chatVC.roomName = model.name;
+                        chatVC.bagAcount = model.bagAmount;
+                        chatVC.bagMoney = model.money;
+                        chatVC.num = model.punishmentRank;
+                        chatVC.puishMoney = model.punishmentMoney;
+                        chatVC.multiple = model.multiple;
+                        chatVC.surplusTime = model.surplusTime;
+                        chatVC.time = model.surplusTime;
+                        chatVC.roomPd = model.roomPwd;
+                        [weakself.navigationController pushViewController:chatVC animated:YES];
+                        [MyTool SetInfoWith:model.Id AndValue:model.Id];
+                    } else {
+                        if (![retmodel.retMsg isEqualToString:@"用户已经在房间了，无需再次加入"]) {
+                            [MBProgressHUD showError:retmodel.retMsg];
+                        }
+                    }
+                } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
+                    [KVNProgress dismiss];
+                    [MBProgressHUD showError:@"连接超时"];
+                }];
             }
         }
     }

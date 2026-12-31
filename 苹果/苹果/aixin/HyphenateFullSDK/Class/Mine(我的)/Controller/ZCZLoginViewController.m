@@ -134,6 +134,7 @@
         if (retmodel.retSuccess) {
             dAppManager.currentUser.nickName = nick;
             [MyTool saveUserModel:dAppManager.currentUser];
+            [MyTool SetInfoWith:@"check" AndValue:@"1"];
             [SVProgressHUD showSuccessWithStatus:@"设置成功"];
         } else {
             [SVProgressHUD showInfoWithStatus:retmodel.retMsg];
@@ -313,6 +314,7 @@
                     dAppManager.currentUser = retmodel.retData;
                     [MyTool saveLastLoginUserName:user.phone];
                     [MyTool saveUserModel:user];
+                    [MyTool SetInfoWith:@"check" AndValue:@"1"];
                     ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel new];
                     peopleModel.avatarUrl = user.avatarUrl;
                     peopleModel.userid = user.userid;
@@ -424,6 +426,7 @@
                         dAppManager.currentUser = retmodel.retData;
                         [MyTool saveLastLoginUserName:weakself.userModel.phone];
                         [MyTool saveUserModel:weakself.userModel];
+                        [MyTool SetInfoWith:@"check" AndValue:@"1"];
                         //保存用户信息
                         ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel new];
                         peopleModel.avatarUrl = weakself.userModel.avatarUrl;

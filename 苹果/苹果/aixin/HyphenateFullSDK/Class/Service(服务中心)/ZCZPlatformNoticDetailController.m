@@ -80,18 +80,13 @@
     WS(weakSelf)
     [MyAPI AppPlatformNoticeUnReadWithNoticeInfoId:_platformNoticeModel.id WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         
-        NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
-        NSLog(@"---------%@",dic);
-        
-        if ([result isEqualToString:@"0"]){
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        if (retmodel.retSuccess) {
             weakSelf.platformNoticeModel.status = @"1";
             [MyTool savePlatformNoticeMsg:weakSelf.platformNoticeModel AndPlatformNoticeId:weakSelf.platformNoticeModel.id];
-            
             [[NSNotificationCenter defaultCenter] postNotificationName:@"setupUntreatedApplyCount" object:nil];
-        }else{
-            [MBProgressHUD showError:message];
+        } else {
+            [MBProgressHUD showError:retmodel.retMsg];
         }
         
     } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {

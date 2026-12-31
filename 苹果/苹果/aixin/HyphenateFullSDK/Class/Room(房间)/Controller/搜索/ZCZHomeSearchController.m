@@ -278,18 +278,15 @@
 -(void)addHomeAction{
     WS(weakSelf)
     [MyAPI AppJoinRoomWithGroupId:_homeGroupId withPassword:_homePsdStr  WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
-        NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
-        NSLog(@"---------%@",dic);
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
         [weakSelf hideHud];
-        if ([result isEqualToString:@"0"]){
+        if (retmodel.retSuccess) {
             ChatViewController2 *chatVC = [[ChatViewController2 alloc]initWithConversationChatter:weakSelf.homeHuanxinGroupId conversationType:EMConversationTypeChatRoom];
             chatVC.roomId = weakSelf.homeHuanxinGroupId;
             [weakSelf.navigationController pushViewController:chatVC animated:YES];
         }else{
             
-            [MBProgressHUD showError:message];
+            [MBProgressHUD showError:retmodel.retMsg];
         }
     }WithFailure:^(NSError * _Nonnull error) {
         [KVNProgress dismiss];
@@ -307,12 +304,9 @@
         [weakSelf.tableView.mj_header endRefreshing];
         [weakSelf.tableView.mj_footer endRefreshing];
         
-        NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
-        NSLog(@"---------%@",dic);
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
         
-        if ([result isEqualToString:@"0"]){
+        if (retmodel.retSuccess) {
             if (status == 0) {
                 [weakSelf.dataSource removeAllObjects];
             }
@@ -334,7 +328,7 @@
             [weakSelf.tableView reloadData];
         }else{
             weakSelf.tableView.tableHeaderView = weakSelf.tableHeadView;
-            [MBProgressHUD showError:message];
+            [MBProgressHUD showError:retmodel.retMsg];
         }
         
     } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {

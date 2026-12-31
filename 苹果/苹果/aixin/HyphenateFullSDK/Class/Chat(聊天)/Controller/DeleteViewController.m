@@ -109,12 +109,9 @@
     [self showHudInView:self.view hint:@"正在删除"];
     [MyAPI AppDeleteRoomPeopleWithRoomId:self.homeListModel.huanxinGroupId WithNames:idsStr WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
          [weakself hideHud];
-        NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
-        NSLog(@"---------%@",dic);
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
         
-        if ([result isEqualToString:@"0"]){
+        if (retmodel.retSuccess) {
             
             [[NSNotificationCenter defaultCenter] postNotificationName:mainNoti_HX_reloadGroupNum_home object:nil];
             
@@ -124,7 +121,7 @@
             
            
         }else{
-            [MBProgressHUD showError:message];
+            [MBProgressHUD showError:retmodel.retMsg];
         }
         
        

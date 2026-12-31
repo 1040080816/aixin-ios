@@ -625,16 +625,11 @@ static NSString *kGroupName = @"GroupName";
         }
       
         [MyAPI  AppShareSuccessAfterActionWithType:type SuccessBlock:^(NSURLSessionDataTask *data, id json)  {
-            NSDictionary *dic = (NSDictionary *)json;
-            NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-            NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
-            NSLog(@"---------%@",dic);
-            
-            if ([result isEqualToString:@"0"]){
-                [MBProgressHUD showSuccess:message];
-                
-            }else{
-                [MBProgressHUD showError:message];
+            DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+            if (retmodel.retSuccess) {
+                [MBProgressHUD showSuccess:retmodel.retMsg];
+            } else {
+                [MBProgressHUD showError:retmodel.retMsg];
             }
         } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
             

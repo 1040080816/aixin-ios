@@ -78,11 +78,8 @@
     [MyAPI AppChangeRoomWithNotice:_notice.text withHuanxinGroupId:_homeListModel.huanxinGroupId WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
 
         [self hideHud];
-        NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
-        NSLog(@"---------%@",dic);
-        if ([result isEqualToString:@"0"]){
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        if (retmodel.retSuccess) {
             [weakself showHint:@"修改公告成功"];
             weakself.homeListModel.notice = weakself.notice.text;
 
@@ -91,7 +88,7 @@
             [weakself.navigationController popViewControllerAnimated:YES];
         }else{
             [weakself hideHud];
-            [MBProgressHUD showError:message];
+            [MBProgressHUD showError:retmodel.retMsg];
         }
     } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
         [weakself hideHud];
@@ -113,14 +110,12 @@
             [self showHudInView:self.view hint:@"正在修改"];
             [MyAPI AppChageRoomThunderNoticeInfoWithRoomId:self.chatroomId WithName:self.titleName WithNotice:self.notice.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
                 [weakself hideHud];
-                NSDictionary *dic = (NSDictionary *)json;
-                NSString *result = dic[@"status"];
-                NSString *message = dic[@"info"];
-                if ([result boolValue] == YES){
+                DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+                if (retmodel.retSuccess) {
                     [weakself.navigationController popViewControllerAnimated:YES];
                     [[NSNotificationCenter defaultCenter]postNotificationName:@"notice" object:nil userInfo:@{@"value":self.notice.text}];
                 }else{
-                    [MBProgressHUD showError:message];
+                    [MBProgressHUD showError:retmodel.retMsg];
                 }
             } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
                 [weakself hideHud];
@@ -131,15 +126,12 @@
             [self showHudInView:self.view hint:@"正在修改"];
             [MyAPI AppChageRoomNoticeInfoWithRoomId:self.chatroomId WithName:self.titleName WithNotice:self.notice.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
                 [weakself hideHud];
-                NSDictionary *dic = (NSDictionary *)json;
-             
-                NSString *result = dic[@"status"];
-                NSString *message = dic[@"info"];
-                if ([result boolValue] == YES){
+                DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+                if (retmodel.retSuccess) {
                     [weakself.navigationController popViewControllerAnimated:YES];
                     [[NSNotificationCenter defaultCenter]postNotificationName:@"notice" object:nil userInfo:@{@"value":self.notice.text}];
                 }else{
-                    [MBProgressHUD showError:message];
+                    [MBProgressHUD showError:retmodel.retMsg];
                 }
             } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
                 [weakself hideHud];

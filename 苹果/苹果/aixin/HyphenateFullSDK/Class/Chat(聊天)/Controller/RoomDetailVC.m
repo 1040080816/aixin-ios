@@ -961,11 +961,11 @@
 //            NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
 //            NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
 //            NSLog(@"---------%@",dic);
-//            if ([result isEqualToString:@"0"]){
+//            if (retmodel.retSuccess) {
 //                   [weakself.navigationController popToRootViewControllerAnimated:NO];
 //            }else{
 //                [weakself hideHud];
-//                [MBProgressHUD showError:message];
+//                [MBProgressHUD showError:retmodel.retMsg];
 //            }
 //        } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
 //            [weakself hideHud];
@@ -986,15 +986,12 @@
         //解散群租
         [MyAPI AppDelAllCustomerWithRoomId:self.chatroomId  WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
             [weakself hideHud];
-            NSDictionary *dic = (NSDictionary *)json;
-            NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-            NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
-            NSLog(@"---------%@",dic);
-            if ([result isEqualToString:@"0"]){
+            DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+            if (retmodel.retSuccess) {
                 [weakself.navigationController popToRootViewControllerAnimated:NO];
             }else{
                 [weakself hideHud];
-                [MBProgressHUD showError:message];
+                [MBProgressHUD showError:retmodel.retMsg];
             }
         } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
             [weakself hideHud];
@@ -1009,12 +1006,9 @@
     WS(weakSelf)
     [MyAPI AppChangeHomeMsgIsEnablePushWithHuanxinGroupId:_homeListModel.huanxinGroupId withStatus:status WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
   
-        NSDictionary *dic = (NSDictionary *)json;
-        NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-        NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
-        NSLog(@"---------%@",dic);
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
         
-        if ([result isEqualToString:@"0"]){
+        if (retmodel.retSuccess) {
             
             
       
@@ -1073,7 +1067,7 @@
             [weakSelf hideHud];
         }else{
             [weakSelf hideHud];
-            [MBProgressHUD showError:message];
+            [MBProgressHUD showError:retmodel.retMsg];
             
         }
     } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {

@@ -318,14 +318,12 @@
         [KVNProgress showWithStatus:@"正在发包"];
         [MyAPI AppsendRedBagThunderWithId:self.roomId WithType:self.roomType WithbombPoint:self.tf1.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
             [KVNProgress dismiss];
-            NSDictionary *dic = (NSDictionary *)json;
-            NSString *result = dic[@"status"];
-            NSString *message = dic[@"info"];
-            if ([result boolValue] == YES){
+            DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+            if (retmodel.retSuccess) {
                 [weakSelf CancelClick];
                 [weakSelf loadData];
             }else{
-                [KVNProgress showErrorWithStatus:message];
+                [KVNProgress showErrorWithStatus:retmodel.retMsg];
                
             }
         } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
@@ -834,19 +832,11 @@
    
      NSString *username = [MyTool GetInfoWith:@"username"];
     // 群成员
-//    UIButton *addButton1 = [[UIButton alloc] initWithFrame:CGRectMake(0, 0, 30, 20)];
-//    [addButton1 setImage:[UIImage imageNamed:@"icon-11"] forState:UIControlStateNormal];
-//    [addButton1 addTarget:self action:@selector(addFriendAction1) forControlEvents:UIControlEventTouchUpInside];
-//    UIBarButtonItem *addFriendItem1 = [[UIBarButtonItem alloc] initWithCustomView:addButton1];
-//    if ([self.roomMasterName isEqualToString:username]) {
-//        UIButton *addButton = [[UIButton alloc] initWithFrame:CGRectMake(0, 0, 18, 18)];
-//        [addButton setImage:[UIImage imageNamed:@"icon-23"] forState:UIControlStateNormal];
-//        [addButton addTarget:self action:@selector(addFriendAction) forControlEvents:UIControlEventTouchUpInside];
-//        UIBarButtonItem *addFriendItem = [[UIBarButtonItem alloc] initWithCustomView:addButton];
-//        self.navigationItem.rightBarButtonItems = @[addFriendItem1,addFriendItem];
-//    }else{
-//         self.navigationItem.rightBarButtonItems = @[addFriendItem1];
-//    }
+    UIButton *addButton1 = [[UIButton alloc] initWithFrame:CGRectMake(0, 0, 30, 20)];
+    [addButton1 setImage:[UIImage imageNamed:@"icon-11"] forState:UIControlStateNormal];
+    [addButton1 addTarget:self action:@selector(addFriendAction1) forControlEvents:UIControlEventTouchUpInside];
+    UIBarButtonItem *addFriendItem1 = [[UIBarButtonItem alloc] initWithCustomView:addButton1];
+    self.navigationItem.rightBarButtonItems = @[addFriendItem1];
    //余额金币数
     self.topView = [[UIView alloc]initWithFrame:CGRectMake(0, 0, kScreen_Width, 40)];
     self.topView.backgroundColor = RGBA(218, 216, 179, 1);
@@ -1047,10 +1037,8 @@
          [self showHudInView:self.view hint:@"正在修改"];
          [MyAPI AppChageRoomInfoWithName:self.createRoomView.tf1.text WithbagAmount:self.createRoomView.tf2.text WithMoney:self.createRoomView.tf3.text WithPunishmentRank:self.createRoomView.tf4.text WithPunishmentMoney:self.createRoomView.tf5.text WithRoomPwd:self.createRoomView.tf7.text WithCardNum:@"" WithRoomId:self.roomId WithNotice:@"" WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
              [self hideHud];
-            NSDictionary *dic = (NSDictionary *)json;
-            NSString *result = dic[@"status"];
-            NSString *message = dic[@"info"];
-            if ([result boolValue] == YES){
+            DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+            if (retmodel.retSuccess) {
                 [weakself.view endEditing:YES];
                 [weakself.gragView removeFromSuperview];
                 [weakself.createRoomView removeFromSuperview];
@@ -1064,7 +1052,7 @@
                 weakself.createRoomView = nil;
 
             }else{
-                [MBProgressHUD showError:message];
+                [MBProgressHUD showError:retmodel.retMsg];
             }
         } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
              [weakself hideHud];
