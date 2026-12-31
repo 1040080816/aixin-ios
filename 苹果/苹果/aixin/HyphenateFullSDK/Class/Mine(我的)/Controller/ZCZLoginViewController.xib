@@ -140,7 +140,7 @@
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="NAr-n0-HL8">
                     <rect key="frame" x="0.0" y="123" width="375" height="400"/>
                     <subviews>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="爱信号登录" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8uE-dQ-N35">
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="使用爱信号登录" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8uE-dQ-N35">
                             <rect key="frame" x="20" y="0.0" width="191.5" height="38"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="38" id="6CB-x7-nUa"/>
@@ -149,7 +149,7 @@
                             <color key="textColor" red="0.20000000000000001" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                             <nil key="highlightedColor"/>
                         </label>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="国家/地区" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="OLj-KH-wAm">
+                        <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="国家/地区" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="OLj-KH-wAm">
                             <rect key="frame" x="20" y="105" width="70.5" height="22"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="22" id="FQD-hF-yoP"/>
@@ -158,7 +158,7 @@
                             <color key="textColor" red="0.20000000000000001" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                             <nil key="highlightedColor"/>
                         </label>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="中国" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="QH5-kh-OWS">
+                        <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="中国" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="QH5-kh-OWS">
                             <rect key="frame" x="118.5" y="105" width="33" height="22"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="22" id="6zJ-yL-M3y"/>
@@ -174,7 +174,7 @@
                                 <constraint firstAttribute="height" constant="0.5" id="3xl-Uw-vBY"/>
                             </constraints>
                         </view>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="+86" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ot6-Ab-imc">
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="爱信号" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ot6-Ab-imc">
                             <rect key="frame" x="20" y="147.5" width="30" height="22"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="22" id="W2M-Zv-Gl5"/>
@@ -191,7 +191,7 @@
                                 <constraint firstAttribute="width" constant="0.5" id="pvy-6K-slQ"/>
                             </constraints>
                         </view>
-                        <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="请填写手机号码" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="RrI-va-dc2">
+                        <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="请填写账号密码" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="RrI-va-dc2">
                             <rect key="frame" x="124.5" y="137.5" width="235.5" height="42"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="42" id="bHW-8b-Apr"/>
@@ -301,7 +301,7 @@
                         <constraint firstItem="3BC-bZ-eFt" firstAttribute="leading" secondItem="NAr-n0-HL8" secondAttribute="leading" constant="16" id="lKM-ty-SYZ"/>
                         <constraint firstItem="ot6-Ab-imc" firstAttribute="leading" secondItem="NAr-n0-HL8" secondAttribute="leading" constant="20" id="mNq-R5-EZn"/>
                         <constraint firstItem="kLM-b4-7rN" firstAttribute="leading" secondItem="NAr-n0-HL8" secondAttribute="leading" constant="16" id="pEa-56-caN"/>
-                        <constraint firstItem="8uE-dQ-N35" firstAttribute="leading" secondItem="NAr-n0-HL8" secondAttribute="leading" constant="20" id="s7y-mb-rWZ"/>
+                        <constraint firstItem="8uE-dQ-N35" firstAttribute="centerX" secondItem="NAr-n0-HL8" secondAttribute="centerX" id="s7y-mb-rWZ"/>
                         <constraint firstItem="QH5-kh-OWS" firstAttribute="leading" secondItem="OLj-KH-wAm" secondAttribute="trailing" constant="28" id="xv4-02-BDe"/>
                         <constraint firstItem="dBI-E8-yGn" firstAttribute="leading" secondItem="NAr-n0-HL8" secondAttribute="leading" constant="20" id="yDr-1X-49s"/>
                     </constraints>
