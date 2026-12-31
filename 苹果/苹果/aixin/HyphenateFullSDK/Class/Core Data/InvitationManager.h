@@ -38,5 +38,6 @@
 @property (nonatomic, strong) NSNumber * style;
 @property (nonatomic, strong) NSString * groupId;
 @property (nonatomic, strong) NSString * groupSubject;
+@property (nonatomic, assign) BOOL sent;
 
 @end

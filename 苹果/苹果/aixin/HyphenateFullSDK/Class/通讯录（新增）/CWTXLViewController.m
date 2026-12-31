@@ -54,6 +54,7 @@
         
     self.view.backgroundColor=DH_Color_UIColorFromRGB(0xF7F7F7);
     [self createView];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(getFriendData) name:@"userInfo" object:nil];
     
     // Do any additional setup after loading the view from its nib.
 }

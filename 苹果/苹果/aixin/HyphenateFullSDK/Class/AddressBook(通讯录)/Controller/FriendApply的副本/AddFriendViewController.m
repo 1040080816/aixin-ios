@@ -234,6 +234,9 @@
 }
 -(void)loadData{
     
+    self.model = nil;
+    [self.dataSource removeAllObjects];
+    [self.tableView reloadData];
     [self showHudInView:self.view hint:@"正在查找..."];
     
     [MyAPI AppCheckUserInfoWithName:_textField.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
@@ -243,7 +246,6 @@
             ZCZPeopleHXModel *model = [ZCZPeopleHXModel mj_objectWithKeyValues:retmodel.retData];
             [MyTool savePeopleMsg:model AndHomeId:model.userid];
             self.model = model;
-            [self.tableView reloadData];
             [self beginSearch];
         } else {
             [MBProgressHUD showError:retmodel.retMsg];
@@ -252,6 +254,106 @@
         [self hideHud];
     }];
 }
+
+- (NSString *)buddyUsername
+{
+    NSString *buddyName = self.model.userid;
+    if (buddyName.length > 0 && ![buddyName hasSuffix:@"-aixin"]) {
+        buddyName = [NSString stringWithFormat:@"%@-aixin", buddyName];
+    }
+    return buddyName;
+}
+
+- (BOOL)isSelfBuddy:(NSString *)buddyName
+{
+    NSString *loginUsername = [[EMClient sharedClient] currentUsername];
+    return loginUsername.length > 0 && [buddyName isEqualToString:loginUsername];
+}
+
+- (BOOL)hasIncomingBuddyRequest:(NSString *)buddyName
+{
+    for (ApplyEntity *entity in [[ApplyViewController shareController] dataSource]) {
+        if (!entity.sent && [entity.style intValue] == ApplyStyleFriend && [entity.applicantUsername isEqualToString:buddyName]) {
+            return YES;
+        }
+    }
+    return NO;
+}
+
+- (void)showAlertWithTitle:(NSString *)title message:(NSString *)message
+{
+    UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:title
+                                                        message:message
+                                                       delegate:nil
+                                              cancelButtonTitle:NSLocalizedString(@"ok", @"OK")
+                                              otherButtonTitles:nil, nil];
+    [alertView show];
+}
+
+- (void)clearSearchResult
+{
+    self.model = nil;
+    [self.dataSource removeAllObjects];
+    [self.tableView reloadData];
+}
+
+- (void)configureAddButtonForCell:(CWTXLCell *)cell
+{
+    NSString *buddyName = [self buddyUsername];
+    if (buddyName.length == 0) {
+        return;
+    }
+    if ([self isSelfBuddy:buddyName]) {
+        [cell.addBtn setTitle:@"自己" forState:UIControlStateNormal];
+        cell.addBtn.enabled = NO;
+    } else if ([self didBuddyExist:buddyName]) {
+        [cell.addBtn setTitle:@"已是好友" forState:UIControlStateNormal];
+        cell.addBtn.enabled = NO;
+    } else if ([self hasSendBuddyRequest:buddyName]) {
+        [cell.addBtn setTitle:@"已发送" forState:UIControlStateNormal];
+        cell.addBtn.enabled = NO;
+    } else if ([self hasIncomingBuddyRequest:buddyName]) {
+        [cell.addBtn setTitle:@"待同意" forState:UIControlStateNormal];
+        cell.addBtn.enabled = YES;
+    } else {
+        [cell.addBtn setTitle:@"添加好友" forState:UIControlStateNormal];
+        cell.addBtn.enabled = YES;
+    }
+}
+
+- (void)handleAddFriendAtIndexPath:(NSIndexPath *)indexPath
+{
+    if (indexPath.row >= self.dataSource.count) {
+        return;
+    }
+    NSString *buddyName = [self buddyUsername];
+    if (buddyName.length == 0) {
+        return;
+    }
+    if ([self isSelfBuddy:buddyName]) {
+        [self showAlertWithTitle:NSLocalizedString(@"prompt", @"Prompt")
+                         message:NSLocalizedString(@"friend.notAddSelf", @"can't add yourself as a friend")];
+        return;
+    }
+    if ([self didBuddyExist:buddyName]) {
+        NSString *message = [NSString stringWithFormat:NSLocalizedString(@"friend.repeat", @"'%@'has been your friend!"), buddyName];
+        [self showAlertWithTitle:message message:nil];
+        return;
+    }
+    if ([self hasSendBuddyRequest:buddyName]) {
+        NSString *message = [NSString stringWithFormat:NSLocalizedString(@"friend.repeatApply", @"you have send fridend request to '%@'!"), buddyName];
+        [self showAlertWithTitle:message message:nil];
+        return;
+    }
+    if ([self hasIncomingBuddyRequest:buddyName]) {
+        NSString *message = [NSString stringWithFormat:NSLocalizedString(@"friend.repeatInvite", @"%@ have sent the application to you"), buddyName];
+        [self showAlertWithTitle:NSLocalizedString(@"prompt", @"Prompt") message:message];
+        return;
+    }
+    self.selectedIndexPath = indexPath;
+    [self showMessageAlertView];
+}
+
 #pragma mark - Table view data source
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
@@ -288,8 +390,9 @@
     __weak typeof(self) weakSelf = self;
     cell.block = ^(NSIndexPath *idx) {
         weakSelf.selectedIndexPath = idx;
-        [weakSelf showMessageAlertView];
+        [weakSelf handleAddFriendAtIndexPath:idx];
     };
+    [self configureAddButtonForCell:cell];
     return cell;
     
 //    static NSString *CellIdentifier = @"AddFriendCell";
@@ -315,36 +418,7 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
-    if (indexPath.row >= self.dataSource.count) {
-        return;
-    }
-    self.selectedIndexPath = indexPath;
-    NSString *buddyName = self.model.userid;
-    if (buddyName.length > 0 && ![buddyName hasSuffix:@"-aixin"]) {
-        buddyName = [NSString stringWithFormat:@"%@-aixin", buddyName];
-    }
-    if ([self didBuddyExist:buddyName]) {
-        NSString *message = [NSString stringWithFormat:NSLocalizedString(@"friend.repeat", @"'%@'has been your friend!"), buddyName];
-        
-        [EMAlertView showAlertWithTitle:message
-                                message:nil
-                        completionBlock:nil
-                      cancelButtonTitle:NSLocalizedString(@"ok", @"OK")
-                      otherButtonTitles:nil];
-        
-    }
-    else if([self hasSendBuddyRequest:buddyName])
-    {
-        NSString *message = [NSString stringWithFormat:NSLocalizedString(@"friend.repeatApply", @"you have send fridend request to '%@'!"), buddyName];
-        [EMAlertView showAlertWithTitle:message
-                                message:nil
-                        completionBlock:nil
-                      cancelButtonTitle:NSLocalizedString(@"ok", @"OK")
-                      otherButtonTitles:nil];
-        
-    }else{
-        [self showMessageAlertView];
-    }
+    [self handleAddFriendAtIndexPath:indexPath];
 }
 
 #pragma mark - UITextFieldDelegate
@@ -352,6 +426,7 @@
 - (BOOL)textFieldShouldReturn:(UITextField *)textField
 {
     [textField resignFirstResponder];
+    [self searchAction];
     return YES;
 }
 
@@ -370,47 +445,34 @@
     
 }
 -(void)beginSearch{
-        if(_textField.text.length > 0){
-            NSString *loginUsername = [[EMClient sharedClient] currentUsername];
-            if (loginUsername == nil) {
-                [MyTool loginHuanxin];
-                
-            }
-            if ([_textField.text isEqualToString:loginUsername]) {
-                UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"prompt", @"Prompt") message:NSLocalizedString(@"friend.notAddSelf", @"can't add yourself as a friend") delegate:nil cancelButtonTitle:NSLocalizedString(@"ok", @"OK") otherButtonTitles:nil, nil];
-                [alertView show];
-                
-                return;
-            }
-            
-            //判断是否已发来申请
-            NSArray *applyArray = [[ApplyViewController shareController] dataSource];
-            if (applyArray && [applyArray count] > 0) {
-                for (ApplyEntity *entity in applyArray) {
-                    ApplyStyle style = [entity.style intValue];
-                    BOOL isGroup = style == ApplyStyleFriend ? NO : YES;
-                    if (!isGroup && [entity.applicantUsername isEqualToString:_textField.text]) {
-                        NSString *str = [NSString stringWithFormat:NSLocalizedString(@"friend.repeatInvite", @"%@ have sent the application to you"), _textField.text];
-                        UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"prompt", @"Prompt") message:str delegate:nil cancelButtonTitle:NSLocalizedString(@"ok", @"OK") otherButtonTitles:nil, nil];
-                        [alertView show];
-                        
-                        return;
-                    }
-                }
-            }
-            
-            [self.dataSource removeAllObjects];
-            [self.dataSource addObject:_textField.text];
-            [self.tableView reloadData];
-        }
-    
-
+    NSString *buddyName = [self buddyUsername];
+    NSString *loginUsername = [[EMClient sharedClient] currentUsername];
+    if (loginUsername == nil) {
+        [MyTool loginHuanxin];
+    }
+    if (buddyName.length > 0 && [self isSelfBuddy:buddyName]) {
+        [self showAlertWithTitle:NSLocalizedString(@"prompt", @"Prompt")
+                         message:NSLocalizedString(@"friend.notAddSelf", @"can't add yourself as a friend")];
+        [self clearSearchResult];
+        return;
+    }
+    if (buddyName.length > 0 && [self hasIncomingBuddyRequest:buddyName]) {
+        NSString *str = [NSString stringWithFormat:NSLocalizedString(@"friend.repeatInvite", @"%@ have sent the application to you"), buddyName];
+        [self showAlertWithTitle:NSLocalizedString(@"prompt", @"Prompt") message:str];
+        [self clearSearchResult];
+        return;
+    }
+    if (_textField.text.length > 0) {
+        [self.dataSource removeAllObjects];
+        [self.dataSource addObject:_textField.text];
+        [self.tableView reloadData];
+    }
 }
+
 - (BOOL)hasSendBuddyRequest:(NSString *)buddyName
 {
-    NSArray *userlist = [[EMClient sharedClient].contactManager getContacts];
-    for (NSString *username in userlist) {
-        if ([username isEqualToString:buddyName]) {
+    for (ApplyEntity *entity in [[ApplyViewController shareController] dataSource]) {
+        if (entity.sent && [entity.style intValue] == ApplyStyleFriend && [entity.applicantUsername isEqualToString:buddyName]) {
             return YES;
         }
     }
@@ -476,10 +538,7 @@
 - (void)sendFriendApplyAtIndexPath:(NSIndexPath *)indexPath
                            message:(NSString *)message
 {
-    NSString *buddyName = self.model.userid;
-    if (buddyName.length > 0 && ![buddyName hasSuffix:@"-aixin"]) {
-        buddyName = [NSString stringWithFormat:@"%@-aixin", buddyName];
-    }
+    NSString *buddyName = [self buddyUsername];
     if (buddyName && buddyName.length > 0) {
         [self showHudInView:self.view hint:NSLocalizedString(@"friend.sendApply", @"sending application...")];
         EMError *error = [[EMClient sharedClient].contactManager addContact:buddyName message:message];
@@ -495,6 +554,7 @@
             [applyDic setObject:buddyName forKey:@"username"];
             [applyDic setObject:(message.length > 0 ? message : @"申请加为好友") forKey:@"applyMessage"];
             [applyDic setObject:[NSNumber numberWithInteger:ApplyStyleFriend] forKey:@"applyStyle"];
+            [applyDic setObject:@YES forKey:@"sent"];
             [[ApplyViewController shareController] addNewApply:applyDic];
             [self.view endEditing:YES];
             [self.navigationController popViewControllerAnimated:YES];

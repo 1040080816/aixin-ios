@@ -33,4 +33,6 @@ typedef enum{
 
 - (void)clear;
 
+- (void)removeSentApplyForUsername:(NSString *)username;
+
 @end

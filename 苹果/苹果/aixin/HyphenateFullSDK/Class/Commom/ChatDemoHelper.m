@@ -624,7 +624,9 @@ static ChatDemoHelper *helper = nil;
 
 - (void)didReceiveAddedFromUsername:(NSString *)aUsername
 {
+    [[ApplyViewController shareController] removeSentApplyForUsername:aUsername];
     [_contactViewVC reloadDataSource];
+    [_contactViewVC reloadApplyView];
 }
 
 - (void)didReceiveFriendInvitationFromUsername:(NSString *)aUsername

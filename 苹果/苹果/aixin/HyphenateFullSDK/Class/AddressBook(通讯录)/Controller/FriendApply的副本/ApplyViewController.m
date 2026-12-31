@@ -148,7 +148,16 @@ static ApplyViewController *controller = nil;
                     
                 }
       
-            cell.contentLabel.text = entity.reason;
+            if (applyStyle == ApplyStyleFriend && entity.sent) {
+                cell.addButton.hidden = YES;
+                cell.refuseButton.hidden = YES;
+                NSString *reason = entity.reason ?: @"";
+                cell.contentLabel.text = reason.length > 0 ? [NSString stringWithFormat:@"%@（等待验证）", reason] : @"等待对方验证";
+            } else {
+                cell.addButton.hidden = NO;
+                cell.refuseButton.hidden = NO;
+                cell.contentLabel.text = entity.reason;
+            }
         }
     }
     
@@ -158,8 +167,23 @@ static ApplyViewController *controller = nil;
 // Override to support conditional editing of the table view.
 - (BOOL)tableView:(UITableView *)tableView canEditRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    // Return NO if you do not want the specified item to be editable.
+    if (indexPath.row < [self.dataSource count]) {
+        ApplyEntity *entity = [self.dataSource objectAtIndex:indexPath.row];
+        return entity.sent;
+    }
     return NO;
+}
+
+- (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    if (editingStyle == UITableViewCellEditingStyleDelete && indexPath.row < [self.dataSource count]) {
+        ApplyEntity *entity = [self.dataSource objectAtIndex:indexPath.row];
+        if (entity.sent) {
+            [self.dataSource removeObject:entity];
+            [[InvitationManager sharedInstance] removeInvitation:entity loginUser:[self loginUsername]];
+            [self.tableView reloadData];
+        }
+    }
 }
 
 #pragma mark - Table view delegate
@@ -181,9 +205,12 @@ static ApplyViewController *controller = nil;
 {
     
     if (indexPath.row < [self.dataSource count]) {
+        ApplyEntity *entity = [self.dataSource objectAtIndex:indexPath.row];
+        if (entity.sent) {
+            return;
+        }
         [self showHudInView:self.view hint:NSLocalizedString(@"sendingApply", @"sending apply...")];
         
-        ApplyEntity *entity = [self.dataSource objectAtIndex:indexPath.row];
         ApplyStyle applyStyle = [entity.style intValue];
         
         
@@ -204,10 +231,11 @@ static ApplyViewController *controller = nil;
                 if (!error) {
                     if (applyStyle == ApplyStyleFriend) {
                         NSString *plainId = [entity.applicantUsername stringByReplacingOccurrencesOfString:@"-aixin" withString:@""];
-                        ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:plainId]];
-                        if (peopleModel.phone.length > 0) {
-                            [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/userfriendship/add",mainUrl_Base] Param:@{@"phone":peopleModel.phone} Result:^(id _Nullable responseObject, NSError * _Nonnull error) {
+                        if (plainId.length > 0) {
+                            [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/userfriendship/addById",mainUrl_Base] Param:@{@"friendId":plainId} Result:^(id _Nullable responseObject, NSError * _Nonnull error) {
+                                [[NSNotificationCenter defaultCenter] postNotificationName:@"userInfo" object:nil];
                             } FailureBlock:^(NSError * _Nonnull error) {
+                                [[NSNotificationCenter defaultCenter] postNotificationName:@"userInfo" object:nil];
                             }];
                         }
                     }
@@ -227,10 +255,13 @@ static ApplyViewController *controller = nil;
 - (void)applyCellRefuseFriendAtIndexPath:(NSIndexPath *)indexPath
 {
     if (indexPath.row < [self.dataSource count]) {
-        [self showHudInView:self.view hint:NSLocalizedString(@"sendingApply", @"sending apply...")];
         ApplyEntity *entity = [self.dataSource objectAtIndex:indexPath.row];
+        if (entity.sent) {
+            return;
+        }
+        [self showHudInView:self.view hint:NSLocalizedString(@"sendingApply", @"sending apply...")];
         ApplyStyle applyStyle = [entity.style intValue];
-        EMError *error;
+        EMError *error = nil;
         
         if (applyStyle == ApplyStyleGroupInvitation) {
             error = [[EMClient sharedClient].groupManager declineInvitationFromGroup:entity.groupId inviter:entity.applicantUsername reason:nil];
@@ -240,7 +271,7 @@ static ApplyViewController *controller = nil;
             error = [[EMClient sharedClient].groupManager declineJoinApplication:entity.groupId applicant:entity.applicantUsername reason:nil];
         }
         else if(applyStyle == ApplyStyleFriend){
-            [[EMClient sharedClient].contactManager declineInvitationForUsername:entity.applicantUsername];
+            error = [[EMClient sharedClient].contactManager declineInvitationForUsername:entity.applicantUsername];
         }
         
         [self hideHud];
@@ -271,11 +302,12 @@ static ApplyViewController *controller = nil;
         NSString *applyUsername = [dictionary objectForKey:@"username"];
         ApplyStyle style = [[dictionary objectForKey:@"applyStyle"] intValue];
         
+        BOOL newSent = [[dictionary objectForKey:@"sent"] boolValue];
         if (applyUsername && applyUsername.length > 0) {
             for (int i = ((int)[_dataSource count] - 1); i >= 0; i--) {
                 ApplyEntity *oldEntity = [_dataSource objectAtIndex:i];
                 ApplyStyle oldStyle = [oldEntity.style intValue];
-                if (oldStyle == style && [applyUsername isEqualToString:oldEntity.applicantUsername]) {
+                if (oldStyle == style && [applyUsername isEqualToString:oldEntity.applicantUsername] && oldEntity.sent == newSent) {
                     if(style != ApplyStyleFriend)
                     {
                         NSString *newGroupid = [dictionary objectForKey:@"groupname"];
@@ -285,8 +317,10 @@ static ApplyViewController *controller = nil;
                     }
                     
                     oldEntity.reason = [dictionary objectForKey:@"applyMessage"];
+                    oldEntity.sent = newSent;
                     [_dataSource removeObject:oldEntity];
                     [_dataSource insertObject:oldEntity atIndex:0];
+                    [self.nickArray removeAllObjects];
                     for (ApplyEntity *entity in _dataSource) {
                         [self.nickArray addObject:entity.applicantUsername];
                     }
@@ -299,6 +333,7 @@ static ApplyViewController *controller = nil;
             newEntity.applicantUsername = [dictionary objectForKey:@"username"];
             newEntity.style = [dictionary objectForKey:@"applyStyle"];
             newEntity.reason = [dictionary objectForKey:@"applyMessage"];
+            newEntity.sent = newSent;
             
             NSString *loginName = [[EMClient sharedClient] currentUsername];
             newEntity.receiverUsername = loginName;
@@ -313,6 +348,7 @@ static ApplyViewController *controller = nil;
             [[InvitationManager sharedInstance] addInvitation:newEntity loginUser:loginUsername];
             
             [_dataSource insertObject:newEntity atIndex:0];
+            [self.nickArray removeAllObjects];
             for (ApplyEntity *entity in _dataSource) {
                 [self.nickArray addObject:entity.applicantUsername];
             }
@@ -354,7 +390,7 @@ static ApplyViewController *controller = nil;
         if (i == 0) {
             ids = self.nickArray[0];
         }else{
-            ids = [NSString stringWithFormat:@"%@%@",ids,self.nickArray[i]];
+            ids = [NSString stringWithFormat:@"%@,%@",ids,self.nickArray[i]];
         }
     }
     
@@ -376,6 +412,27 @@ static ApplyViewController *controller = nil;
     
 }
 
+
+- (void)removeSentApplyForUsername:(NSString *)username
+{
+    if (username.length == 0) {
+        return;
+    }
+    NSMutableArray *toRemove = [NSMutableArray array];
+    for (ApplyEntity *entity in self.dataSource) {
+        if (entity.sent && [entity.applicantUsername isEqualToString:username]) {
+            [toRemove addObject:entity];
+        }
+    }
+    if (toRemove.count == 0) {
+        return;
+    }
+    for (ApplyEntity *entity in toRemove) {
+        [self.dataSource removeObject:entity];
+        [[InvitationManager sharedInstance] removeInvitation:entity loginUser:[self loginUsername]];
+    }
+    [self.tableView reloadData];
+}
 
 - (void)clear
 {

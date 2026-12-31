@@ -9,6 +9,7 @@
 #import "MJRefresh.h"
 #import "AddFriendViewController.h"
 #import "ApplyViewController.h"
+#import "InvitationManager.h"
 #import "ServiceViewController.h"
 #import "RealtimeSearchUtil.h"
 #import "ChatViewController.h"
@@ -175,13 +176,9 @@
             }
             WS(weakSelf)
             [MyAPI AppgetNickNamesWithNames:ids WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
-                NSDictionary *dic = (NSDictionary *)json;
-                NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-                NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
-                NSLog(@"---------%@",dic);
-                
-                if ([result isEqualToString:@"0"]){
-                    NSArray <ZCZPeopleHXModel *> *peopleMsgArr = [ZCZPeopleHXModel mj_objectArrayWithKeyValuesArray:[dic objectForKey:obj_Paramter]];
+                DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+                if (retmodel.retSuccess) {
+                    NSArray <ZCZPeopleHXModel *> *peopleMsgArr = [ZCZPeopleHXModel mj_objectArrayWithKeyValuesArray:retmodel.retData];
                     [peopleMsgArr enumerateObjectsUsingBlock:^(ZCZPeopleHXModel * _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
                         ZCZPeopleHXModel *model = [ZCZPeopleHXModel mj_objectWithKeyValues:obj];
                         [MyTool savePeopleMsg:model AndHomeId:model.userid];
@@ -192,10 +189,9 @@
                         }
                     }];
                     [weakSelf.tableView reloadData];
-                    [weakSelf _sortDataArray:self.contactsSource];
+                    [weakSelf _sortDataArray:weakSelf.contactsSource];
                 }else{
-                    
-                    [MBProgressHUD showError:message];
+                    [MBProgressHUD showError:retmodel.retMsg];
                 }
             } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
                 
@@ -698,7 +694,12 @@
 
 - (void)reloadApplyView
 {
-    NSInteger count = [[[ApplyViewController shareController] dataSource] count];
+    NSInteger count = 0;
+    for (ApplyEntity *entity in [[ApplyViewController shareController] dataSource]) {
+        if (!entity.sent) {
+            count++;
+        }
+    }
     self.unapplyCount = count;
     [self.tableView reloadData];
 }

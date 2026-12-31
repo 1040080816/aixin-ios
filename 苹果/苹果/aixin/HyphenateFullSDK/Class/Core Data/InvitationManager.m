@@ -53,14 +53,19 @@ static InvitationManager *sharedInstance = nil;
     NSArray *ary = [NSKeyedUnarchiver unarchiveObjectWithData:defalutData];
     NSMutableArray *appleys = [[NSMutableArray alloc] initWithArray:ary];
     ApplyEntity *needDelete;
+    NSString *targetGroup = applyEntity.groupId ?: @"";
     for (ApplyEntity *entity in appleys) {
-        if ([entity.groupId isEqualToString:applyEntity.groupId] &&
+        NSString *entityGroup = entity.groupId ?: @"";
+        if ([entityGroup isEqualToString:targetGroup] &&
+            [entity.applicantUsername isEqualToString:applyEntity.applicantUsername] &&
             [entity.receiverUsername isEqualToString:applyEntity.receiverUsername]) {
             needDelete = entity;
             break;
         }
     }
-    [appleys removeObject:needDelete];
+    if (needDelete) {
+        [appleys removeObject:needDelete];
+    }
     NSData *data = [NSKeyedArchiver archivedDataWithRootObject:appleys];
     [_defaults setObject:data forKey:username];
 }
@@ -89,6 +94,7 @@ static InvitationManager *sharedInstance = nil;
     [aCoder encodeObject:_style forKey:@"style"];
     [aCoder encodeObject:_groupId forKey:@"groupId"];
     [aCoder encodeObject:_groupSubject forKey:@"subject"];
+    [aCoder encodeBool:_sent forKey:@"sent"];
 }
 
 -(id)initWithCoder:(NSCoder *)aDecoder{
@@ -101,6 +107,7 @@ static InvitationManager *sharedInstance = nil;
         _style = [aDecoder decodeObjectForKey:@"style"];
         _groupId = [aDecoder decodeObjectForKey:@"groupId"];
         _groupSubject = [aDecoder decodeObjectForKey:@"subject"];
+        _sent = [aDecoder decodeBoolForKey:@"sent"];
         
     }
     
