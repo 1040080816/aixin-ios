@@ -93,7 +93,7 @@ typedef void(^FAILURE_BLOCK)(NSError * _Nonnull error);
 #pragma mark - 获取fir中下载链接
 +(NSURLSessionDataTask *)AppFirGetlatestVersionWithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
 //登录
-+(void)AppLoginWithUsername :(NSString *)username WithPassword:(NSString *)password WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
++(void)AppLoginWithUsername :(NSString *)username WithPassword:(NSString *)password WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE;
 +(void)AppRegisterAccountWithAccount:(NSString *)account WithPassword:(NSString *)password WithCaptcha:(NSString *)captcha WithRandom:(NSString *)random WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
 //修改昵称
 +(void)AppChangeNickName:(NSString*)nickName WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE;
