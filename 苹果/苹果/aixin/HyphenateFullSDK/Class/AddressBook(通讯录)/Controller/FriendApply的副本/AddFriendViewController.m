@@ -453,7 +453,14 @@
             NSString *messageStr = @"";
             NSString *username = [[EMClient sharedClient] currentUsername];
             ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:username]];
+            if (peopleModel.nickname.length == 0) {
+                NSString *plainId = [username stringByReplacingOccurrencesOfString:@"-aixin" withString:@""];
+                peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:plainId]];
+            }
             username = peopleModel.nickname;
+            if (username.length == 0) {
+                username = [[MyTool getLastLoginUserName] length] > 0 ? [MyTool getLastLoginUserName] : @"我";
+            }
             if (messageTextField.text.length > 0) {
                 messageStr = [NSString stringWithFormat:@"%@", messageTextField.text];
             }

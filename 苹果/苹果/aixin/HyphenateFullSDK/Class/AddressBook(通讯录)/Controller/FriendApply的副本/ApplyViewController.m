@@ -136,8 +136,12 @@ static ApplyViewController *controller = nil;
                 cell.headerImageView.image = [UIImage imageNamed:@"groupPrivateHeader"];
             }
             else if(applyStyle == ApplyStyleFriend){
-              ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:entity.applicantUsername]];
-
+              NSString *lookupId = entity.applicantUsername;
+              ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:lookupId]];
+              if (peopleModel.nickname.length == 0) {
+                  NSString *plainId = [lookupId stringByReplacingOccurrencesOfString:@"-aixin" withString:@""];
+                  peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:plainId]];
+              }
               cell.titleLabel.text = peopleModel.nickname;
 
             [cell.headerImageView sd_setImageWithURL:[NSURL URLWithString:main_ImageURLWithDetail(peopleModel.avatarUrl)] placeholderImage:[UIImage imageNamed:@"defaoutUser"]];

@@ -152,6 +152,11 @@
         
         NSString *messageStr = @"";
         NSString *username = [[EMClient sharedClient] currentUsername];
+        NSString *plainId = [username stringByReplacingOccurrencesOfString:@"-aixin" withString:@""];
+        ZCZPeopleHXModel *selfModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:plainId]];
+        if (selfModel.nickname.length > 0) {
+            username = selfModel.nickname;
+        }
         if (messageTextField.text.length > 0) {
             messageStr = [NSString stringWithFormat:@"%@：%@", username, messageTextField.text];
         }
