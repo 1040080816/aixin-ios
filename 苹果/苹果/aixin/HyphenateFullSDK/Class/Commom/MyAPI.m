@@ -66,6 +66,16 @@
 
 
 //登录
++(void)AppRegisterAccountWithAccount:(NSString *)account WithPassword:(NSString *)password WithCaptcha:(NSString *)captcha WithRandom:(NSString *)random WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE{
+    NSMutableDictionary *params = [NSMutableDictionary dictionary];
+    if (account) { [params setObject:account forKey:@"account"]; }
+    if (password) { [params setObject:password forKey:@"password"]; }
+    if (captcha) { [params setObject:captcha forKey:@"captcha"]; }
+    if (random) { [params setObject:random forKey:@"random"]; }
+    [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/user/registerAccount",mainUrl_Base] Param:params Result:SUCCESS FailureBlock:^(NSError * _Nonnull error) {
+        if (FAILURE) { FAILURE(nil, error); }
+    }];
+}
 +(void)AppLoginWithUsername :(NSString *)username WithPassword:(NSString *)password WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE{
     NSMutableDictionary *params = [[NSMutableDictionary alloc]initWithObjectsAndKeys:username,@"phone",password,@"pwd",nil];
     NSLog(@"%@",params);
@@ -100,7 +110,7 @@
 //    NSLog(@"%@",params);
     return  [MyBaseAPI POST:[NSString stringWithFormat:@"%@/user/uploadAvatar",mainUrl_Base] parameters:[NSDictionary dictionary] timeoutInterval:30 CachePolicy:NSURLRequestReloadIgnoringCacheData constructingBodyWithBlock:^(id<AFMultipartFormData>  _Nonnull formData) {
         if (user_headimgurl.length >0) {
-            [formData appendPartWithFileData:user_headimgurl name:@"fileName" fileName:@"user_headimgurl.png" mimeType:@"image/png"];
+            [formData appendPartWithFileData:user_headimgurl name:@"file" fileName:@"user_headimgurl.png" mimeType:@"image/png"];
         
         }
     } success:SUCCESS failure:FAILURE];
