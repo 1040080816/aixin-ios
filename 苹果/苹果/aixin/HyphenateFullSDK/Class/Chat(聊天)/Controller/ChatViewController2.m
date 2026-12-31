@@ -1658,15 +1658,15 @@
 }
 #pragma mark - 点击发不带惩罚红包
 -(void)moreViewHongBaoNoPushAction:(EaseChatBarMoreView *)moreView{
-    [self.chatToolbar endEditing:YES];
-    NoPushQunViewController *vc = [NoPushQunViewController new];
-    vc.roomId = self.homeListModel.huanxinGroupId;
-    vc.roomType = self.homeListModel.type;
-    WS(weakSelf)
-    vc.noPushQunViewControllerBlock_reloadData = ^{
-        [weakSelf performSelector:@selector(raloadUserModel) withObject:nil afterDelay:1.0];
-    };
-    [self.navigationController pushViewController:vc animated:YES];
+//    NoPushQunViewController *vc = [NoPushQunViewController new];
+//    vc.roomId  =self.homeListModel.huanxinGroupId;
+//    vc.roomType = self.homeListModel.type;
+//    WS(weakSelf)
+//    vc.noPushQunViewControllerBlock_reloadData = ^{
+//        [weakSelf performSelector:@selector(raloadUserModel) withObject:nil afterDelay:1.0];
+//    };
+    [[NSNotificationCenter defaultCenter] postNotificationName:@"TiaoZhuan" object:nil];
+    [self.navigationController popViewControllerAnimated:NO];
 }
 
 //踩雷红包

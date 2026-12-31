@@ -578,14 +578,49 @@
     
      __weak typeof(self) weakSelf = self;
     dispatch_async(dispatch_get_main_queue(), ^{
-        [weakSelf refreshScrollView];
-        if (weakSelf.isLoadData) {
-             [weakSelf scrollViewData];
-        }
-        
+        [weakSelf loadMemberProfiles];
         [weakSelf hideHud];
     });
      self.navigationItem.title = [NSString stringWithFormat:@"%@(%d)",self.titleName,(int)([self currentOccupantsCount])];
+}
+
+- (void)loadMemberProfiles
+{
+    if (self.dataSource.count == 0) {
+        [self refreshScrollView];
+        if (self.isLoadData) {
+            [self scrollViewData];
+        }
+        return;
+    }
+    NSArray *usernames = [self.dataSource copy];
+    NSString *idsJson = [MyTool arrayToJson:usernames];
+    __weak typeof(self) weakSelf = self;
+    [MyAPI AppgetNickNamesWithNames:idsJson WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        if (retmodel.retSuccess) {
+            NSArray *arr = [retmodel.retData isKindOfClass:[NSArray class]] ? retmodel.retData : @[];
+            for (NSDictionary *item in arr) {
+                ZCZPeopleHXModel *model = [ZCZPeopleHXModel mj_objectWithKeyValues:item];
+                if (model.userid.length > 0) {
+                    [MyTool savePeopleMsg:model AndHomeId:model.userid];
+                }
+            }
+        }
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [weakSelf refreshScrollView];
+            if (weakSelf.isLoadData) {
+                [weakSelf scrollViewData];
+            }
+        });
+    } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [weakSelf refreshScrollView];
+            if (weakSelf.isLoadData) {
+                [weakSelf scrollViewData];
+            }
+        });
+    }];
 }
 - (void)didReceiveMemoryWarning {
     [super didReceiveMemoryWarning];
@@ -687,7 +722,7 @@
                 ContactView *contactView = [[ContactView alloc] initWithFrame:CGRectMake(j * self.kContactSize, i * self.kContactSize, self.kContactSize, self.kContactSize)];
                 contactView.tag =  i * self.kColOfRow + j;
                 contactView.index = i * self.kColOfRow + j;
-                ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:usernameId]];
+                ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:[usernameId stringByReplacingOccurrencesOfString:@"-aixin" withString:@""]]];
              
                 contactView.label1.text = peopleModel.nickname;
                 if ([usernameId isEqualToString:@"admin"]) {
@@ -735,7 +770,7 @@
             NSString *username = [self.dataSource objectAtIndex:index];
             
             
-            ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:username]];
+            ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:[username stringByReplacingOccurrencesOfString:@"-aixin" withString:@""]]];
             [view1.imageView sd_setImageWithURL:[NSURL URLWithString:main_ImageURLWithDetail(peopleModel.avatarUrl)] placeholderImage:[UIImage imageNamed:@"defaoutUser"]];
             view1.label1.text = peopleModel.nickname;
             if ([peopleModel.userid isEqualToString:self.peopleModel.userid]) {

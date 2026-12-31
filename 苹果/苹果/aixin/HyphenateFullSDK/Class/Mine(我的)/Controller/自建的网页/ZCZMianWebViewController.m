@@ -69,7 +69,7 @@
         NSURLRequest *newRequest = [request copy];
         [self.webView loadRequest:newRequest];
     }else{
-        NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:[NSString stringWithFormat:@"%@/share/share.html?url=%@%@",URLIconString,dAppManager.commonModel.shareUrl,dAppManager.currentUser.inviteCode]]];
+        NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:[NSString stringWithFormat:@"%@/share/share.html?url=%@%@",mainUrl_Base,dAppManager.commonModel.shareUrl,dAppManager.currentUser.inviteCode]]];
         
         [request setValue:dAppManager.currentUser.token forHTTPHeaderField:@"token"];
         [request setValue:@"ios" forHTTPHeaderField:@"clienttype"];

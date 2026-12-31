@@ -56,11 +56,11 @@
 @property (nonatomic,strong) NSString *userName;
 @property (nonatomic,strong) NSString *welfareType;
 
-//@property (nonatomic,strong) NSString *moneyMax;
-//@property (nonatomic,strong) NSString *moneyMin;
+@property (nonatomic,strong) NSString *moneyMax;
+@property (nonatomic,strong) NSString *moneyMin;
 /**0屏蔽 1接收*/
 //@property (nonatomic,strong) NSString *msgStatus;
-//@property (nonatomic,strong) NSString *punishType;
+@property (nonatomic,strong) NSString *punishType;
 //@property (nonatomic,strong) NSString *status;
 //@property (nonatomic,strong) NSString *welfareType;
 /**已经改变的参数*/

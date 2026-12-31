@@ -286,55 +286,13 @@
             [_scrollview addSubview:hongbaoButton];
             UILabel *label1 = [[UILabel alloc]initWithFrame:CGRectMake((btnCount%4)*(insets+CHAT_BUTTON_SIZE) + insets*0.5, (btnCount/4)*(CHAT_BUTTON_SIZE+40)+10+CHAT_BUTTON_SIZE, CHAT_BUTTON_SIZE+insets , 30)];
             label1.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
-            label1.text = @"踩雷红包";
+            label1.text = @"发红包";
             label1.textAlignment = NSTextAlignmentCenter;
             label1.font = [UIFont systemFontOfSize:13];
             [_scrollview addSubview:label1];
             btnCount++;
         }
-
-        // 带惩罚红包
-        UIButton *punishBtn = [UIButton buttonWithType:UIButtonTypeCustom];
-        [punishBtn setFrame:CGRectMake((btnCount%4)*(insets+CHAT_BUTTON_SIZE) + insets, (btnCount/4)*(CHAT_BUTTON_SIZE+40)+10, CHAT_BUTTON_SIZE, CHAT_BUTTON_SIZE)];
-        [punishBtn addTarget:self action:@selector(hongbaoAction1) forControlEvents:UIControlEventTouchUpInside];
-        punishBtn.layer.borderWidth = 0.5;
-        punishBtn.layer.borderColor = DH_UIColorFromRGB(0xcccccc).CGColor;
-        punishBtn.layer.masksToBounds = YES;
-        punishBtn.layer.cornerRadius = 8;
-        [punishBtn setTitle:@"带惩罚" forState:0];
-        [punishBtn setTitleColor:DH_UIColorFromRGB(0x6e7377) forState:0];
-        punishBtn.titleLabel.font = [UIFont boldSystemFontOfSize:18];
-        punishBtn.backgroundColor = [UIColor whiteColor];
-        [_scrollview addSubview:punishBtn];
-        UILabel *punishLab = [[UILabel alloc]initWithFrame:CGRectMake((btnCount%4)*(insets+CHAT_BUTTON_SIZE) + insets*0.5, (btnCount/4)*(CHAT_BUTTON_SIZE+40)+10+CHAT_BUTTON_SIZE, CHAT_BUTTON_SIZE+insets, 30)];
-        punishLab.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
-        punishLab.text = @"带惩罚红包";
-        punishLab.textAlignment = NSTextAlignmentCenter;
-        punishLab.font = [UIFont systemFontOfSize:13];
-        [_scrollview addSubview:punishLab];
-        btnCount++;
-
-        // 不带惩罚红包
-        UIButton *noPushBtn = [UIButton buttonWithType:UIButtonTypeCustom];
-        [noPushBtn setFrame:CGRectMake((btnCount%4)*(insets+CHAT_BUTTON_SIZE) + insets, (btnCount/4)*(CHAT_BUTTON_SIZE+40)+10, CHAT_BUTTON_SIZE, CHAT_BUTTON_SIZE)];
-        [noPushBtn addTarget:self action:@selector(hongbaoAction) forControlEvents:UIControlEventTouchUpInside];
-        noPushBtn.layer.borderWidth = 0.5;
-        noPushBtn.layer.borderColor = DH_UIColorFromRGB(0xcccccc).CGColor;
-        noPushBtn.layer.masksToBounds = YES;
-        noPushBtn.layer.cornerRadius = 8;
-        [noPushBtn setTitle:@"不带惩罚" forState:0];
-        [noPushBtn setTitleColor:DH_UIColorFromRGB(0x6e7377) forState:0];
-        noPushBtn.titleLabel.font = [UIFont boldSystemFontOfSize:18];
-        noPushBtn.backgroundColor = [UIColor whiteColor];
-        [_scrollview addSubview:noPushBtn];
-        UILabel *noPushLab = [[UILabel alloc]initWithFrame:CGRectMake((btnCount%4)*(insets+CHAT_BUTTON_SIZE) + insets*0.5, (btnCount/4)*(CHAT_BUTTON_SIZE+40)+10+CHAT_BUTTON_SIZE, CHAT_BUTTON_SIZE+insets, 30)];
-        noPushLab.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
-        noPushLab.text = @"不带惩罚红包";
-        noPushLab.textAlignment = NSTextAlignmentCenter;
-        noPushLab.font = [UIFont systemFontOfSize:13];
-        [_scrollview addSubview:noPushLab];
-        btnCount++;
-
+        
         UIButton * chongzhiBtn =[UIButton buttonWithType:UIButtonTypeCustom];
         [chongzhiBtn setFrame:CGRectMake((btnCount%4)*(insets+CHAT_BUTTON_SIZE) + insets, (btnCount/4)*(CHAT_BUTTON_SIZE+40)+10, CHAT_BUTTON_SIZE , CHAT_BUTTON_SIZE)];
         [chongzhiBtn addTarget:self action:@selector(chongzhiAction:) forControlEvents:UIControlEventTouchUpInside];
