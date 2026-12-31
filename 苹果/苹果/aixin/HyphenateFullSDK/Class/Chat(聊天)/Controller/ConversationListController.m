@@ -120,20 +120,15 @@
                 }
             }
             [MyAPI AppgetNickNamesWithNames:ids WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
-                NSDictionary *dic = (NSDictionary *)json;
-                NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-                NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
-                NSLog(@"---------%@",dic);
-                
-                if ([result isEqualToString:@"0"]){
-                    NSArray <ZCZPeopleHXModel *> *peopleMsgArr = [ZCZPeopleHXModel mj_objectArrayWithKeyValuesArray:[dic objectForKey:obj_Paramter]];
+                DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+                if (retmodel.retSuccess) {
+                    NSArray <ZCZPeopleHXModel *> *peopleMsgArr = [ZCZPeopleHXModel mj_objectArrayWithKeyValuesArray:retmodel.retData];
                     [peopleMsgArr enumerateObjectsUsingBlock:^(ZCZPeopleHXModel * _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
                         ZCZPeopleHXModel *model = [ZCZPeopleHXModel mj_objectWithKeyValues:obj];
                         [MyTool savePeopleMsg:model AndHomeId:model.userid];
                     }];
                 }else{
-                    
-                    [MBProgressHUD showError:message];
+                    [MBProgressHUD showError:retmodel.retMsg];
                 }
             } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
                 

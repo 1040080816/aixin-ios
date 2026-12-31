@@ -52,7 +52,7 @@ static InvitationManager *sharedInstance = nil;
     NSData *defalutData = [_defaults objectForKey:username];
     NSArray *ary = [NSKeyedUnarchiver unarchiveObjectWithData:defalutData];
     NSMutableArray *appleys = [[NSMutableArray alloc] initWithArray:ary];
-    ApplyEntity *needDelete;
+    ApplyEntity *needDelete = nil;
     NSString *targetGroup = applyEntity.groupId ?: @"";
     for (ApplyEntity *entity in appleys) {
         NSString *entityGroup = entity.groupId ?: @"";
