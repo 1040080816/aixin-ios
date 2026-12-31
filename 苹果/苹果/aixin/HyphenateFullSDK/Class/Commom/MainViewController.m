@@ -406,6 +406,11 @@ static NSString *kGroupName = @"GroupName";
 }
 
 #pragma mark - 透传消息传来了
+- (void)messagesDidReceive:(NSArray *)aMessages
+{
+    [self didReceiveMessages:aMessages];
+}
+
 - (void)didReceiveMessages:(NSArray *)aMessages{
     
     //唯一的透传，刷新申请代理的刷新

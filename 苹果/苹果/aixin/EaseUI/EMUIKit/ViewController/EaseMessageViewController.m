@@ -2902,6 +2902,11 @@
 
 #pragma mark - EMChatManagerDelegate
 
+- (void)messagesDidReceive:(NSArray *)aMessages
+{
+    [self didReceiveMessages:aMessages];
+}
+
 - (void)didReceiveMessages:(NSArray *)aMessages
 {
     int i = 1;
