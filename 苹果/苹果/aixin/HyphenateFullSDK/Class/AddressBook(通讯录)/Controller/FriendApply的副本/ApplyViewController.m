@@ -202,6 +202,15 @@ static ApplyViewController *controller = nil;
             dispatch_async(dispatch_get_main_queue(), ^{
                 [self hideHud];
                 if (!error) {
+                    if (applyStyle == ApplyStyleFriend) {
+                        NSString *plainId = [entity.applicantUsername stringByReplacingOccurrencesOfString:@"-aixin" withString:@""];
+                        ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:plainId]];
+                        if (peopleModel.phone.length > 0) {
+                            [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/userfriendship/add",mainUrl_Base] Param:@{@"phone":peopleModel.phone} Result:^(id _Nullable responseObject, NSError * _Nonnull error) {
+                            } FailureBlock:^(NSError * _Nonnull error) {
+                            }];
+                        }
+                    }
                     [self.dataSource removeObject:entity];
                     NSString *loginUsername = [[EMClient sharedClient] currentUsername];
                     [[InvitationManager sharedInstance] removeInvitation:entity loginUser:loginUsername];
