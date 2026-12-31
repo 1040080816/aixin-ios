@@ -91,6 +91,7 @@
 @property (nonatomic, retain)AVAudioPlayer *player;
 @property (nonatomic) NSMutableDictionary *emotionDic;
 @property (nonatomic, copy) EaseSelectAtTargetCallback selectedCallback;
+@property (nonatomic, copy) NSString *psdType;
 @property (nonatomic,strong)UIView *gragView;
 @property (nonatomic,strong)UIView *redPackageView;
 @property (strong, nonatomic) id<IMessageModel> model;
@@ -1648,11 +1649,11 @@
 #pragma mark -  点击发带惩罚红包
 -(void)moreViewHongBaoAction:(EaseChatBarMoreView *)moreView{
     [self.chatToolbar endEditing:YES];
-    if (self.chatBarMoreView.caileiArray.count == 0) {
-        [MBProgressHUD showError:@"当前房间未配置红包"];
-        return;
+    if ([self.homeListModel.type isEqualToString:homeType_DZ]) {
+        [self showPsdView:homeName_DZ];
+    } else {
+        [self showInputView];
     }
-    [self hongbaoCLAction:self.chatBarMoreView withIdx:0];
 }
 #pragma mark - 点击发不带惩罚红包
 -(void)moreViewHongBaoNoPushAction:(EaseChatBarMoreView *)moreView{
@@ -1774,7 +1775,18 @@
 #pragma mark - 一展示密码输入页面
 -(void)showPsdView:(NSString *)type{
     //type(1:接龙红包 2:踩雷红包)
-   [self sendRedAction:@"" andType:type];
+    self.psdType = type;
+    UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"请输入支付密码" message:nil delegate:self cancelButtonTitle:@"取消" otherButtonTitles:@"确定", nil];
+    alert.alertViewStyle = UIAlertViewStyleSecureTextInput;
+    alert.tag = 9001;
+    [alert show];
+}
+
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
+    if (alertView.tag == 9001 && buttonIndex != alertView.cancelButtonIndex) {
+        NSString *pwd = [alertView textFieldAtIndex:0].text;
+        [self sendRedAction:pwd andType:self.psdType ?: homeName_CL];
+    }
 }
 
 #pragma mark - 保存用户数据

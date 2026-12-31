@@ -96,7 +96,7 @@
     self.navigationItem.title = @"请选择房卡";
     UIButton *addButton = [[UIButton alloc] initWithFrame:CGRectMake(0, 0, 100, 25)];
     [addButton setTitle:@"购买房卡"  forState:UIControlStateNormal];
-//    [addButton addTarget:self action:@selector(addFriendAction) forControlEvents:UIControlEventTouchUpInside];
+    [addButton addTarget:self action:@selector(addFriendAction) forControlEvents:UIControlEventTouchUpInside];
     UIBarButtonItem *addFriendItem = [[UIBarButtonItem alloc] initWithCustomView:addButton];
     self.navigationItem.rightBarButtonItems = @[addFriendItem];
     self.tableView.delegate = self;
@@ -109,9 +109,53 @@
 }
 //购买点击事件
 -(void)addFriendAction{
-//    CreateRoomViewController *vc = [[CreateRoomViewController alloc]init];
-//    vc.gold = self.gold;
-//    [self.navigationController pushViewController:vc animated:YES];
+    [self showHudInView:self.view hint:@"正在加载房卡"];
+    [MyAPI AppGetRoomCardWithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+        [self hideHud];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        if (retmodel.retSuccess) {
+            NSArray *cards = [retmodel.retData isKindOfClass:[NSArray class]] ? retmodel.retData : @[];
+            if (cards.count == 0) {
+                [MBProgressHUD showError:@"暂无可购买房卡"];
+                return;
+            }
+            NSMutableArray *titles = [NSMutableArray array];
+            for (NSDictionary *card in cards) {
+                [titles addObject:[NSString stringWithFormat:@"%@（%@天）￥%@", card[@"name"] ?: @"房卡", card[@"days"] ?: @"0", card[@"price"] ?: @"0"]];
+            }
+            UIAlertController *sheet = [UIAlertController alertControllerWithTitle:@"购买房卡" message:nil preferredStyle:UIAlertControllerStyleActionSheet];
+            for (int i = 0; i < cards.count; i++) {
+                NSDictionary *card = cards[i];
+                [sheet addAction:[UIAlertAction actionWithTitle:titles[i] style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+                    [self buyCardWithId:[NSString stringWithFormat:@"%@", card[@"id"]]];
+                }]];
+            }
+            [sheet addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
+            [self presentViewController:sheet animated:YES completion:nil];
+        } else {
+            [MBProgressHUD showError:retmodel.retMsg];
+        }
+    } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
+        [self hideHud];
+        [MBProgressHUD showError:@"加载失败"];
+    }];
+}
+
+-(void)buyCardWithId:(NSString *)cardId{
+    [self showHudInView:self.view hint:@"购买中"];
+    [MyAPI AppBuyCardWithCardId:cardId WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+        [self hideHud];
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+        if (retmodel.retSuccess) {
+            [MBProgressHUD showSuccess:@"购买成功"];
+            [self loaData];
+        } else {
+            [MBProgressHUD showError:retmodel.retMsg];
+        }
+    } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
+        [self hideHud];
+        [MBProgressHUD showError:@"购买失败"];
+    }];
 }
 - (void)didReceiveMemoryWarning {
     [super didReceiveMemoryWarning];
