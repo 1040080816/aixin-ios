@@ -665,6 +665,7 @@
          [weakself.tableView.mj_footer endRefreshing];
         NSDictionary *dic = (NSDictionary *)json;
         NSLog(@"%@",dic);
+        DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
         NSMutableArray <ZCZHomeListModel *>* dataArr = [ZCZHomeListModel mj_keyValuesArrayWithObjectArray:retmodel.retData];
         
         if (_pageNum == 1) {
