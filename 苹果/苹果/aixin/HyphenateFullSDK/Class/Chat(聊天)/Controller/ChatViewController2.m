@@ -37,6 +37,7 @@
 #import "CWFaBaoDuoVC.h"
 #import "ChatDetailViewController.h"
 #import "ChatViewController.h"
+#import "DHZJJLVC.h"
 
 @interface CWPlatformNoticeDetailVC : UIViewController
 @property (nonatomic, copy) NSString *noticeTitle;
@@ -1708,6 +1709,13 @@
         };
         [self.navigationController pushViewController:duobao animated:YES];
     }
+}
+
+//账单
+- (void)moreViewZDAction:(EaseChatBarMoreView *)moreView{
+    [self.chatToolbar endEditing:YES];
+    DHZJJLVC *vc = [DHZJJLVC new];
+    [self.navigationController pushViewController:vc animated:YES];
 }
 
 //提现
