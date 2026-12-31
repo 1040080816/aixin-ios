@@ -48,7 +48,7 @@
 @implementation InfoSetViewController
 -(UITableView *)tableView{
     if (nil == _tableView){
-         _arr1 = @[@"头像",@"昵称",@"手机号"];
+         _arr1 = @[@"头像",@"昵称",@"爱信号"];
         _tableView = [[UITableView alloc]initWithFrame:CGRectMake(0, 0, self.view.width, SCREEN_HEIGHT) style:UITableViewStylePlain];
         _tableView.backgroundColor = DH_UIColorFromRGB(0xF7F7F7);
         _tableView.tableHeaderView = [[UIView alloc]initWithFrame:CGRectMake(0, 0, SCREEN_WIDTH, CGFLOAT_MIN)];

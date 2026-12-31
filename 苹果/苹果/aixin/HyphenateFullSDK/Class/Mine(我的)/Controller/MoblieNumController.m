@@ -40,7 +40,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.title = @"更换手机号";
+    self.title = @"更换爱信号";
     
     [self configUI];
 }
@@ -53,7 +53,7 @@
     self.view.backgroundColor = [UIColor colorWithRed:242.0/255 green:242.0/255 blue:242.0/255 alpha:1.0];
     UIColor *color = DefaoutBtnColor;
     UILabel *label1 = [[UILabel alloc]initWithFrame:CGRectMake(20, 20, self.view.width-40, 20)];
-    label1.text = @"更换后的信息不变，下次登录可以使用新的手机号登录";
+    label1.text = @"更换后的信息不变，下次登录可以使用新的爱信号登录";
     label1.font = [UIFont systemFontOfSize:14];
     label1.numberOfLines = 0;
     label1.lineBreakMode = NSLineBreakByWordWrapping;
@@ -65,7 +65,7 @@
     //设置圆角
     view1.layer.cornerRadius = 2.0;
     view1.clipsToBounds = YES;
-    self.phoneNumTF.placeholder = @"手机号";
+    self.phoneNumTF.placeholder = @"爱信号";
     [view1 addSubview:self.phoneNumTF];
     [self.view addSubview:view1];
     //验证按钮
