@@ -480,17 +480,27 @@
     [self presentViewController:nav animated:YES completion:nil];
 }
 
-- (void)cw_addRegisterButton {
-    UIButton *forgetBtn = nil;
-    for (UIView *v in self.view.subviews) {
-        if ([v isKindOfClass:[UIButton class]]) {
+- (UIButton *)cw_findVisibleButtonTitled:(NSString *)title inView:(UIView *)view {
+    if (view.hidden) {
+        return nil;
+    }
+    for (UIView *v in view.subviews) {
+        if ([v isKindOfClass:[UIButton class]] && !v.hidden) {
             UIButton *b = (UIButton *)v;
-            if ([[b titleForState:UIControlStateNormal] isEqualToString:@"找回密码"]) {
-                forgetBtn = b;
-                break;
+            if ([[b titleForState:UIControlStateNormal] isEqualToString:title]) {
+                return b;
             }
         }
+        UIButton *found = [self cw_findVisibleButtonTitled:title inView:v];
+        if (found) {
+            return found;
+        }
     }
+    return nil;
+}
+
+- (void)cw_addRegisterButton {
+    UIButton *forgetBtn = [self cw_findVisibleButtonTitled:@"找回密码" inView:self.view];
     if (forgetBtn == nil || forgetBtn.superview == nil) {
         return;
     }
