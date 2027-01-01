@@ -188,14 +188,9 @@
     }
 }
 -(void)reloadTFView{
-    NSLog(@"===%@",self.inputStr);
     for (int i = 0;i<6;i++) {
         UITextField * tf = [self.inputView viewWithTag:100+i];
-        if (self.inputStr.length <= i) {
-            tf.text = @"";
-        }else{
-            tf.text = [self.inputStr substringWithRange:NSMakeRange(i, 1)];
-        }
+        tf.text = @"";
     }
 }
 
