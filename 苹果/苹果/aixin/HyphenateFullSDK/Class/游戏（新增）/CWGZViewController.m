@@ -40,14 +40,41 @@
         make.edges.equalTo(self.view);
     }];
     
-    [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/groupPlay/pic",mainUrl_Base] Param:nil Result:^(id  _Nullable responseObject, NSError * _Nonnull error) {
+    [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/groupPlay/list",mainUrl_Base] Param:nil Result:^(id  _Nullable responseObject, NSError * _Nonnull error) {
         NSDictionary* dict=error;
         if ([dict[@"code"] integerValue]==200) {
+            NSArray *list = [dict[@"data"] isKindOfClass:[NSArray class]] ? dict[@"data"] : @[];
+            NSMutableString *body = [NSMutableString string];
+            for (NSDictionary *item in list) {
+                if (![item isKindOfClass:[NSDictionary class]]) {
+                    continue;
+                }
+                NSString *name = [NSString stringWithFormat:@"%@", item[@"name"] ?: @""];
+                NSString *img = [NSString stringWithFormat:@"%@", item[@"imgUrl"] ?: @""];
+                NSString *link = [NSString stringWithFormat:@"%@", item[@"linkUrl"] ?: @""];
+                if (img.length == 0 || [img isEqualToString:@"(null)"]) {
+                    continue;
+                }
+                if (name.length > 0 && ![name isEqualToString:@"(null)"]) {
+                    [body appendFormat:@"<h3>%@</h3>", name];
+                }
+                if (link.length > 0 && ![link isEqualToString:@"(null)"]) {
+                    [body appendFormat:@"<a href='%@'><img src='%@' /></a>", link, img];
+                } else {
+                    [body appendFormat:@"<img src='%@' />", img];
+                }
+            }
+            if (body.length == 0) {
+                [SVProgressHUD showInfoWithStatus:@"暂无玩法规则"];
+                return;
+            }
             NSString *htmls = [NSString stringWithFormat:@"<html> \n"
                                "<head> \n"
                                "<meta name=\"viewport\" content=\"initial-scale=1.0, maximum-scale=1.0, user-scalable=no\" /> \n"
                                "<style type=\"text/css\"> \n"
-                               "body {font-size:14px;}\n"
+                               "body {font-size:14px; margin:0; padding:0 10px;}\n"
+                               "h3 {font-size:16px; margin:14px 0 8px;}\n"
+                               "img {margin-bottom:12px;}\n"
                                "</style> \n"
                                "</head> \n"
                                "<body>"
@@ -58,8 +85,8 @@
                                " $img[p].style.width = '100%%';\n"
                                "$img[p].style.height ='auto'\n"
                                "}\n"
-                               "}</script><img src='%@'></body>"
-                               "</html>",dict[@"data"]];
+                               "}</script>%@</body>"
+                               "</html>", body];
             vb.scrollView.showsVerticalScrollIndicator = NO;
             vb.scrollView.showsHorizontalScrollIndicator = NO;
             [vb loadHTMLString:htmls baseURL:nil];
