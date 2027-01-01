@@ -20,6 +20,7 @@
 #import "CWTXLCell.h"
 #import "AdressBookVC.h"
 #import "SweepViewController.h"
+@import Contacts;
 
 @interface AddFriendViewController ()<UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate>
 
@@ -32,6 +33,11 @@
 @property (strong,nonatomic)ZCZPeopleHXModel *model;
 @property (nonatomic,assign)BOOL isCtr;
 
+@end
+
+@interface PhoneContactsViewController : BaseViewController <UITableViewDataSource, UITableViewDelegate>
+@property (nonatomic,strong) UITableView *tableView;
+@property (nonatomic,strong) NSArray *dataSource;
 @end
 
 @implementation AddFriendViewController
@@ -210,7 +216,7 @@
     if (ctrl.tag == 100) {
         [self.navigationController pushViewController:[SweepViewController new] animated:YES];
     }else{
-        [self.navigationController pushViewController:[AdressBookVC new] animated:YES];
+        [self.navigationController pushViewController:[PhoneContactsViewController new] animated:YES];
     }
 }
 
@@ -536,4 +542,138 @@
     [super viewWillDisappear:animated];
     [self.view endEditing:YES];
 }
+@end
+
+@implementation PhoneContactsViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    self.title = @"手机联系人";
+    self.view.backgroundColor = [UIColor whiteColor];
+    self.dataSource = @[];
+
+    self.tableView = [[UITableView alloc] initWithFrame:self.view.bounds style:UITableViewStylePlain];
+    self.tableView.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    self.tableView.delegate = self;
+    self.tableView.dataSource = self;
+    self.tableView.tableFooterView = [[UIView alloc] init];
+    [self.view addSubview:self.tableView];
+
+    [self requestContacts];
+}
+
+- (void)requestContacts {
+    CNContactStore *store = [[CNContactStore alloc] init];
+    __weak typeof(self) weakSelf = self;
+    [store requestAccessForEntityType:CNEntityTypeContacts completionHandler:^(BOOL granted, NSError * _Nullable error) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            if (!granted) {
+                UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"无法访问通讯录" message:@"请在系统设置中允许爱信访问通讯录" preferredStyle:UIAlertControllerStyleAlert];
+                [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
+                [weakSelf presentViewController:alert animated:YES completion:nil];
+                return;
+            }
+            [weakSelf loadContactsWithStore:store];
+        });
+    }];
+}
+
+- (void)loadContactsWithStore:(CNContactStore *)store {
+    CNContactFetchRequest *request = [[CNContactFetchRequest alloc] initWithKeysToFetch:@[CNContactGivenNameKey, CNContactFamilyNameKey, CNContactPhoneNumbersKey]];
+    NSMutableArray *list = [NSMutableArray array];
+    NSError *error = nil;
+    [store enumerateContactsWithFetchRequest:request error:&error usingBlock:^(CNContact * _Nonnull contact, BOOL * _Nonnull stop) {
+        NSString *name = [NSString stringWithFormat:@"%@%@", contact.familyName ?: @"", contact.givenName ?: @""];
+        name = [name stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+        if (name.length == 0) {
+            name = @"未命名";
+        }
+        for (CNLabeledValue *phoneValue in contact.phoneNumbers) {
+            CNPhoneNumber *phoneNumber = phoneValue.value;
+            NSString *number = phoneNumber.stringValue;
+            if (number.length > 0) {
+                [list addObject:@{@"name": name, @"phone": number}];
+                break;
+            }
+        }
+    }];
+    self.dataSource = list;
+    [self.tableView reloadData];
+}
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    return self.dataSource.count;
+}
+
+- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
+    return 60.0;
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"PhoneContactCell"];
+    if (cell == nil) {
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"PhoneContactCell"];
+    }
+    NSDictionary *contact = self.dataSource[indexPath.row];
+    cell.textLabel.text = contact[@"name"];
+    cell.textLabel.font = [MyTool FONT:16];
+    cell.detailTextLabel.text = contact[@"phone"];
+    cell.detailTextLabel.font = [MyTool FONT:13];
+    cell.detailTextLabel.textColor = [UIColor grayColor];
+    cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+    return cell;
+}
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
+    NSDictionary *contact = self.dataSource[indexPath.row];
+    [self searchPhone:contact[@"phone"] name:contact[@"name"]];
+}
+
+- (void)searchPhone:(NSString *)phone name:(NSString *)name {
+    [self showHudInView:self.view hint:@"正在查找..."];
+    __weak typeof(self) weakSelf = self;
+    [MyAPI AppCheckUserInfoWithName:phone WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+        [weakSelf hideHud];
+        DHResultModel *ret = [DHResultModel dh_setModelByData:json];
+        if (ret.retSuccess) {
+            ZCZPeopleHXModel *model = [ZCZPeopleHXModel mj_objectWithKeyValues:ret.retData];
+            [weakSelf showUser:model phone:phone name:name];
+        } else {
+            [MBProgressHUD showError:ret.retMsg];
+        }
+    } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
+        [weakSelf hideHud];
+        [MBProgressHUD showError:@"连接超时"];
+    }];
+}
+
+- (void)showUser:(ZCZPeopleHXModel *)model phone:(NSString *)phone name:(NSString *)name {
+    if (model.userid.length == 0) {
+        [MBProgressHUD showError:@"该手机号未注册爱信"];
+        return;
+    }
+    NSString *buddyName = [NSString stringWithFormat:@"%@-aixin", model.userid];
+    if ([buddyName isEqualToString:[[EMClient sharedClient] currentUsername]]) {
+        [MBProgressHUD showError:@"这是你自己的账号"];
+        return;
+    }
+    if ([[[EMClient sharedClient].contactManager getContacts] containsObject:buddyName]) {
+        [MBProgressHUD showError:@"对方已经是你的好友"];
+        return;
+    }
+    NSString *nickName = model.nickname.length > 0 ? model.nickname : name;
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:nickName message:[NSString stringWithFormat:@"手机号：%@", phone] preferredStyle:UIAlertControllerStyleAlert];
+    [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:@"添加好友" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+        EMError *error = [[EMClient sharedClient].contactManager addContact:buddyName message:@"通过手机联系人添加好友"];
+        if (error) {
+            [MBProgressHUD showError:error.errorDescription];
+        } else {
+            [MBProgressHUD showSuccess:@"已发送好友申请"];
+        }
+    }]];
+    [self presentViewController:alert animated:YES completion:nil];
+}
+
 @end

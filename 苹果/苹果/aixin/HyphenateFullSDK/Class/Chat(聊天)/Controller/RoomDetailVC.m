@@ -14,6 +14,7 @@
 #import "AddFViewController.h"
 #import "DeleteViewController.h"
 #import "MyAPI.h"
+#import "MyBaseAPI.h"
 #import "RoomViewController.h"
 #import "ShareView.h"
 #import <UMShare/UMShare.h>
@@ -103,6 +104,15 @@
 @interface RoomNoticeDetailViewController : UIViewController
 @property (nonatomic,copy) NSString *noticeTitle;
 @property (nonatomic,copy) NSString *noticeContent;
+@end
+
+@interface RoomGroupInfoViewController : BaseViewController <UIImagePickerControllerDelegate, UINavigationControllerDelegate>
+@property (nonatomic,strong) ZCZHomeListModel *homeListModel;
+@property (nonatomic,strong) UIScrollView *scrollView;
+@property (nonatomic,strong) UIImageView *avatarView;
+@property (nonatomic,strong) UITextField *nameField;
+@property (nonatomic,strong) UITextView *noticeView;
+@property (nonatomic,copy) NSString *roomImg;
 @end
 
 @implementation RoomDetailVC
@@ -950,7 +960,7 @@
             UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
             line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
             [cell addSubview:line1];
-            cell.detailTextLabel.text = self.titleName;
+            cell.detailTextLabel.text = _homeListModel.name.length > 0 ? _homeListModel.name : self.titleName;
             cell.accessoryType = UITableViewCellAccessoryNone;
             return cell;
         }  if(indexPath.row == 1){
@@ -1004,16 +1014,6 @@
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             return cell;
         }else if(indexPath.row == 6){
-            cell.textLabel.text = @"房间类型";
-            cell.textLabel.font = [MyTool FONT:16];
-            UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
-            line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
-            [cell addSubview:line1];
-            NSString *roomType = [_homeListModel.type isEqualToString:@"1"] ? @"接龙" : ([_homeListModel.type isEqualToString:@"2"] ? @"踩雷" : @"未知");
-            cell.detailTextLabel.text = roomType;
-            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
-            return cell;
-        }else if(indexPath.row == 7){
             cell.textLabel.text = @"房间福利";
             cell.textLabel.font = [MyTool FONT:16];
             UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
@@ -1022,13 +1022,22 @@
             cell.detailTextLabel.text = [_homeListModel.isWelfare isEqualToString:@"1"] ? @"开启" : @"关闭";
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             return cell;
-        }else if(indexPath.row == 8){
+        }else if(indexPath.row == 7){
             cell.textLabel.text = @"平台公告";
             cell.textLabel.font = [MyTool FONT:16];
             UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
             line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
             [cell addSubview:line1];
             cell.detailTextLabel.text = @"查看";
+            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            return cell;
+        }else if(indexPath.row == 8){
+            cell.textLabel.text = @"群资料";
+            cell.textLabel.font = [MyTool FONT:16];
+            UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
+            line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
+            [cell addSubview:line1];
+            cell.detailTextLabel.text = @"点击编辑";
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             return cell;
         }else if(indexPath.row == 9){
@@ -1127,11 +1136,6 @@
             [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
             [self presentViewController:alert animated:YES completion:nil];
         }else if (indexPath.row == 6){
-            NSString *roomType = [self.homeListModel.type isEqualToString:@"1"] ? @"接龙" : ([self.homeListModel.type isEqualToString:@"2"] ? @"踩雷" : @"未知");
-            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"房间类型" message:[NSString stringWithFormat:@"当前房间类型：%@", roomType] preferredStyle:UIAlertControllerStyleAlert];
-            [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
-            [self presentViewController:alert animated:YES completion:nil];
-        }else if (indexPath.row == 7){
             NSString *welfare = [self.homeListModel.isWelfare isEqualToString:@"1"] ? @"开启" : @"关闭";
             NSString *welfareType = self.homeListModel.welfareType.length > 0 ? self.homeListModel.welfareType : @"无";
             NSString *punish = self.homeListModel.punishType.length > 0 ? self.homeListModel.punishType : @"无";
@@ -1141,9 +1145,19 @@
             UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"房间设置" message:msg preferredStyle:UIAlertControllerStyleAlert];
             [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
             [self presentViewController:alert animated:YES completion:nil];
-        }else if (indexPath.row == 8){
+        }else if (indexPath.row == 7){
             RoomPlatformNoticeViewController *vc = [[RoomPlatformNoticeViewController alloc] init];
             vc.roomId = self.homeListModel.id;
+            [self.navigationController pushViewController:vc animated:YES];
+        }else if (indexPath.row == 8){
+            if (![self canEditRoomInfo]) {
+                UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"群资料" message:@"仅群主或管理员可编辑群资料" preferredStyle:UIAlertControllerStyleAlert];
+                [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
+                [self presentViewController:alert animated:YES completion:nil];
+                return;
+            }
+            RoomGroupInfoViewController *vc = [[RoomGroupInfoViewController alloc] init];
+            vc.homeListModel = self.homeListModel;
             [self.navigationController pushViewController:vc animated:YES];
         }else if (indexPath.row == 9){
             //        GroupSettingViewController *settingController = [[GroupSettingViewController alloc] initWithGroup:_chatGroup];
@@ -1476,6 +1490,178 @@
         }
     }
     [self.view addSubview:textView];
+}
+
+@end
+
+@implementation RoomGroupInfoViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    self.title = @"群资料";
+    self.view.backgroundColor = [UIColor whiteColor];
+    self.roomImg = self.homeListModel.roomImg.length > 0 ? self.homeListModel.roomImg : self.homeListModel.roomUrl;
+
+    self.scrollView = [[UIScrollView alloc] init];
+    [self.view addSubview:self.scrollView];
+    [self.scrollView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.edges.equalTo(self.view);
+    }];
+
+    UIView *contentView = [[UIView alloc] init];
+    [self.scrollView addSubview:contentView];
+    [contentView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.edges.equalTo(self.scrollView);
+        make.width.equalTo(self.scrollView);
+    }];
+
+    self.avatarView = [[UIImageView alloc] init];
+    self.avatarView.layer.cornerRadius = 40;
+    self.avatarView.layer.masksToBounds = YES;
+    self.avatarView.backgroundColor = DH_UIColorFromRGB(0xF2F2F2);
+    if (self.roomImg.length > 0) {
+        [self.avatarView sd_setImageWithURL:[NSURL URLWithString:main_ImageURLWithDetail(self.roomImg)] placeholderImage:[UIImage imageNamed:@"defaoutUser"]];
+    } else {
+        self.avatarView.image = [UIImage imageNamed:@"defaoutUser"];
+    }
+    [contentView addSubview:self.avatarView];
+    [self.avatarView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(contentView).offset(30);
+        make.centerX.equalTo(contentView);
+        make.width.height.mas_equalTo(80);
+    }];
+
+    UIButton *changeAvatarButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    [changeAvatarButton setTitle:@"更换头像" forState:UIControlStateNormal];
+    [changeAvatarButton setTitleColor:DH_UIColorFromRGB(0xFE575D) forState:UIControlStateNormal];
+    changeAvatarButton.titleLabel.font = [MyTool FONT:14];
+    [changeAvatarButton addTarget:self action:@selector(changeAvatarAction) forControlEvents:UIControlEventTouchUpInside];
+    [contentView addSubview:changeAvatarButton];
+    [changeAvatarButton mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(self.avatarView.mas_bottom).offset(10);
+        make.centerX.equalTo(contentView);
+        make.height.mas_equalTo(32);
+    }];
+
+    self.nameField = [[UITextField alloc] init];
+    self.nameField.borderStyle = UITextBorderStyleRoundedRect;
+    self.nameField.placeholder = @"群名称";
+    self.nameField.font = [MyTool FONT:16];
+    self.nameField.text = self.homeListModel.name;
+    [contentView addSubview:self.nameField];
+    [self.nameField mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(changeAvatarButton.mas_bottom).offset(20);
+        make.left.equalTo(contentView).offset(20);
+        make.right.equalTo(contentView).offset(-20);
+        make.height.mas_equalTo(44);
+    }];
+
+    self.noticeView = [[UITextView alloc] init];
+    self.noticeView.font = [MyTool FONT:15];
+    self.noticeView.layer.cornerRadius = 5;
+    self.noticeView.layer.borderWidth = 0.5;
+    self.noticeView.layer.borderColor = DH_UIColorFromRGB(0xDCDCDC).CGColor;
+    self.noticeView.textContainerInset = UIEdgeInsetsMake(8, 8, 8, 8);
+    self.noticeView.text = self.homeListModel.notice ?: @"";
+    [contentView addSubview:self.noticeView];
+    [self.noticeView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(self.nameField.mas_bottom).offset(20);
+        make.left.equalTo(contentView).offset(20);
+        make.right.equalTo(contentView).offset(-20);
+        make.height.mas_equalTo(160);
+    }];
+
+    UIButton *saveButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    saveButton.backgroundColor = DH_UIColorFromRGB(0xFE575D);
+    saveButton.layer.cornerRadius = 8;
+    saveButton.layer.masksToBounds = YES;
+    [saveButton setTitle:@"保存" forState:UIControlStateNormal];
+    [saveButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+    saveButton.titleLabel.font = [MyTool FONT:17];
+    [saveButton addTarget:self action:@selector(saveAction) forControlEvents:UIControlEventTouchUpInside];
+    [contentView addSubview:saveButton];
+    [saveButton mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(self.noticeView.mas_bottom).offset(24);
+        make.left.equalTo(contentView).offset(20);
+        make.right.equalTo(contentView).offset(-20);
+        make.height.mas_equalTo(44);
+        make.bottom.equalTo(contentView).offset(-30);
+    }];
+}
+
+- (void)changeAvatarAction {
+    UIImagePickerController *picker = [[UIImagePickerController alloc] init];
+    picker.sourceType = UIImagePickerControllerSourceTypePhotoLibrary;
+    picker.delegate = self;
+    picker.allowsEditing = YES;
+    [self presentViewController:picker animated:YES completion:nil];
+}
+
+- (void)imagePickerController:(UIImagePickerController *)picker didFinishPickingMediaWithInfo:(NSDictionary<NSString *,id> *)info {
+    UIImage *image = info[UIImagePickerControllerEditedImage];
+    if (image == nil) {
+        image = info[UIImagePickerControllerOriginalImage];
+    }
+    [picker dismissViewControllerAnimated:YES completion:nil];
+    if (image) {
+        [self uploadAvatarImage:image];
+    }
+}
+
+- (void)imagePickerControllerDidCancel:(UIImagePickerController *)picker {
+    [picker dismissViewControllerAnimated:YES completion:nil];
+}
+
+- (void)uploadAvatarImage:(UIImage *)image {
+    NSData *data = UIImageJPEGRepresentation(image, 0.5);
+    [SVProgressHUD show];
+    __weak typeof(self) weakSelf = self;
+    [MyBaseAPI POST_RAW_FILE:@"user/uploadAvatar" Param:nil ConstructingBodyWithBlock:^(id<AFMultipartFormData> formData) {
+        if (data.length > 0) {
+            [formData appendPartWithFileData:data name:@"file" fileName:@"room_avatar.png" mimeType:@"image/png"];
+        }
+    } Success:^(NSURLSessionDataTask *task, id responseObject) {
+        [SVProgressHUD dismiss];
+        DHResultModel *ret = [DHResultModel dh_setModelByData:responseObject];
+        if (ret.retSuccess) {
+            weakSelf.roomImg = [NSString stringWithFormat:@"%@", ret.retData];
+            weakSelf.avatarView.image = image;
+            [weakSelf showHint:@"头像已上传，点击保存生效"];
+        } else {
+            [SVProgressHUD showInfoWithStatus:ret.retMsg];
+        }
+    } Failure:^(NSURLSessionDataTask *task, NSError *error) {
+        [SVProgressHUD dismiss];
+        [SVProgressHUD showErrorWithStatus:@"上传失败"];
+    }];
+}
+
+- (void)saveAction {
+    if (self.nameField.text.length == 0) {
+        [MBProgressHUD showError:@"请输入群名称"];
+        return;
+    }
+    [SVProgressHUD show];
+    __weak typeof(self) weakSelf = self;
+    [MyAPI AppUpdateRoomInfoWithName:self.nameField.text withNotice:self.noticeView.text withRoomImg:self.roomImg withHuanxinGroupId:self.homeListModel.huanxinGroupId WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+        [SVProgressHUD dismiss];
+        DHResultModel *ret = [DHResultModel dh_setModelByData:json];
+        if (ret.retSuccess) {
+            weakSelf.homeListModel.name = weakSelf.nameField.text;
+            weakSelf.homeListModel.notice = weakSelf.noticeView.text;
+            if (weakSelf.roomImg.length > 0) {
+                weakSelf.homeListModel.roomImg = weakSelf.roomImg;
+            }
+            [MyTool saveHomeMsg:weakSelf.homeListModel AndHomeId:weakSelf.homeListModel.huanxinGroupId];
+            [weakSelf showHint:@"保存成功"];
+            [weakSelf.navigationController popViewControllerAnimated:YES];
+        } else {
+            [MBProgressHUD showError:ret.retMsg];
+        }
+    } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
+        [SVProgressHUD dismiss];
+        [MBProgressHUD showError:@"连接超时"];
+    }];
 }
 
 @end

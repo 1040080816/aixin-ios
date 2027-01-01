@@ -295,6 +295,10 @@
         NSLog(@"---------%@",dic);
         [weakSelf hideHud];
         if ([result isEqualToString:@"0"]){
+            if ([retmodel.retData isKindOfClass:[NSDictionary class]] && [retmodel.retData[@"pending"] boolValue]) {
+                [MBProgressHUD showError:retmodel.retData[@"message"] ?: @"申请已提交，等待管理员通过"];
+                return;
+            }
             ChatViewController2 *chatVC = [[ChatViewController2 alloc]initWithConversationChatter:weakSelf.homeHuanxinGroupId conversationType:EMConversationTypeGroupChat];
             chatVC.roomId = weakSelf.homeHuanxinGroupId;
             [weakSelf.navigationController pushViewController:chatVC animated:YES];

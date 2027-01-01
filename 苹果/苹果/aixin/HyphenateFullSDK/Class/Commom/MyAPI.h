@@ -122,6 +122,7 @@ typedef void(^FAILURE_BLOCK)(NSError * _Nonnull error);
 +(NSURLSessionDataTask *)AppChangeRoomWithName:(NSString *)name WithbagAmount:(NSString *)bagAmount WithMoney:(NSString *)money  WithPunishmentMoney:(NSString *)punishmentMoney WithIsWelfare:(NSString *)isWelfare WithHomeType:(NSString *)type WithWelfareType:(NSString *)welfareType withPunishType:(NSInteger)punishType withHuanxinGroupId:(NSString *)huanxinGroupId WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
 #pragma mark - 修改房间-公告
 +(NSURLSessionDataTask *)AppChangeRoomWithNotice:(NSString *)notice  withHuanxinGroupId:(NSString *)huanxinGroupId WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
++(NSURLSessionDataTask *)AppUpdateRoomInfoWithName:(NSString *)name withNotice:(NSString *)notice withRoomImg:(NSString *)roomImg withHuanxinGroupId:(NSString *)huanxinGroupId WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
 // 个人中心
 +(NSURLSessionDataTask *)AppPeopleCenterWithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
 //获取房卡

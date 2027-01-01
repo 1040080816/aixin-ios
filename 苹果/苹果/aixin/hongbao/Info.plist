@@ -216,5 +216,7 @@
 	<false/>
 <key>UIUserInterfaceStyle</key>
 	<string>Light</string>
+	<key>NSContactsUsageDescription</key>
+	<string>用于通过手机联系人添加好友</string>
 </dict>
 </plist>

@@ -165,6 +165,10 @@
     [MyAPI AppJoinRoomWithGroupId:_homeGroupId withPassword:weakSelf.homePsdStr  WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         DHResultModel * retmodel = [DHResultModel dh_setModelByData:json];
         if (retmodel.retSuccess) {
+            if ([retmodel.retData isKindOfClass:[NSDictionary class]] && [retmodel.retData[@"pending"] boolValue]) {
+                [MBProgressHUD showError:retmodel.retData[@"message"] ?: @"申请已提交，等待管理员通过"];
+                return;
+            }
             ChatViewController2 *chatVC = [[ChatViewController2 alloc]initWithConversationChatter:weakSelf.homeHuanxinGroupId conversationType:EMConversationTypeChatRoom roomType:[_type integerValue]];
             [weakSelf.navigationController pushViewController:chatVC animated:YES];
         }else{

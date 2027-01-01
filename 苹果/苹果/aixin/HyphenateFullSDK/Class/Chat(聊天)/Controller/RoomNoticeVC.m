@@ -41,7 +41,7 @@
         NSDictionary *boss = self.homeListModel.roomBossDTOList.firstObject;
         ownerId = [NSString stringWithFormat:@"%@", boss[@"id"] ?: @""];
     }
-    BOOL canEdit = [_peopleModel.userid isEqualToString:self.userModel.userid] || [ownerId isEqualToString:self.userModel.userid];
+    BOOL canEdit = [_peopleModel.userid isEqualToString:self.userModel.userid] || [ownerId isEqualToString:self.userModel.userid] || [self.userModel.proxy isEqualToString:@"11"];
     self.editTipLabel.hidden = canEdit;
 
     if (canEdit) {

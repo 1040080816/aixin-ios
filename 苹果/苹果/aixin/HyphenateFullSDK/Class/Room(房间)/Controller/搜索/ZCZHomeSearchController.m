@@ -281,6 +281,10 @@
         DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
         [weakSelf hideHud];
         if (retmodel.retSuccess) {
+            if ([retmodel.retData isKindOfClass:[NSDictionary class]] && [retmodel.retData[@"pending"] boolValue]) {
+                [MBProgressHUD showError:retmodel.retData[@"message"] ?: @"申请已提交，等待管理员通过"];
+                return;
+            }
             ChatViewController2 *chatVC = [[ChatViewController2 alloc]initWithConversationChatter:weakSelf.homeHuanxinGroupId conversationType:EMConversationTypeChatRoom];
             chatVC.roomId = weakSelf.homeHuanxinGroupId;
             [weakSelf.navigationController pushViewController:chatVC animated:YES];

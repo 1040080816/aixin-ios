@@ -270,6 +270,24 @@
     
 }
 
++(NSURLSessionDataTask *)AppUpdateRoomInfoWithName:(NSString *)name withNotice:(NSString *)notice withRoomImg:(NSString *)roomImg withHuanxinGroupId:(NSString *)huanxinGroupId WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE{
+    NSMutableDictionary *params = [NSMutableDictionary dictionary];
+    if (![MyTool isNULL:name]) {
+        [params setObject:name forKey:@"name"];
+    }
+    if (notice != nil) {
+        [params setObject:notice forKey:@"notice"];
+    }
+    if (![MyTool isNULL:roomImg]) {
+        [params setObject:roomImg forKey:@"roomImg"];
+    }
+    if (![MyTool isNULL:huanxinGroupId]) {
+        [params setObject:huanxinGroupId forKey:@"huanxinGroupId"];
+    }
+    NSLog(@"%@",params);
+    return [MyBaseAPI post:[NSString stringWithFormat:@"%@/api/redPacket/room/updateRoom",mainUrl_Base] params:params success:SUCCESS failure:FAILURE];
+}
+
 #pragma mark - 获取
 +(NSURLSessionDataTask *)AppGetRoomDataWithhuanxinGroupIdStr:(NSString *)huanxinGroupIdStr WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE{
     

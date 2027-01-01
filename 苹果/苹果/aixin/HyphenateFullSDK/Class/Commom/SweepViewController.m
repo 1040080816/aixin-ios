@@ -360,6 +360,12 @@
         [SVProgressHUD dismiss];
         DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
         if (retmodel.retSuccess) {
+            if ([retmodel.retData isKindOfClass:[NSDictionary class]] && [retmodel.retData[@"pending"] boolValue]) {
+                [SVProgressHUD showInfoWithStatus:retmodel.retData[@"message"] ?: @"申请已提交，等待管理员通过"];
+                weakSelf.cwQRHandled = NO;
+                [weakSelf cw_resumeScanning];
+                return;
+            }
             ChatViewController2 *chatVC = [[ChatViewController2 alloc] initWithConversationChatter:chatId conversationType:EMConversationTypeChatRoom roomType:[dict[@"roomType"] integerValue]];
             [weakSelf.navigationController pushViewController:chatVC animated:YES];
         } else {
