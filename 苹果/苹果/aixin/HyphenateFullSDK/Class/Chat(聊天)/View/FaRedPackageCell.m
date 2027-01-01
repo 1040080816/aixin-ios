@@ -7,6 +7,7 @@
 //
 
 #import "FaRedPackageCell.h"
+#import <QuartzCore/QuartzCore.h>
 
 
 static CGFloat cw_contentSizeScale(void)
@@ -21,6 +22,8 @@ static CGFloat cw_contentSizeScale(void)
 @interface FaRedPackageCell ()
 @property (nonatomic, strong) UIView *cwDimView;
 @property (nonatomic, assign) BOOL cwOpened;
+@property (nonatomic, strong) CAGradientLayer *cwGradient;
+@property (nonatomic, strong) UIView *cwBottomBar;
 @end
 
 @implementation FaRedPackageCell
@@ -50,7 +53,23 @@ static CGFloat cw_contentSizeScale(void)
     self.nameLabel.backgroundColor = [UIColor clearColor];
     self.nameLabel.numberOfLines = 1;
     self.nameLabel.lineBreakMode = NSLineBreakByTruncatingTail;
-    self.redPackage.backgroundColor = [UIColor clearColor];
+    self.redPackage.image = nil;
+    self.redPackage.backgroundColor = [UIColor colorWithRed:0.94f green:0.31f blue:0.26f alpha:1.0f];
+    self.redPackage.layer.cornerRadius = 8.0f;
+    self.redPackage.layer.masksToBounds = YES;
+
+    CAGradientLayer *gradient = [CAGradientLayer layer];
+    gradient.startPoint = CGPointMake(0.0f, 0.0f);
+    gradient.endPoint = CGPointMake(0.0f, 1.0f);
+    gradient.colors = @[(id)[UIColor colorWithRed:0.96f green:0.35f blue:0.29f alpha:1.0f].CGColor,
+                        (id)[UIColor colorWithRed:0.89f green:0.22f blue:0.18f alpha:1.0f].CGColor];
+    [self.redPackage.layer insertSublayer:gradient atIndex:0];
+    self.cwGradient = gradient;
+
+    UIView *bottomBar = [[UIView alloc] init];
+    bottomBar.backgroundColor = [UIColor colorWithWhite:0.0f alpha:0.12f];
+    [self.redPackage addSubview:bottomBar];
+    self.cwBottomBar = bottomBar;
 }
 
 -(void)click{
@@ -118,8 +137,8 @@ static CGFloat cw_contentSizeScale(void)
     CGFloat gap = 8.0f;
     CGFloat maxBubbleW = width - padding * 2.0f - avatarSize - gap;
     CGFloat bubbleW = MIN(MAX(230.0f * width / 390.0f * cw_contentSizeScale(), 170.0f), maxBubbleW);
-    CGFloat bubbleH = bubbleW * 85.0f / 255.0f;
-    return ceilf(24.0f + bubbleH + 10.0f);
+    CGFloat bubbleH = bubbleW * 100.0f / 255.0f;
+    return ceilf(30.0f + bubbleH + 10.0f);
 }
 
 - (void)cw_layoutBubbleForWidth:(CGFloat)width
@@ -133,12 +152,12 @@ static CGFloat cw_contentSizeScale(void)
     CGFloat padding = 12.0f;
     CGFloat avatarSize = 40.0f;
     CGFloat gap = 8.0f;
+    CGFloat bubbleX = width - padding - avatarSize - gap - bubbleW;
     CGFloat maxBubbleW = width - padding * 2.0f - avatarSize - gap;
     CGFloat bubbleW = MIN(MAX(230.0f * width / 390.0f * cw_contentSizeScale(), 170.0f), maxBubbleW);
-    CGFloat bubbleX = width - padding - avatarSize - gap - bubbleW;
-    CGFloat bubbleH = bubbleW * 85.0f / 255.0f;
+    CGFloat bubbleH = bubbleW * 100.0f / 255.0f;
     CGFloat s = bubbleW / 255.0f;
-    CGFloat bubbleY = 24.0f;
+    CGFloat bubbleY = 30.0f;
 
     self.iconImage.frame = CGRectMake(width - padding - avatarSize, bubbleY, avatarSize, avatarSize);
     self.iconImage.contentMode = UIViewContentModeScaleAspectFill;
@@ -146,21 +165,31 @@ static CGFloat cw_contentSizeScale(void)
     self.iconImage.layer.masksToBounds = YES;
     self.iconImage.backgroundColor = [UIColor clearColor];
 
-    self.nameLabel.frame = CGRectMake(bubbleX, 4.0f, bubbleW, 18.0f);
-    self.nameLabel.font = [UIFont systemFontOfSize:MIN(MAX(13.0f * s, 11.0f), 18.0f)];
-    self.nameLabel.textColor = [UIColor colorWithWhite:0.45f alpha:1.0f];
+    self.nameLabel.frame = CGRectMake(bubbleX, 2.0f, bubbleW, 24.0f);
+    self.nameLabel.font = [MyTool FONT:18];
+    self.nameLabel.textColor = [UIColor colorWithWhite:0.35f alpha:1.0f];
     self.nameLabel.backgroundColor = [UIColor clearColor];
     self.nameLabel.textAlignment = NSTextAlignmentRight;
     self.nameLabel.lineBreakMode = NSLineBreakByTruncatingTail;
     self.nameLabel.numberOfLines = 1;
 
     self.redPackage.frame = CGRectMake(bubbleX, bubbleY, bubbleW, bubbleH);
-    self.cwDimView.frame = self.redPackage.bounds;
+    self.redPackage.image = nil;
     self.redPackage.contentMode = UIViewContentModeScaleToFill;
-    self.redPackage.backgroundColor = [UIColor clearColor];
+    self.redPackage.backgroundColor = [UIColor colorWithRed:0.94f green:0.31f blue:0.26f alpha:1.0f];
+    self.redPackage.layer.cornerRadius = 8.0f;
+    self.redPackage.layer.masksToBounds = YES;
+    self.cwGradient.frame = self.redPackage.bounds;
+    self.cwBottomBar.frame = CGRectMake(0.0f, bubbleH - 24.0f * s, bubbleW, 24.0f * s);
 
-    self.cellContentLb.frame = CGRectMake(bubbleX + 60.0f * s, bubbleY + 4.0f * s, bubbleW - 70.0f * s, 36.0f * s);
-    self.cellContentLb.font = [UIFont boldSystemFontOfSize:MIN(MAX(28.0f * s, 20.0f), 44.0f)];
+    self.cellPromptLb.frame = CGRectMake(bubbleX + 12.0f * s, bubbleY + 8.0f * s, bubbleW - 24.0f * s, 16.0f * s);
+    self.cellPromptLb.font = [UIFont systemFontOfSize:MIN(MAX(12.0f * s, 10.0f), 14.0f)];
+    self.cellPromptLb.textColor = [UIColor whiteColor];
+    self.cellPromptLb.textAlignment = NSTextAlignmentLeft;
+    self.cellPromptLb.numberOfLines = 1;
+
+    self.cellContentLb.frame = CGRectMake(bubbleX + 12.0f * s, bubbleY + 26.0f * s, bubbleW - 24.0f * s, 34.0f * s);
+    self.cellContentLb.font = [UIFont boldSystemFontOfSize:MIN(MAX(19.0f * s, 15.0f), 24.0f)];
     self.cellContentLb.minimumScaleFactor = 0.5f;
     self.cellContentLb.adjustsFontSizeToFitWidth = YES;
     self.cellContentLb.textColor = [UIColor whiteColor];
@@ -169,29 +198,29 @@ static CGFloat cw_contentSizeScale(void)
     self.cellContentLb.textAlignment = NSTextAlignmentCenter;
     self.cellContentLb.backgroundColor = [UIColor clearColor];
 
-    self.cellSubContentLb.frame = CGRectMake(bubbleX + 60.0f * s, bubbleY + 39.0f * s, bubbleW - 70.0f * s, 18.0f * s);
-    self.cellSubContentLb.font = [UIFont systemFontOfSize:MIN(MAX(15.0f * s, 11.0f), 21.0f)];
-    self.cellSubContentLb.minimumScaleFactor = 0.6f;
-    self.cellSubContentLb.adjustsFontSizeToFitWidth = YES;
+    self.cellSubContentLb.frame = CGRectMake(bubbleX, bubbleY + bubbleH - 24.0f * s, bubbleW, 24.0f * s);
+    self.cellSubContentLb.font = [UIFont systemFontOfSize:MIN(MAX(12.0f * s, 10.0f), 15.0f)];
     self.cellSubContentLb.textColor = [UIColor whiteColor];
     self.cellSubContentLb.textAlignment = NSTextAlignmentCenter;
-
-    self.cellPromptLb.frame = CGRectMake(bubbleX + 12.0f * s, bubbleY + 63.0f * s, bubbleW - 24.0f * s, 22.0f * s);
-    self.cellPromptLb.font = [UIFont systemFontOfSize:MIN(MAX(18.0f * s, 13.0f), 26.0f)];
-    self.cellPromptLb.minimumScaleFactor = 0.5f;
-    self.cellPromptLb.adjustsFontSizeToFitWidth = YES;
-    self.cellPromptLb.numberOfLines = 1;
-    self.cellPromptLb.textColor = [UIColor colorWithWhite:0.33f alpha:1.0f];
-    self.cellPromptLb.textAlignment = NSTextAlignmentCenter;
-    self.cellPromptLb.lineBreakMode = NSLineBreakByTruncatingTail;
+    self.cellSubContentLb.numberOfLines = 1;
+    self.cellSubContentLb.backgroundColor = [UIColor clearColor];
 }
 
 - (void)cw_setRedPacketOpened:(BOOL)opened
 {
     self.cwOpened = opened;
-    self.redPackage.image = [UIImage imageNamed:(opened ? @"whongbao_ylqy" : @"hongbao_wlqzy")];
-    self.cellSubContentLb.text = opened ? @"已领取" : @"";
-    self.cellSubContentLb.hidden = !opened;
+    self.redPackage.image = nil;
+    self.cellSubContentLb.text = opened ? @"已领取" : @"领取红包";
+    self.cellSubContentLb.hidden = NO;
+    if (self.cwGradient) {
+        if (opened) {
+            self.cwGradient.colors = @[(id)[UIColor colorWithRed:0.80f green:0.25f blue:0.22f alpha:1.0f].CGColor,
+                                        (id)[UIColor colorWithRed:0.72f green:0.18f blue:0.16f alpha:1.0f].CGColor];
+        } else {
+            self.cwGradient.colors = @[(id)[UIColor colorWithRed:0.96f green:0.35f blue:0.29f alpha:1.0f].CGColor,
+                                        (id)[UIColor colorWithRed:0.89f green:0.22f blue:0.18f alpha:1.0f].CGColor];
+        }
+    }
     if (self.cwDimView) {
         self.cwDimView.hidden = YES;
     }
@@ -208,8 +237,9 @@ static CGFloat cw_contentSizeScale(void)
     [super prepareForReuse];
     self.nameLabel.text = @"";
     self.cellContentLb.text = @"";
-    self.cellSubContentLb.text = @"";
-    self.cellPromptLb.text = @"";
+    self.cellSubContentLb.text = @"领取红包";
+    self.cellSubContentLb.hidden = NO;
+    self.cellPromptLb.text = @"爱信红包";
 }
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated {

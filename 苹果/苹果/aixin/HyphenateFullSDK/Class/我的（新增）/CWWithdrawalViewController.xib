@@ -19,6 +19,10 @@
                 <outlet property="tixianxuzhiLB" destination="Aew-Dn-DHj" id="e2c-vq-hAH"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
                 <outlet property="yueLB" destination="hgc-vb-d6Y" id="XX2-oP-SGu"/>
+                <outlet property="amountTitleLB" destination="UZC-cV-4GC" id="amt-Title-001"/>
+                <outlet property="symbolLB" destination="iIM-b9-8WE" id="sym-Lb-001"/>
+                <outlet property="xuzhiTitleLB" destination="Dmm-wS-N8w" id="xzh-Title-001"/>
+                <outlet property="tixianBtn" destination="Rsu-NM-39B" id="tx-Btn-001"/>
             </connections>
         </placeholder>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>

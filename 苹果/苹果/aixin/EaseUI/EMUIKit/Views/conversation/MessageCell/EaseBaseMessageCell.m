@@ -41,10 +41,9 @@
     cell.avatarSize = 30;
     cell.avatarCornerRadius = 0;
     
-    cell.messageNameColor = [UIColor grayColor];
-    CGFloat cwNameScale = MIN(MAX([UIScreen mainScreen].bounds.size.width / 375.0f, 0.85f), 1.35f);
-    cell.messageNameFont = [UIFont systemFontOfSize:12.0f * cwNameScale];
-    cell.messageNameHeight = 18 * cwNameScale;
+    cell.messageNameColor = [UIColor colorWithWhite:0.35f alpha:1.0f];
+    cell.messageNameFont = [MyTool FONT:18];
+    cell.messageNameHeight = 24;
     if ([UIDevice currentDevice].systemVersion.floatValue >= 8.0) {
         cell.messageNameIsHidden = NO;
     }

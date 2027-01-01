@@ -1606,7 +1606,7 @@
                 //                        sendCell.cellContentLb.text = [NSString stringWithFormat:@"%@/雷%@",redModel.money,redModel.thunderPoint];
                 //                    }
                 //                }
-                sendCell.cellPromptLb.text = @"恭 喜 发 财";
+                sendCell.cellPromptLb.text = @"爱信红包";
                 if ([redModel.redPacketType isEqualToString:homeType_DZ]) {
                     sendCell.cellContentLb.text = @"恭喜发财,大吉大利";
                 }else{

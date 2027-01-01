@@ -62,9 +62,56 @@
         self.tixiankaLB.text = @"请选择提现方式";
         self.way = 0;
     }
-    
-    [self getCommonData];
+
+    self.amountTitleLB.font = [MyTool FONT:16];
+    self.symbolLB.font = [MyTool BOLD_FONT:16];
+    self.sxfLB.font = [MyTool FONT:14];
+    self.moneyTF.font = [MyTool BOLD_FONT:24];
+    self.yueLB.font = [MyTool FONT:13];
+    self.tixianTime.font = [MyTool FONT:13];
+    self.tixiankaLB.font = [MyTool FONT:15];
+    self.xuzhiTitleLB.font = [MyTool FONT:14];
+    self.tixianxuzhiLB.font = [MyTool FONT:14];
+    self.tixianBtn.titleLabel.font = [MyTool BOLD_FONT:16];
+    self.tixianBtn.layer.cornerRadius = 8.0;
+    self.tixianBtn.layer.masksToBounds = YES;
+    self.tixianBtn.backgroundColor = [UIColor colorWithRed:0.95 green:0.33 blue:0.27 alpha:1.0];
+    [self.tixianBtn setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+    self.yueLB.textColor = [UIColor colorWithWhite:0.45 alpha:1.0];
+    self.sxfLB.textColor = [UIColor colorWithWhite:0.45 alpha:1.0];
+    self.tixianTime.textColor = [UIColor colorWithWhite:0.45 alpha:1.0];
+    self.tixiankaLB.textColor = [UIColor colorWithWhite:0.25 alpha:1.0];
     // Do any additional setup after loading the view from its nib.
+}
+
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    [self getCommonData];
+    [self refreshUserData];
+}
+
+- (void)refreshUserData {
+    __weak typeof(self) weakSelf = self;
+    [MyAPI AppGetUserModelDataWithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+        DHResultModel *ret = [DHResultModel dh_setModelByData:json];
+        if (ret.retSuccess) {
+            [dAppManager.currentUser mj_setKeyValues:ret.retData];
+            [dAppManager saveToUSERDEFAULT];
+            [weakSelf updateBalanceLabels];
+        }
+    } WithFailure:^(NSError *error) {
+    }];
+}
+
+- (void)updateBalanceLabels {
+    float money = [dAppManager.currentUser.money floatValue];
+    if (dAppManager.commonModel) {
+        self.yueLB.text = [NSString stringWithFormat:@"我的余额：%0.2f元，最低%0.2f元起提", money, dAppManager.commonModel.minWithdrawMoney];
+        self.sxfLB.text = [NSString stringWithFormat:@"(当前手续费率为%0.2f%%)", dAppManager.commonModel.withdrawHandRate * 100];
+        self.tixianTime.text = [NSString stringWithFormat:@"提现时间%@", dAppManager.commonModel.withdrawTime];
+    } else {
+        self.yueLB.text = [NSString stringWithFormat:@"我的余额：%0.2f元", money];
+    }
 }
 
 - (IBAction)kaMethod:(id)sender {
@@ -148,6 +195,7 @@
         DHResultModel * retmodel = [DHCommonModel dh_setModelByData:responseObject];
         if (retmodel.retSuccess) {
             dAppManager.commonModel = retmodel.retData;
+            [self updateBalanceLabels];
         }
     } FailureBlock:^(NSError * _Nonnull error) {
         

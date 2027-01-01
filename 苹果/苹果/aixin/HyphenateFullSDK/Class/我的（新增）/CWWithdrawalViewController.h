@@ -21,6 +21,10 @@ NS_ASSUME_NONNULL_BEGIN
 @property (weak, nonatomic) IBOutlet UILabel *yueLB;//余额
 @property (weak, nonatomic) IBOutlet UILabel *tixianxuzhiLB;//提现须知
 @property (weak, nonatomic) IBOutlet UILabel *tixianTime;
+@property (weak, nonatomic) IBOutlet UILabel *amountTitleLB;
+@property (weak, nonatomic) IBOutlet UILabel *symbolLB;
+@property (weak, nonatomic) IBOutlet UILabel *xuzhiTitleLB;
+@property (weak, nonatomic) IBOutlet UIButton *tixianBtn;
 
 @end
 

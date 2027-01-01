@@ -66,6 +66,7 @@
                 <outlet property="iconImage" destination="aoP-ub-nm0" id="W6v-nB-Dbz"/>
                 <outlet property="nameLabel" destination="tcT-pa-pFk" id="zDj-3t-5P4"/>
                 <outlet property="redPackage" destination="9Vw-ko-yF1" id="DCf-n7-voo"/>
+                <outlet property="cellPromptLb" destination="ZF4-1T-w59" id="cPr-Lb-002"/>
             </connections>
             <point key="canvasLocation" x="-251.19999999999999" y="-138.0809595202399"/>
         </tableViewCell>
