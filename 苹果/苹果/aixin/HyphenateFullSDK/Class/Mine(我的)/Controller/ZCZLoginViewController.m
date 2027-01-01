@@ -371,10 +371,9 @@
 - (IBAction)forgetPsdAction:(UIButton *)sender {
     ZCZRegisterViewController *vc = [[ZCZRegisterViewController alloc]init];
     vc.type = 2;
-    [vc setModalTransitionStyle:UIModalTransitionStyleFlipHorizontal];
-    [self presentViewController:vc animated:YES completion:^{
-        
-    }];
+    UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:vc];
+    nav.modalPresentationStyle = UIModalPresentationFullScreen;
+    [self presentViewController:nav animated:YES completion:nil];
 }
 
 - (IBAction)loginAction:(UIButton *)sender {

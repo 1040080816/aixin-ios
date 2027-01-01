@@ -7,6 +7,7 @@
 //
 
 #import "ZCZRegisterViewController.h"
+#import <Masonry/Masonry.h>
 
 @interface ZCZRegisterViewController ()
 
@@ -98,6 +99,10 @@
             [SVProgressHUD showInfoWithStatus:_pwdTF.placeholder];
             return;
         }
+        if (self.pwdTF2 && ![self.pwdTF.text isEqualToString:self.pwdTF2.text]) {
+            [SVProgressHUD showInfoWithStatus:@"两次密码不一致"];
+            return;
+        }
 
         [SVProgressHUD showWithStatus:@"正在注册..."];
         WS(weakSelf)
@@ -131,6 +136,10 @@
             [SVProgressHUD showInfoWithStatus:_forget_pwdTF.placeholder];
             return;
         }
+        if (self.forget_pwdTF2 && ![self.forget_pwdTF.text isEqualToString:self.forget_pwdTF2.text]) {
+            [SVProgressHUD showInfoWithStatus:@"两次密码不一致"];
+            return;
+        }
         WS(weakSelf);
         [MyAPI AppForGetPasswordWithPhone:self.forget_phoneTF.text WithpassWord:self.forget_pwdTF.text Withcode:self.forget_codeTF.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
             DHResultModel * retmodel = [DHResultModel dh_setModelByData:json];
@@ -150,6 +159,7 @@
 -   (void)viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
+    [self.navigationController setNavigationBarHidden:NO animated:NO];
     self.num = (arc4random() % 100000);
     if (self.type==1){
         [self.codeImg sd_setImageWithURL:[NSURL URLWithString:[NSString stringWithFormat:@"%@/common/getCaptcha?random=%d",mainUrl_Base,self.num]]];
@@ -164,20 +174,172 @@
 
 
 
+- (void)loadView {
+    self.view = [[UIView alloc] initWithFrame:[UIScreen mainScreen].bounds];
+}
+
+- (void)cancelAction {
+    [self dismissViewControllerAnimated:YES completion:nil];
+}
+
+- (UITextField *)cw_field:(NSString *)placeholder secure:(BOOL)secure keyboardType:(UIKeyboardType)keyboardType {
+    UITextField *tf = [[UITextField alloc] init];
+    tf.placeholder = placeholder;
+    tf.borderStyle = UITextBorderStyleRoundedRect;
+    tf.font = [MyTool FONT:15];
+    tf.secureTextEntry = secure;
+    tf.keyboardType = keyboardType;
+    return tf;
+}
+
 - (void)viewDidLoad {
     [super viewDidLoad];
-    
+    self.title = self.type == 1 ? @"注册账号" : @"找回密码";
+    self.edgesForExtendedLayout = UIRectEdgeNone;
+    self.view.backgroundColor = [UIColor colorWithRed:248/255.0 green:248/255.0 blue:248/255.0 alpha:1.0];
+    self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:@"取消" style:UIBarButtonItemStylePlain target:self action:@selector(cancelAction)];
+
+    UIScrollView *scrollView = [[UIScrollView alloc] init];
+    scrollView.keyboardDismissMode = UIScrollViewKeyboardDismissModeOnDrag;
+    [self.view addSubview:scrollView];
+    [scrollView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.edges.equalTo(self.view);
+    }];
+
+    UIView *contentView = [[UIView alloc] init];
+    [scrollView addSubview:contentView];
+    [contentView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.edges.equalTo(scrollView);
+        make.width.equalTo(scrollView);
+    }];
+
+    UITextField *phoneTF = [self cw_field:@"请输入手机号" secure:NO keyboardType:UIKeyboardTypeNumberPad];
+    UITextField *captchaTF = [self cw_field:@"请输入图形验证码" secure:NO keyboardType:UIKeyboardTypeDefault];
+    UIImageView *captchaImg = [[UIImageView alloc] init];
+    captchaImg.backgroundColor = [UIColor whiteColor];
+    captchaImg.contentMode = UIViewContentModeScaleAspectFit;
+    captchaImg.userInteractionEnabled = YES;
+    [captchaImg addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(getTXYZM)]];
+    UITextField *codeTF = [self cw_field:@"请输入验证码" secure:NO keyboardType:UIKeyboardTypeNumberPad];
+    UIButton *codeBtn = [UIButton buttonWithType:UIButtonTypeCustom];
+    [codeBtn setTitle:@"获取验证码" forState:UIControlStateNormal];
+    [codeBtn setTitleColor:[UIColor colorWithRed:0.0078 green:0.7294 blue:0.0 alpha:1.0] forState:UIControlStateNormal];
+    codeBtn.titleLabel.font = [MyTool FONT:13];
+    codeBtn.layer.cornerRadius = 6.0f;
+    codeBtn.layer.borderWidth = 0.5f;
+    codeBtn.layer.borderColor = [UIColor colorWithRed:0.0078 green:0.7294 blue:0.0 alpha:1.0].CGColor;
+    [codeBtn addTarget:self action:@selector(getCodeAction:) forControlEvents:UIControlEventTouchUpInside];
+    UITextField *pwdTF = [self cw_field:(self.type == 1 ? @"请输入密码（6-16位英文+数字）" : @"请输入新密码（6-16位英文+数字）") secure:YES keyboardType:UIKeyboardTypeDefault];
+    UITextField *pwd2TF = [self cw_field:(self.type == 1 ? @"请确认密码" : @"请确认新密码") secure:YES keyboardType:UIKeyboardTypeDefault];
+    UITextField *nickNameTF = nil;
     if (self.type == 1) {
-        self.forgetView.hidden = YES;
-    }else{
-        self.contentView.hidden = YES;
-        if (![MyTool isNULL:[MyTool getLastLoginUserName]]) {
-            self.forget_phoneTF.text = [MyTool getLastLoginUserName];
-        }
+        nickNameTF = [self cw_field:@"请输入昵称" secure:NO keyboardType:UIKeyboardTypeDefault];
     }
-    
-    UITapGestureRecognizer * tap = [[UITapGestureRecognizer alloc]initWithTarget:self action:@selector(getTXYZM)];
-    [self.codeImg2 addGestureRecognizer:tap];
+    UIButton *submitBtn = [UIButton buttonWithType:UIButtonTypeCustom];
+    [submitBtn setTitle:(self.type == 1 ? @"注册" : @"确认") forState:UIControlStateNormal];
+    [submitBtn setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+    submitBtn.backgroundColor = [UIColor colorWithRed:0.0078 green:0.7294 blue:0.0 alpha:1.0];
+    submitBtn.titleLabel.font = [MyTool FONT:16];
+    submitBtn.layer.cornerRadius = 6.0f;
+    submitBtn.layer.masksToBounds = YES;
+    [submitBtn addTarget:self action:@selector(registerAction:) forControlEvents:UIControlEventTouchUpInside];
+
+    [contentView addSubview:phoneTF];
+    [contentView addSubview:captchaTF];
+    [contentView addSubview:captchaImg];
+    [contentView addSubview:codeTF];
+    [contentView addSubview:codeBtn];
+    [contentView addSubview:pwdTF];
+    [contentView addSubview:pwd2TF];
+    if (nickNameTF) {
+        [contentView addSubview:nickNameTF];
+    }
+    [contentView addSubview:submitBtn];
+
+    self.phoneTF = phoneTF;
+    self.forget_phoneTF = phoneTF;
+    self.txTF = captchaTF;
+    self.txTF2 = captchaTF;
+    self.codeTF = codeTF;
+    self.forget_codeTF = codeTF;
+    self.pwdTF = pwdTF;
+    self.forget_pwdTF = pwdTF;
+    self.pwdTF2 = pwd2TF;
+    self.forget_pwdTF2 = pwd2TF;
+    self.nickNameTF = nickNameTF;
+    self.codeImg = captchaImg;
+    self.codeImg2 = captchaImg;
+    self.sendCodeBtn = codeBtn;
+    self.forget_sendCodeBtn = codeBtn;
+
+    [phoneTF mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(contentView).offset(24);
+        make.left.equalTo(contentView).offset(20);
+        make.right.equalTo(contentView).offset(-20);
+        make.height.mas_equalTo(44);
+    }];
+    [captchaImg mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(phoneTF.mas_bottom).offset(12);
+        make.right.equalTo(contentView).offset(-20);
+        make.width.mas_equalTo(100);
+        make.height.mas_equalTo(44);
+    }];
+    [captchaTF mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(phoneTF.mas_bottom).offset(12);
+        make.left.equalTo(contentView).offset(20);
+        make.right.equalTo(captchaImg.mas_left).offset(-10);
+        make.height.mas_equalTo(44);
+    }];
+    [codeBtn mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(captchaImg.mas_bottom).offset(12);
+        make.right.equalTo(contentView).offset(-20);
+        make.width.mas_equalTo(100);
+        make.height.mas_equalTo(44);
+    }];
+    [codeTF mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(captchaImg.mas_bottom).offset(12);
+        make.left.equalTo(contentView).offset(20);
+        make.right.equalTo(codeBtn.mas_left).offset(-10);
+        make.height.mas_equalTo(44);
+    }];
+    if (nickNameTF) {
+        [nickNameTF mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.top.equalTo(codeTF.mas_bottom).offset(12);
+            make.left.equalTo(contentView).offset(20);
+            make.right.equalTo(contentView).offset(-20);
+            make.height.mas_equalTo(44);
+        }];
+        [pwdTF mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.top.equalTo(nickNameTF.mas_bottom).offset(12);
+            make.left.equalTo(contentView).offset(20);
+            make.right.equalTo(contentView).offset(-20);
+            make.height.mas_equalTo(44);
+        }];
+    } else {
+        [pwdTF mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.top.equalTo(codeTF.mas_bottom).offset(12);
+            make.left.equalTo(contentView).offset(20);
+            make.right.equalTo(contentView).offset(-20);
+            make.height.mas_equalTo(44);
+        }];
+    }
+    [pwd2TF mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(pwdTF.mas_bottom).offset(12);
+        make.left.equalTo(contentView).offset(20);
+        make.right.equalTo(contentView).offset(-20);
+        make.height.mas_equalTo(44);
+    }];
+    [submitBtn mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(pwd2TF.mas_bottom).offset(24);
+        make.left.equalTo(contentView).offset(20);
+        make.right.equalTo(contentView).offset(-20);
+        make.height.mas_equalTo(46);
+        make.bottom.equalTo(contentView).offset(-30);
+    }];
+
+    if (self.type == 2 && ![MyTool isNULL:[MyTool getLastLoginUserName]]) {
+        self.forget_phoneTF.text = [MyTool getLastLoginUserName];
+    }
 }
 
 -(void)getTXYZM{
