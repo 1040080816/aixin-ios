@@ -571,7 +571,7 @@
                     UIAlertController *sheet = [UIAlertController alertControllerWithTitle:nil message:nil preferredStyle:UIAlertControllerStyleActionSheet];
                     [sheet addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"delete", @"deleting member...") style:UIAlertActionStyleDestructive handler:^(UIAlertAction * _Nonnull action) {
                         NSInteger index = self->_selectedContact.index;
-                        [self->_selectedContact deleteContact:index];
+                        self->_selectedContact.deleteContact(index);
                         self->_selectedContact = nil;
                     }]];
                     [sheet addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"friend.block", @"add to black list") style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
