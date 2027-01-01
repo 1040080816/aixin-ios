@@ -1005,6 +1005,18 @@
     //return [MyBaseAPI post:[NSString stringWithFormat:@"%@/wallet/forgetPwd",mainUrl_Base] params:params success:SUCCESS failure:FAILURE];
 }
 
+#pragma mark - 忘记支付密码（登录密码校验）
++(void)AppForgetPayPsd:(NSString *)payPsdStr WithLoginPwd:(NSString *)loginPwd WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE{
+    NSMutableDictionary *params = [[NSMutableDictionary alloc]initWithObjectsAndKeys:payPsdStr,@"newPayPwd",loginPwd ?: @"",@"loginPwd",[NSString stringWithFormat:@"%@",dAppManager.currentUser.phone],@"phone",nil];
+    [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/wallet/forgetPwd",mainUrl_Base] Param:params Result:SUCCESS FailureBlock:FAILURE];
+}
+
+#pragma mark - 校验登录密码
++(void)AppVerifyLoginPwdWithPhone:(NSString *)phone WithPwd:(NSString *)pwd WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE{
+    NSDictionary *params = @{@"phone":phone ?: @"", @"pwd":pwd ?: @""};
+    [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/user/verifyPwd",mainUrl_Base] Param:params Result:SUCCESS FailureBlock:FAILURE];
+}
+
 #pragma mark - 忘记密码
 +(void)AppForGetPasswordWithPhone:(NSString *)phone WithpassWord:(NSString *)passWord Withcode:(NSString *)code WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE{
     NSMutableDictionary *params = [[NSMutableDictionary alloc]initWithObjectsAndKeys:phone,@"phone",passWord,@"newPwd",code,@"authCode",nil];

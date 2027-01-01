@@ -40,6 +40,7 @@ typedef void(^ZCZChangePayPSDControllerBlcok_reloadUserModel)();
 @property (nonatomic,assign) NSInteger isAddPsd;//0 设置 1 修改  2忘记
 
 @property (nonatomic,strong) NSString* authCode;//忘记密码的验证码
+@property (nonatomic,strong) NSString* loginPwd;//忘记支付密码时用于校验的登录密码
 
 @property (nonatomic,copy) ZCZChangePayPSDControllerBlcok_reloadUserModel changePayPSDControllerBlcok_reloadUserModel;
 @property (weak, nonatomic) IBOutlet UILabel *setLabel;

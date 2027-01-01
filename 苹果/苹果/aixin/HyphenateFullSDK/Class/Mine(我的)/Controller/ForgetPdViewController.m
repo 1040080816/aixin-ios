@@ -16,6 +16,7 @@
 @property (nonatomic,strong)UITextField *yzTF;
 @property (nonatomic,strong)UIButton *getCodeBtn;
 @property(nonatomic,strong)UIButton *registerBtn;
+@property (nonatomic,strong)UITextField *loginPwdTF;
 //定时器
 @property (strong,nonatomic)NSTimer *timer;
 // 时间
@@ -36,10 +37,56 @@
     self.view.backgroundColor = [UIColor colorWithRed:242.0/255 green:242.0/255 blue:242.0/255 alpha:1.0];//[UIColor colorWithRed:247/255.0 green:247/255.0 blue:247/255.0 alpha:1.0];
     if (_isPayPsd) {
         self.title = @"找回支付密码";
+        [self configPayPsdUI];
     }else{
          self.title = @"忘记密码";
+        [self configOldUI];
     }
-    
+}
+
+// 找回支付密码：校验登录密码
+-(void)configPayPsdUI{
+    UIView *view1 = [[UIView alloc]init];
+    view1.backgroundColor = [UIColor whiteColor];
+    view1.layer.masksToBounds = YES;
+    view1.layer.cornerRadius = 4;
+    [self.view addSubview:view1];
+    [view1 mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(self.view).offset(20);
+        make.left.equalTo(self.view).offset(15);
+        make.right.equalTo(self.view).offset(-15);
+        make.height.mas_equalTo(40);
+    }];
+    self.loginPwdTF = [[UITextField alloc]init];
+    self.loginPwdTF.placeholder = @"请输入登录密码";
+    self.loginPwdTF.font = [MyTool FONT:14];
+    self.loginPwdTF.secureTextEntry = YES;
+    [view1 addSubview:self.loginPwdTF];
+    [self.loginPwdTF mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.equalTo(view1).offset(24);
+        make.right.equalTo(view1).offset(-24);
+        make.top.bottom.equalTo(view1);
+    }];
+
+    self.registerBtn = [[UIButton alloc]init];
+    [self.registerBtn setTitle:@"确认" forState:UIControlStateNormal];
+    [self.registerBtn setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+    self.registerBtn.selected = NO;
+    [self.registerBtn setBackgroundColor:DH_Color_UIColorFromRGB(0xD63D1D)];
+    [self.registerBtn addTarget:self action:@selector(registerBtnClick) forControlEvents:UIControlEventTouchUpInside];
+    self.registerBtn.layer.cornerRadius = 3;
+    self.registerBtn.titleLabel.font = [UIFont systemFontOfSize:14 weight:UIFontWeightSemibold];
+    self.registerBtn.layer.masksToBounds = YES;
+    [self.view addSubview:self.registerBtn];
+    [self.registerBtn mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(view1.mas_bottom).offset(30);
+        make.left.equalTo(self.view).offset(15);
+        make.right.equalTo(self.view).offset(-15);
+        make.height.mas_equalTo(40);
+    }];
+}
+
+-(void)configOldUI{
     UIView *view1 = [[UIView alloc]init];
     view1.backgroundColor = [UIColor whiteColor];
     view1.layer.masksToBounds = YES;
@@ -192,6 +239,28 @@
 }
 -(void)registerBtnClick{
     if (self.isPayPsd == 1) {
+        if (self.loginPwdTF.text.length == 0) {
+            [SVProgressHUD showInfoWithStatus:@"请输入登录密码"];
+            return;
+        }
+        [self.view endEditing:YES];
+        WS(weakSelf)
+        [SVProgressHUD showWithStatus:@"正在验证"];
+        [MyAPI AppVerifyLoginPwdWithPhone:[NSString stringWithFormat:@"%@",dAppManager.currentUser.phone] WithPwd:self.loginPwdTF.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+            DHResultModel * retmodel = [DHResultModel dh_setModelByData:json];
+            if (retmodel.retSuccess) {
+                [SVProgressHUD dismiss];
+                ZCZChangePayPSDController * payPSDVC = [[ZCZChangePayPSDController alloc]init];
+                payPSDVC.isAddPsd = 2;
+                payPSDVC.loginPwd = weakSelf.loginPwdTF.text;
+                [weakSelf.navigationController pushViewController:payPSDVC animated:NO];
+            }else{
+                [SVProgressHUD showInfoWithStatus:retmodel.retMsg];
+            }
+        } WithFailure:^(NSError * _Nonnull error) {
+            [SVProgressHUD showErrorWithStatus:@"请求失败，请稍后尝试"];
+        }];
+    }else{
         if (self.phoneTF.text.length == 0) {
             [SVProgressHUD showInfoWithStatus:@"请输入图形验证码"];
             return;
@@ -205,46 +274,6 @@
         payPSDVC.isAddPsd = 2;
         payPSDVC.authCode = self.yzTF.text;
         [self.navigationController pushViewController:payPSDVC animated:NO];
-    }else{
-//        if ([MyTool JudgeIsEmpty:self.phoneTF.text]) {
-//            [MBProgressHUD showError:@"手机号不能为空"];
-//        }
-//        if ([MyTool JudgeIsEmpty:self.yzTF.text]){
-//            [MBProgressHUD showError:@"验证码不能为空"];
-//        }
-//        if ([MyTool JudgeIsEmpty:self.pdTF.text]){
-//            [MBProgressHUD showError:@"密码不能为空"];
-//        }
-//        if (![MyTool isValidateMobile:self.phoneTF.text]){
-//            [MBProgressHUD showError:@"请输入正确格式手机号"];
-//        }
-//        if (self.pdTF.text.length<6 || self.pdTF.text.length>16){
-//            [MBProgressHUD showError:@"密码格式为6-16个字符"];
-//        }
-//        __weak typeof(self) weakself = self;
-//        if (_isPayPsd) {
-//
-//
-//
-//        }else{
-//
-//            [MyAPI AppForGetPasswordWithPhone:self.phoneTF.text WithpassWord:self.pdTF.text Withcode:self.yzTF.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
-//                NSDictionary *dic = (NSDictionary *)json;
-//                NSString *result = [NSString stringWithFormat:@"%@",[dic objectForKey:result_Paramter]];
-//                NSString *message = [NSString stringWithFormat:@"%@",[dic objectForKey:message_Paramter]];
-//                NSLog(@"---------%@",dic);
-//                if ([result isEqualToString:@"0"]){
-//                    [weakself showHint:@"修改成功"];
-//                    [weakself.navigationController popViewControllerAnimated:YES];
-//                }else{
-//                    [weakself hideHud];
-//                    [MBProgressHUD showError:message];
-//                }
-//            } WithFailure:^(NSError * _Nonnull error) {
-//                [weakself hideHud];
-//                [MBProgressHUD showSuccess:@"修改失败，请稍后重试" toView:self.view];
-//            }];
-//        }
     }
 }
 @end

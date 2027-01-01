@@ -281,6 +281,8 @@ typedef void(^FAILURE_BLOCK)(NSError * _Nonnull error);
 +(void)AppChangePayPsd:(NSString *)payPsdStr WithOldPayPsdStr:(NSString *)oldPassword WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE;
 //忘记支付密码
 +(void)AppForgetPayPsd:(NSString *)payPsdStr WithPhoneCode:(NSString *)phoneCode WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE;
++(void)AppForgetPayPsd:(NSString *)payPsdStr WithLoginPwd:(NSString *)loginPwd WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE;
++(void)AppVerifyLoginPwdWithPhone:(NSString *)phone WithPwd:(NSString *)pwd WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE;
 
 //忘记密码
 +(NSURLSessionDataTask *)AppForGetPasswordWithPhone:(NSString *)phone WithpassWord:(NSString *)passWord Withcode:(NSString *)code WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE;

@@ -274,6 +274,22 @@
             [SVProgressHUD showInfoWithStatus:@"设置失败"];
         }];
     }else if (_isAddPsd==2) {
+        if (self.loginPwd.length > 0) {
+            [MyAPI AppForgetPayPsd:payPsdStr WithLoginPwd:self.loginPwd WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+                DHResultModel * retmodel = [DHResultModel dh_setModelByData:json];
+                if (retmodel.retSuccess) {
+                    [SVProgressHUD showSuccessWithStatus:@"修改成功"];
+                    [weakSelf.navigationController popToViewController:weakSelf.navigationController.viewControllers[weakSelf.navigationController.viewControllers.count-3] animated:YES];
+                }else{
+                    [SVProgressHUD showInfoWithStatus:retmodel.retMsg];
+                    [weakSelf.navigationController popViewControllerAnimated:NO];
+                }
+            } WithFailure:^(NSError * _Nonnull error) {
+                [SVProgressHUD showErrorWithStatus:@"请求失败"];
+                [weakSelf.navigationController popViewControllerAnimated:NO];
+            }];
+            return;
+        }
         [MyAPI AppForgetPayPsd:payPsdStr WithPhoneCode:self.authCode WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
             DHResultModel * retmodel = [DHResultModel dh_setModelByData:json];
             if (retmodel.retSuccess) {
