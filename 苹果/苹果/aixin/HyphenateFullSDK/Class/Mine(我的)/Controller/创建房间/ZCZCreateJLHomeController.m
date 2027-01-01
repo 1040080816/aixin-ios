@@ -66,7 +66,7 @@
     if (![MyTool isObjectNULL:_homeListModel]) {
         __weak typeof(self) weakself = self;
         
-        [MyAPI AppChangeHomeWithHuanxinGroupId:_homeListModel.huanxinGroupId  withNotice:nil WithName:_homeNameTF.text withType:_type WithbagAmount:_redNumTF.text withOdds:nil WithPunishType:punishType WithPassword:_passwordTF.text WithMoneyMin:_redMoneyTF.text WithMoneyMax:_redMoneyTF.text WithRoomBossId:weakSelf.roomBossId WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+        [MyAPI AppChangeHomeWithHuanxinGroupId:_homeListModel.huanxinGroupId  withNotice:nil WithName:_homeNameTF.text withType:_type WithbagAmount:_redNumTF.text withOdds:nil WithPunishType:punishType WithPassword:_passwordTF.text WithMoneyMin:_redMoneyTF.text WithMoneyMax:_redMoneyTF.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
             [weakSelf hideHud];
             NSDictionary *dic = (NSDictionary *)json;
             DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
@@ -87,7 +87,7 @@
         }];
     }else{
         [self showHudInView:self.view hint:@"正在加载"];
-        [MyAPI AppCreateHomeWithName:_homeNameTF.text withType:_type WithbagAmount:_redNumTF.text withOdds:nil WithPunishType:punishType WithPassword:_passwordTF.text WithMoneyMin:_redMoneyTF.text WithMoneyMax:_redMoneyTF.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+        [MyAPI AppCreateHomeWithName:_homeNameTF.text withType:_type WithbagAmount:_redNumTF.text withOdds:nil WithPunishType:punishType WithPassword:_passwordTF.text WithMoneyMin:_redMoneyTF.text WithMoneyMax:_redMoneyTF.text WithRoomBossId:weakSelf.roomBossId WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
             [weakSelf hideHud];
             NSDictionary *dic = (NSDictionary *)json;
             DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
