@@ -337,6 +337,10 @@
     }] resume];
 }
 
++(void)POST_RAW:(NSString *_Nullable)url Param:(NSDictionary *_Nullable)param Result:(void (^_Nullable)(id _Nullable responseObject,NSError * _Nonnull error))resultBlock{
+    [self POST_RAW:url Param:param Result:resultBlock FailureBlock:nil];
+}
+
 /**
  *  上传图片/文件的POST请求
  *

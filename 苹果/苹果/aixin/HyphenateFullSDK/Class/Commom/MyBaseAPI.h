@@ -122,6 +122,7 @@ NS_ASSUME_NONNULL_END
  *
  */
 +(void)POST_RAW:(NSString *_Nullable)url Param:(NSDictionary *_Nullable)param Result:(void (^_Nullable)(id _Nullable responseObject,NSError * _Nonnull error))resultBlock FailureBlock:(void (^_Nullable)(NSError * _Nonnull error))failureBlock;
++(void)POST_RAW:(NSString *_Nullable)url Param:(NSDictionary *_Nullable)param Result:(void (^_Nullable)(id _Nullable responseObject,NSError * _Nonnull error))resultBlock;
 /**
  *  上传图片/文件的POST请求
  *
