@@ -103,7 +103,7 @@
         } else {
             [MBProgressHUD showError:ret.retMsg];
         }
-    } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
+    } WithFailure:^(NSError *error) {
         [KVNProgress dismiss];
         [MBProgressHUD showError:@"连接超时"];
     }];
