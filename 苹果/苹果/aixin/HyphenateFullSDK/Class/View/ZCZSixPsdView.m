@@ -89,7 +89,7 @@
     for (int i = 0 ;i<6;i++) {
         UITextField * tf = [[UITextField alloc]initWithFrame:CGRectMake(i*40.5+0.5, 0.5, 40, 40)];
         tf.backgroundColor = [UIColor whiteColor];
-        tf.secureTextEntry = NO;
+        tf.secureTextEntry = YES;
         tf.textAlignment = NSTextAlignmentCenter;
         tf.font = [MyTool FONT:20];
         tf.layer.borderWidth = 1.0 / [UIScreen mainScreen].scale;
@@ -190,7 +190,11 @@
 -(void)reloadTFView{
     for (int i = 0;i<6;i++) {
         UITextField * tf = [self.inputView viewWithTag:100+i];
-        tf.text = @"";
+        if (self.inputStr.length <= i) {
+            tf.text = @"";
+        }else{
+            tf.text = [self.inputStr substringWithRange:NSMakeRange(i, 1)];
+        }
     }
 }
 
