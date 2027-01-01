@@ -441,11 +441,7 @@
 {
     //设置文本
     NSString *title = @"";
-    if ([MyTool JudgeIsEmpty:self.roomPd]) {
-         title = [NSString stringWithFormat:@"房间号为:%@",self.roomId];
-    }else{
-         title = [NSString stringWithFormat:@"房间号为:%@ 房间密码为:%@",self.roomId,self.roomPd];
-    }
+    title = [NSString stringWithFormat:@"房间号为:%@",self.roomId];
     NSString *content = @"";
     if ([self.roomType isEqualToString:homeName_CL]) {
         content = [NSString stringWithFormat:@"%@%@ %@个包 倍率为:%@ ",self.bagMoney,moneyStr_normal,self.bagAcount,self.multiple];;
@@ -908,7 +904,7 @@
     if (section == 0) {
         return 2;
     }else{
-        return 10;
+        return 7;
     }
     
 }
@@ -924,7 +920,12 @@
             return self.scrollView.frame.size.height + 20;
         }
     }else{
-        if (row == 9) {
+        if (row == 4) {
+            NSString *notice = _homeListModel.notice.length > 0 ? _homeListModel.notice : @"暂无公告";
+            CGFloat width = self.view.width - 30.0;
+            CGRect rect = [notice boundingRectWithSize:CGSizeMake(width, CGFLOAT_MAX) options:NSStringDrawingUsesLineFragmentOrigin attributes:@{NSFontAttributeName:[MyTool FONT:14]} context:nil];
+            return 50.0 + ceil(rect.size.height) + 16.0;
+        }else if (row == 6) {
             return 80;
         }else {
             return 50;
@@ -937,7 +938,7 @@
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
     if (indexPath.section == 0) {
-        static NSString *CellIdentifier = @"Cell";
+        NSString *CellIdentifier = indexPath.row == 0 ? @"MemberHeaderCell" : @"MemberGridCell";
         UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
         
         if (cell == nil) {
@@ -966,6 +967,17 @@
             cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:CellIdentifier];
         }
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
+        
+        for (UIView *subview in cell.contentView.subviews) {
+            if (subview.tag == 4001) {
+                [subview removeFromSuperview];
+            }
+        }
+        for (UIView *subview in cell.subviews) {
+            if (subview.tag == 4002) {
+                [subview removeFromSuperview];
+            }
+        }
         
         if(indexPath.row == 0){
             cell.textLabel.text = @"房间名称";
@@ -1011,22 +1023,27 @@
         }else if(indexPath.row == 4){
             cell.textLabel.text = @"房间公告";
             cell.textLabel.font = [MyTool FONT:16];
-            UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
+            cell.detailTextLabel.text = @"点击编辑";
+            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+
+            NSString *notice = _homeListModel.notice.length > 0 ? _homeListModel.notice : @"暂无公告";
+            CGFloat width = self.view.width - 30.0;
+            CGRect rect = [notice boundingRectWithSize:CGSizeMake(width, CGFLOAT_MAX) options:NSStringDrawingUsesLineFragmentOrigin attributes:@{NSFontAttributeName:[MyTool FONT:14]} context:nil];
+            CGFloat cellHeight = 50.0 + ceil(rect.size.height) + 16.0;
+            UILabel *noticeLabel = [[UILabel alloc] initWithFrame:CGRectMake(15, 34, width, cellHeight - 44)];
+            noticeLabel.tag = 4001;
+            noticeLabel.numberOfLines = 0;
+            noticeLabel.font = [MyTool FONT:14];
+            noticeLabel.textColor = [UIColor colorWithRed:0.35 green:0.35 blue:0.35 alpha:1.0];
+            noticeLabel.text = notice;
+            [cell.contentView addSubview:noticeLabel];
+
+            UIView *line1 = [[UIView alloc] initWithFrame:CGRectMake(15, cellHeight - 1, self.view.width, 1)];
+            line1.tag = 4002;
             line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
             [cell addSubview:line1];
-            cell.detailTextLabel.text = _homeListModel.notice.length > 0 ? _homeListModel.notice : @"未设置";
-            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             return cell;
         }else if(indexPath.row == 5){
-            cell.textLabel.text = @"房间密码";
-            cell.textLabel.font = [MyTool FONT:16];
-            UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
-            line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
-            [cell addSubview:line1];
-            cell.detailTextLabel.text = _homeListModel.password.length > 0 ? @"已设置" : @"未设置";
-            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
-            return cell;
-        }else if(indexPath.row == 6){
             cell.textLabel.text = @"房间福利";
             cell.textLabel.font = [MyTool FONT:16];
             UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
@@ -1035,25 +1052,7 @@
             cell.detailTextLabel.text = [_homeListModel.isWelfare isEqualToString:@"1"] ? @"开启" : @"关闭";
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             return cell;
-        }else if(indexPath.row == 7){
-            cell.textLabel.text = @"平台公告";
-            cell.textLabel.font = [MyTool FONT:16];
-            UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
-            line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
-            [cell addSubview:line1];
-            cell.detailTextLabel.text = @"查看";
-            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
-            return cell;
-        }else if(indexPath.row == 8){
-            cell.textLabel.text = @"群资料";
-            cell.textLabel.font = [MyTool FONT:16];
-            UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
-            line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
-            [cell addSubview:line1];
-            cell.detailTextLabel.text = @"点击编辑";
-            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
-            return cell;
-        }else if(indexPath.row == 9){
+        }else if(indexPath.row == 6){
             ExitCell *cell = [_tableView dequeueReusableCellWithIdentifier:@"ExitCell" forIndexPath:indexPath];
             if(cell == nil){
                 cell = [[ExitCell alloc]initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"ExitCell"];
@@ -1128,7 +1127,6 @@
                 vc.roomAvatar = main_ImageURLWithDetail(_homeListModel.roomImg);
             }
             vc.roomChatId = self.chatroomId;
-            vc.roomPassword = _homeListModel.password;
             vc.roomType = [_homeListModel.type integerValue];
             [self.navigationController pushViewController:vc animated:YES];
         }else if (indexPath.row == 4){
@@ -1144,11 +1142,6 @@
             changingController.roomMasterName = self.roomMasterNickName;
             [self.navigationController pushViewController:changingController animated:YES];
         }else if (indexPath.row == 5){
-            NSString *pwd = self.homeListModel.password.length > 0 ? self.homeListModel.password : @"未设置";
-            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"房间密码" message:[NSString stringWithFormat:@"当前房间密码：%@", pwd] preferredStyle:UIAlertControllerStyleAlert];
-            [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
-            [self presentViewController:alert animated:YES completion:nil];
-        }else if (indexPath.row == 6){
             NSString *welfare = [self.homeListModel.isWelfare isEqualToString:@"1"] ? @"开启" : @"关闭";
             NSString *welfareType = self.homeListModel.welfareType.length > 0 ? self.homeListModel.welfareType : @"无";
             NSString *punish = self.homeListModel.punishType.length > 0 ? self.homeListModel.punishType : @"无";
@@ -1158,23 +1151,8 @@
             UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"房间设置" message:msg preferredStyle:UIAlertControllerStyleAlert];
             [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
             [self presentViewController:alert animated:YES completion:nil];
-        }else if (indexPath.row == 7){
-            RoomPlatformNoticeViewController *vc = [[RoomPlatformNoticeViewController alloc] init];
-            vc.roomId = self.homeListModel.id;
-            [self.navigationController pushViewController:vc animated:YES];
-        }else if (indexPath.row == 8){
-            if (![self canEditRoomInfo]) {
-                UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"群资料" message:@"仅群主或管理员可编辑群资料" preferredStyle:UIAlertControllerStyleAlert];
-                [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
-                [self presentViewController:alert animated:YES completion:nil];
-                return;
-            }
-            RoomGroupInfoViewController *vc = [[RoomGroupInfoViewController alloc] init];
-            vc.homeListModel = self.homeListModel;
-            [self.navigationController pushViewController:vc animated:YES];
-        }else if (indexPath.row == 9){
-            //        GroupSettingViewController *settingController = [[GroupSettingViewController alloc] initWithGroup:_chatGroup];
-            //        [self.navigationController pushViewController:settingController animated:YES];
+        }else if (indexPath.row == 6){
+            // exit handled by ExitCell
         }
     }
 }
