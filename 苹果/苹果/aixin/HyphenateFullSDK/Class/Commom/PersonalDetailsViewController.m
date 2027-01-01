@@ -7,6 +7,7 @@
 //
 
 #import "PersonalDetailsViewController.h"
+#import "MyAPI.h"
 
 @interface PersonalDetailsViewController ()
 
