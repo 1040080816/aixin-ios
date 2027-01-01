@@ -384,7 +384,7 @@
     _inputTextView = [[EaseTextView alloc] initWithFrame:CGRectMake(self.horizontalPadding, self.verticalPadding, self.frame.size.width - self.verticalPadding * 2, self.frame.size.height - self.verticalPadding * 2)];
     _inputTextView.autoresizingMask = UIViewAutoresizingFlexibleHeight;
     _inputTextView.scrollEnabled = YES;
-    _inputTextView.returnKeyType = UIReturnKeySend;
+    _inputTextView.returnKeyType = UIReturnKeyDefault;
     _inputTextView.enablesReturnKeyAutomatically = YES; // UITextView内部判断send按钮是否可以用
     ZCZHomeListModel *homeListModel = [ZCZHomeListModel mj_objectWithKeyValues:[MyTool getHomeMsgFromHomeId:_conversationId]];
     if (_chatBarType == EMChatToolbarTypeGroup) {
@@ -430,7 +430,7 @@
     }
     
     EaseChatToolbarItem *styleItem = [[EaseChatToolbarItem alloc] initWithButton:styleChangeButton withView:nil];
-    [self setInputViewLeftItems:@[styleItem]];
+    [self setInputViewLeftItems:@[]];
     
     //record
     self.recordButton = [[UIButton alloc] initWithFrame:self.inputTextView.frame];

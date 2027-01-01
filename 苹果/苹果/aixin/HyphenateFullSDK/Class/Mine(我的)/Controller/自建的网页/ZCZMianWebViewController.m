@@ -30,7 +30,13 @@
     
     _promptUrlString = @"";
     self.webView.delegate = self;
-    self.webView.backgroundColor = [UIColor whiteColor];
+    self.webView.backgroundColor = [UIColor colorWithRed:255/255.0 green:77/255.0 blue:87/255.0 alpha:1.0];
+    self.webView.scrollView.backgroundColor = [UIColor colorWithRed:255/255.0 green:77/255.0 blue:87/255.0 alpha:1.0];
+    if (@available(iOS 11.0, *)) {
+        self.webView.scrollView.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
+    }
+    self.webView.scrollView.contentInset = UIEdgeInsetsZero;
+    self.webView.scrollView.scrollIndicatorInsets = UIEdgeInsetsZero;
     self.webView.delegate = self;
     
     [self getwebUrl];

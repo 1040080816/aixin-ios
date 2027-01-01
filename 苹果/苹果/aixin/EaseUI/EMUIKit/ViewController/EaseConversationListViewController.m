@@ -185,7 +185,7 @@
         
         cell.model = model;
         
-        cell.titleLabelFont=[UIFont systemFontOfSize:16.0f weight:UIFontWeightMedium];
+        cell.titleLabelFont=[MyTool FONT:17];
         cell.titleLabel.lineBreakMode = NSLineBreakByTruncatingTail;
         cell.titleLabel.numberOfLines = 1;
         cell.detailLabelFont=[MyTool FONT:15];
