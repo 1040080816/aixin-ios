@@ -108,7 +108,7 @@ typedef void(^FAILURE_BLOCK)(NSError * _Nonnull error);
 //创建房间
 +(NSURLSessionDataTask *)AppCreateRoomWithName:(NSString *)name WithbagAmount:(NSString *)bagAmount WithMoney:(NSString *)money  WithPunishmentMoney:(NSString *)punishmentMoney WithIsWelfare:(NSString *)isWelfare WithHomeType:(NSString *)type WithWelfareType:(NSString *)welfareType withPunishType:(NSInteger)punishType WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
 #pragma mark - 创建房间---！！！
-+(NSURLSessionDataTask *)AppCreateHomeWithName:(NSString *)name withType:(NSString *)type WithbagAmount:(NSString *)amount  withOdds:(NSString *)odds WithPunishType:(NSString *)punishType WithPassword:(NSString *)password WithMoneyMin:(NSString *)moneyMin WithMoneyMax:(NSString *)moneyMax WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
++(NSURLSessionDataTask *)AppCreateHomeWithName:(NSString *)name withType:(NSString *)type WithbagAmount:(NSString *)amount  withOdds:(NSString *)odds WithPunishType:(NSString *)punishType WithPassword:(NSString *)password WithMoneyMin:(NSString *)moneyMin WithMoneyMax:(NSString *)moneyMax WithRoomBossId:(NSString *)roomBossId WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
 #pragma mark - 支付宝信息添加---！！！
 +(void)AppAlipayCreateWithNum:(NSString *)alipayNum WithName:(NSString *)name WithMoney:(NSString *)money WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE;
 #pragma mark - 银行卡信息添加---！！！
@@ -142,7 +142,6 @@ typedef void(^FAILURE_BLOCK)(NSError * _Nonnull error);
 +(void)AppJoinRoomWithGroupId:(NSString *)groupId withPassword:(NSString *)password  WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE;
 
 //发红包
-+(NSURLSessionDataTask *)AppGiveRedPackageWithRoomId:(NSString *)roomId WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
 
 #pragma mark - 发红包--新的
 +(NSURLSessionDataTask *)AppSendRed_huanxinGroupId:(NSString *)huanxinGroupId WithPayPassword:(NSString *)payPassword WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
@@ -197,6 +196,8 @@ typedef void(^FAILURE_BLOCK)(NSError * _Nonnull error);
 //获取用户加入的所有房间
 +(NSURLSessionDataTask *)AppGetUserJoinRoomWithLoginName:(NSString *)loginName WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
 +(NSURLSessionDataTask *)AppGetUserInviteRoomWithPage:(NSString *)page WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
++(void)AppGetRoomBossListWithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE;
++(void)AppGetRoomNoticesWithRoomId:(NSString *)roomId WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE;
 //批量添加成员到房间
 +(NSURLSessionDataTask *)AppBatchAddCustomerWithRoomId:(NSString *)roomid WithNames :(NSString *)names WithType:(NSString *)type WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
 //轮播图
@@ -299,7 +300,6 @@ typedef void(^FAILURE_BLOCK)(NSError * _Nonnull error);
 +(NSURLSessionDataTask *)AppsendRedBagThunderWithId:(NSString *)roomId WithType:(NSString *)type WithbombPoint:(NSString *)bombPoint WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
 +(NSURLSessionDataTask *)AppDeleteRoomPeopleWithRoomId:(NSString *)roomid WithNames :(NSString *)names WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
 //
-+(NSURLSessionDataTask *)AppGetAllRoomCursorWithPage:(NSString *)pagenum WithCursor:(NSString *)cursor WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
 +(NSURLSessionDataTask *)AppStatusWithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
 //投诉
 +(NSURLSessionDataTask *)AppComplainWithDesc:(NSString *)desc WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;

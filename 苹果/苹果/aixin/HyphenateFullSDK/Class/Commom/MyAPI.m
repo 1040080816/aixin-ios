@@ -136,7 +136,7 @@
 }
 
 #pragma mark - 创建房间---！！！
-+(NSURLSessionDataTask *)AppCreateHomeWithName:(NSString *)name withType:(NSString *)type WithbagAmount:(NSString *)amount  withOdds:(NSString *)odds WithPunishType:(NSString *)punishType WithPassword:(NSString *)password WithMoneyMin:(NSString *)moneyMin WithMoneyMax:(NSString *)moneyMax WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE{
++(NSURLSessionDataTask *)AppCreateHomeWithName:(NSString *)name withType:(NSString *)type WithbagAmount:(NSString *)amount  withOdds:(NSString *)odds WithPunishType:(NSString *)punishType WithPassword:(NSString *)password WithMoneyMin:(NSString *)moneyMin WithMoneyMax:(NSString *)moneyMax WithRoomBossId:(NSString *)roomBossId WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE{
     NSMutableDictionary *params = [NSMutableDictionary dictionary];
     [params setObject:name forKey:@"name"];
     [params setObject:type forKey:@"type"];
@@ -152,6 +152,9 @@
     }
     if (![MyTool isNULL:odds]) {
         [params setObject:odds forKey:@"odds"];
+    }
+    if (![MyTool isNULL:roomBossId]) {
+        [params setObject:roomBossId forKey:@"roomBossId"];
     }
     NSLog(@"%@",params);
     
@@ -359,11 +362,6 @@
 }
 
 //获取当前App所有房间
-+(NSURLSessionDataTask *)AppGetAllRoomCursorWithPage:(NSString *)pagenum WithCursor:(NSString *)cursor WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE{
-    NSMutableDictionary *params = [[NSMutableDictionary alloc]initWithObjectsAndKeys:pagenum,@"pagenum",cursor,@"cursor",nil];
-    NSLog(@"%@",params);
-    return [MyBaseAPI post:[NSString stringWithFormat:@"%@/mobile/room/index",mainUrl_Base] params:params success:SUCCESS failure:FAILURE];
-}
 #pragma mark - 添加新成员到房间
 +(void)AppJoinRoomWithGroupId:(NSString *)groupId withPassword:(NSString *)password  WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE{
     NSMutableDictionary *params = [[NSMutableDictionary alloc]initWithObjectsAndKeys:groupId,@"groupId",nil];
@@ -375,11 +373,6 @@
     //return [MyBaseAPI post:[NSString stringWithFormat:@"%@/room/addUserToRoom",mainUrl_Base] params:params success:SUCCESS failure:FAILURE];
 }
 //发红包
-+(NSURLSessionDataTask *)AppGiveRedPackageWithRoomId:(NSString *)roomId  WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE{
-    NSMutableDictionary *params = [[NSMutableDictionary alloc]initWithObjectsAndKeys:roomId,@"id",homeType_DZ,@"type",nil];
-    NSLog(@"%@",params);
-    return [MyBaseAPI post:[NSString stringWithFormat:@"%@/mobile/send/sendRedBag",mainUrl_Base] params:params success:SUCCESS failure:FAILURE];
-}
 
 #pragma mark - 发红包--新的--接龙
 +(NSURLSessionDataTask *)AppSendRed_huanxinGroupId:(NSString *)huanxinGroupId WithPayPassword:(NSString *)payPassword WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE{
@@ -577,6 +570,18 @@
 +(NSURLSessionDataTask *)AppGetUserInviteRoomWithPage:(NSString *)page WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE{
     NSMutableDictionary *params = [[NSMutableDictionary alloc]initWithObjectsAndKeys:page,@"pageNum",@"20",@"pageSize",nil];
     return [MyBaseAPI post:[NSString stringWithFormat:@"%@/room/listUserInviteRoom",mainUrl_Base] params:params success:SUCCESS failure:FAILURE];
+}
+
++(void)AppGetRoomBossListWithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE{
+    [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/user/findRoomBoos",mainUrl_Base] Param:nil Result:SUCCESS FailureBlock:FAILURE];
+}
+
++(void)AppGetRoomNoticesWithRoomId:(NSString *)roomId WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE{
+    NSMutableDictionary *params = [NSMutableDictionary dictionary];
+    if (roomId.length > 0) {
+        [params setObject:@([roomId integerValue]) forKey:@"roomId"];
+    }
+    [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/sysNotice/roomNotice",mainUrl_Base] Param:params Result:SUCCESS FailureBlock:FAILURE];
 }
 //批量添加成员到房间
 +(NSURLSessionDataTask *)AppBatchAddCustomerWithRoomId:(NSString *)roomid WithNames :(NSString *)names WithType:(NSString *)type WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE{

@@ -11,6 +11,8 @@
 @interface ZCZCreateCLHomeController ()
 
 @property (nonatomic,strong) NSMutableArray<ZCZWelfareModel *> *dataSource_ph;
+@property (nonatomic,copy) NSString *roomBossId;
+@property (nonatomic,copy) NSString *roomBossName;
 
 @end
 
@@ -63,7 +65,7 @@
     if (![MyTool isObjectNULL:_homeListModel]) {
         __weak typeof(self) weakself = self;
         
-        [MyAPI AppChangeHomeWithHuanxinGroupId:_homeListModel.huanxinGroupId  withNotice:nil WithName:_homeNameTF.text withType:_type WithbagAmount:_redNumTF.text withOdds:_rateTF.text WithPunishType:nil WithPassword:_passwordTF.text WithMoneyMin:_redMoney_minTF.text WithMoneyMax:_redMoney_maxTF.text WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+        [MyAPI AppChangeHomeWithHuanxinGroupId:_homeListModel.huanxinGroupId  withNotice:nil WithName:_homeNameTF.text withType:_type WithbagAmount:_redNumTF.text withOdds:_rateTF.text WithPunishType:nil WithPassword:_passwordTF.text WithMoneyMin:_redMoney_minTF.text WithMoneyMax:_redMoney_maxTF.text WithRoomBossId:weakSelf.roomBossId WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
             [weakSelf hideHud];
             NSDictionary *dic = (NSDictionary *)json;
             DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
@@ -135,7 +137,54 @@
             [self getOnlyStrWithParentCode:@"MINE_RED_BAG" AndItemCode:nil AndStatus:2];
         }
     }
+    if ([MyTool isObjectNULL:_homeListModel]) {
+        self.roomBossId = self.userModel.userid;
+        self.roomBossName = self.userModel.nickName;
+        UIBarButtonItem *bossItem = [[UIBarButtonItem alloc] initWithTitle:(self.roomBossName.length > 0 ? self.roomBossName : @"选择群主") style:UIBarButtonItemStylePlain target:self action:@selector(selectRoomBoss)];
+        self.navigationItem.rightBarButtonItem = bossItem;
+    }
 
+}
+
+- (void)selectRoomBoss {
+    __weak typeof(self) weakSelf = self;
+    [MyAPI AppGetRoomBossListWithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+        DHResultModel *ret = [DHResultModel dh_setModelByData:json];
+        if (!ret.retSuccess) {
+            [MBProgressHUD showError:ret.retMsg];
+            return;
+        }
+        NSArray *list = [ret.retData isKindOfClass:[NSArray class]] ? ret.retData : @[];
+        UIAlertController *sheet = [UIAlertController alertControllerWithTitle:@"选择群主" message:nil preferredStyle:UIAlertControllerStyleActionSheet];
+        [sheet addAction:[UIAlertAction actionWithTitle:[NSString stringWithFormat:@"我自己（%@）", weakSelf.userModel.nickName ?: @""] style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+            weakSelf.roomBossId = weakSelf.userModel.userid;
+            weakSelf.roomBossName = weakSelf.userModel.nickName;
+            weakSelf.navigationItem.rightBarButtonItem.title = weakSelf.roomBossName.length > 0 ? weakSelf.roomBossName : @"选择群主";
+        }]];
+        NSMutableSet *seen = [NSMutableSet set];
+        for (NSDictionary *dict in list) {
+            if (seen.count >= 50) {
+                break;
+            }
+            NSString *bossId = [NSString stringWithFormat:@"%@", dict[@"id"] ?: @""];
+            if (bossId.length == 0 || [seen containsObject:bossId]) {
+                continue;
+            }
+            [seen addObject:bossId];
+            NSString *nick = dict[@"nickName"] ?: @"";
+            NSString *phone = dict[@"phone"] ?: @"";
+            NSString *title = phone.length > 0 ? [NSString stringWithFormat:@"%@（%@）", nick, phone] : nick;
+            [sheet addAction:[UIAlertAction actionWithTitle:title style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+                weakSelf.roomBossId = bossId;
+                weakSelf.roomBossName = nick;
+                weakSelf.navigationItem.rightBarButtonItem.title = weakSelf.roomBossName.length > 0 ? weakSelf.roomBossName : @"选择群主";
+            }]];
+        }
+        [sheet addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
+        [weakSelf presentViewController:sheet animated:YES completion:nil];
+    } WithFailure:^(NSError *error) {
+        [MBProgressHUD showError:@"获取群主列表失败"];
+    }];
 }
 
 #pragma mark - 查询特定的数据(0:福利)

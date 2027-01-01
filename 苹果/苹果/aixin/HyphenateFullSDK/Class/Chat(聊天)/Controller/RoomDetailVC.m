@@ -94,6 +94,17 @@
 @end
 
 
+@interface RoomPlatformNoticeViewController : UIViewController <UITableViewDataSource, UITableViewDelegate>
+@property (nonatomic,copy) NSString *roomId;
+@property (nonatomic,strong) UITableView *tableView;
+@property (nonatomic,strong) NSMutableArray *dataSource;
+@end
+
+@interface RoomNoticeDetailViewController : UIViewController
+@property (nonatomic,copy) NSString *noticeTitle;
+@property (nonatomic,copy) NSString *noticeContent;
+@end
+
 @implementation RoomDetailVC
 - (void)registerNotifications {
     [self unregisterNotifications];
@@ -691,6 +702,16 @@
 }
 
 #pragma mark - 刷新ScrollView
+- (BOOL)canDissolveRoom
+{
+    NSString *ownerId = self.homeListModel.roomBossId;
+    if (ownerId.length == 0 && self.homeListModel.roomBossDTOList.count > 0) {
+        NSDictionary *boss = self.homeListModel.roomBossDTOList.firstObject;
+        ownerId = [NSString stringWithFormat:@"%@", boss[@"id"] ?: @""];
+    }
+    return [self.userModel.userid isEqualToString:self.homeListModel.userId] || [self.userModel.userid isEqualToString:ownerId];
+}
+
 - (NSString *)roleTitleForMember:(ZCZPeopleHXModel *)peopleModel username:(NSString *)username
 {
     NSString *ownerId = self.homeListModel.roomBossId;
@@ -861,7 +882,7 @@
     if (section == 0) {
         return 2;
     }else{
-        return 10;
+        return 11;
     }
     
 }
@@ -877,7 +898,7 @@
             return self.scrollView.frame.size.height + 20;
         }
     }else{
-        if (row == 9) {
+        if (row == 10) {
             return 80;
         }else {
             return 50;
@@ -999,6 +1020,15 @@
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             return cell;
         }else if(indexPath.row == 8){
+            cell.textLabel.text = @"平台公告";
+            cell.textLabel.font = [MyTool FONT:16];
+            UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
+            line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
+            [cell addSubview:line1];
+            cell.detailTextLabel.text = @"查看";
+            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            return cell;
+        }else if(indexPath.row == 9){
             cell.textLabel.text = @"群内加好友";
             cell.textLabel.font = [MyTool FONT:16];
             UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
@@ -1007,12 +1037,12 @@
             cell.detailTextLabel.text = [self.homeListModel.allowAddFriend isEqualToString:@"0"] ? @"仅群主、财务、客服" : @"允许";
             cell.accessoryType = UITableViewCellAccessoryNone;
             return cell;
-        }else if(indexPath.row == 9){
+        }else if(indexPath.row == 10){
             ExitCell *cell = [_tableView dequeueReusableCellWithIdentifier:@"ExitCell" forIndexPath:indexPath];
             if(cell == nil){
                 cell = [[ExitCell alloc]initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"ExitCell"];
             }
-            if (![self.userModel.userid isEqualToString:self.homeListModel.userId]) {
+            if (![self canDissolveRoom]) {
                 [cell.btn setTitle:@"退出群组" forState:UIControlStateNormal];
             }else{
                  [cell.btn setTitle:@"解散群组" forState:UIControlStateNormal];
@@ -1118,11 +1148,15 @@
             [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
             [self presentViewController:alert animated:YES completion:nil];
         }else if (indexPath.row == 8){
+            RoomPlatformNoticeViewController *vc = [[RoomPlatformNoticeViewController alloc] init];
+            vc.roomId = self.homeListModel.id;
+            [self.navigationController pushViewController:vc animated:YES];
+        }else if (indexPath.row == 9){
             NSString *rule = [self.homeListModel.allowAddFriend isEqualToString:@"0"] ? @"当前群仅允许添加群主、财务、客服" : @"当前群允许群成员互相添加好友";
             UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"群内加好友" message:[NSString stringWithFormat:@"%@\n该开关由管理后台设置", rule] preferredStyle:UIAlertControllerStyleAlert];
             [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
             [self presentViewController:alert animated:YES completion:nil];
-        }else if (indexPath.row == 9){
+        }else if (indexPath.row == 10){
             //        GroupSettingViewController *settingController = [[GroupSettingViewController alloc] initWithGroup:_chatGroup];
             //        [self.navigationController pushViewController:settingController animated:YES];
         }
@@ -1153,7 +1187,7 @@
 
     __weak typeof(self) weakself = self;
     //退出房间
-    if (![self.userModel.userid isEqualToString:self.homeListModel.userId]) {
+    if (![self canDissolveRoom]) {
               [self showHudInView:self.view hint:@"正在退出房间"];
 //        [MyAPI AppDelCustomerWithRoomId:self.chatroomId  WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
 //            [weakself hideHud];
@@ -1355,5 +1389,104 @@
     //    }
 }
 
+
+@end
+
+@implementation RoomPlatformNoticeViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    self.title = @"平台公告";
+    self.view.backgroundColor = [UIColor whiteColor];
+    self.dataSource = [NSMutableArray array];
+
+    self.tableView = [[UITableView alloc] initWithFrame:self.view.bounds style:UITableViewStylePlain];
+    self.tableView.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    self.tableView.delegate = self;
+    self.tableView.dataSource = self;
+    self.tableView.tableFooterView = [[UIView alloc] init];
+    [self.view addSubview:self.tableView];
+
+    [self loadData];
+}
+
+- (void)loadData {
+    __weak typeof(self) weakSelf = self;
+    [MyAPI AppGetRoomNoticesWithRoomId:self.roomId WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+        DHResultModel *ret = [DHResultModel dh_setModelByData:json];
+        if (ret.retSuccess) {
+            NSArray *list = [ret.retData isKindOfClass:[NSArray class]] ? ret.retData : @[];
+            [weakSelf.dataSource removeAllObjects];
+            [weakSelf.dataSource addObjectsFromArray:list];
+            [weakSelf.tableView reloadData];
+        } else {
+            [SVProgressHUD showInfoWithStatus:ret.retMsg];
+        }
+    } WithFailure:^(NSError *error) {
+        [SVProgressHUD showErrorWithStatus:@"连接超时"];
+    }];
+}
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    return self.dataSource.count;
+}
+
+- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
+    return 80.0;
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"PlatformNoticeCell"];
+    if (cell == nil) {
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"PlatformNoticeCell"];
+    }
+    NSDictionary *dict = self.dataSource[indexPath.row];
+    cell.textLabel.text = dict[@"noticeTitle"] ?: @"公告";
+    cell.textLabel.font = [MyTool FONT:16];
+    cell.detailTextLabel.text = dict[@"noticeContent"] ?: @"";
+    cell.detailTextLabel.font = [MyTool FONT:13];
+    cell.detailTextLabel.textColor = [UIColor grayColor];
+    cell.detailTextLabel.numberOfLines = 2;
+    cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+    return cell;
+}
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
+    NSDictionary *dict = self.dataSource[indexPath.row];
+    RoomNoticeDetailViewController *vc = [[RoomNoticeDetailViewController alloc] init];
+    vc.noticeTitle = dict[@"noticeTitle"] ?: @"公告";
+    vc.noticeContent = dict[@"noticeContent"] ?: @"";
+    [self.navigationController pushViewController:vc animated:YES];
+}
+
+@end
+
+@implementation RoomNoticeDetailViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    self.title = self.noticeTitle.length > 0 ? self.noticeTitle : @"公告";
+    self.view.backgroundColor = [UIColor whiteColor];
+
+    UITextView *textView = [[UITextView alloc] initWithFrame:self.view.bounds];
+    textView.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    textView.editable = NO;
+    textView.selectable = YES;
+    textView.textContainerInset = UIEdgeInsetsMake(16.0, 16.0, 16.0, 16.0);
+    textView.font = [MyTool FONT:15];
+    textView.textColor = [UIColor colorWithWhite:0.2 alpha:1.0];
+
+    NSData *data = [self.noticeContent dataUsingEncoding:NSUTF8StringEncoding];
+    if (data.length > 0) {
+        NSAttributedString *attr = [[NSAttributedString alloc] initWithData:data options:@{NSDocumentTypeDocumentAttribute: NSHTMLTextDocumentType, NSCharacterEncodingDocumentAttribute: @(NSUTF8StringEncoding)} documentAttributes:nil error:nil];
+        if (attr.length > 0) {
+            textView.attributedText = attr;
+        } else {
+            textView.text = self.noticeContent;
+        }
+    }
+    [self.view addSubview:textView];
+}
 
 @end
