@@ -15,6 +15,7 @@
 
 @property (nonatomic,copy)NSString *nickname;
 @property (nonatomic,strong) ZCZPeopleHXModel *peopleModel;
+@property (nonatomic,assign) BOOL isFriend;
 
 @end
 
@@ -138,9 +139,42 @@
     } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
     }];
 
-    BOOL isFriend = [self didBuddyExist:self.username];
-    self.remarkView.hidden = !isFriend;
-    self.remarkHeightConstraint.constant = isFriend ? 40 : 0;
+    self.isFriend = [self didBuddyExist:self.username];
+    [self applyFriendState];
+    [self checkBackendFriend];
+}
+
+- (void)applyFriendState {
+    self.remarkView.hidden = !self.isFriend;
+    self.remarkHeightConstraint.constant = self.isFriend ? 40 : 0;
+    [self.btn1 setTitle:(self.isFriend ? @"发消息" : @"添加好友") forState:UIControlStateNormal];
+}
+
+- (void)checkBackendFriend {
+    NSString *targetId = self.peopleModel.userid;
+    if (targetId.length == 0) {
+        targetId = [self.username stringByReplacingOccurrencesOfString:@"-aixin" withString:@""];
+    }
+    if (targetId.length == 0) {
+        return;
+    }
+    WS(weakSelf)
+    [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/userfriendship/list",mainUrl_Base] Param:nil Result:^(id _Nullable responseObject, NSError * _Nonnull error) {
+        NSDictionary *dict = error;
+        if ([dict[@"code"] integerValue] == 200) {
+            NSArray *array = dict[@"data"];
+            if ([array isKindOfClass:[NSArray class]]) {
+                for (NSDictionary *item in array) {
+                    NSString *uid = [NSString stringWithFormat:@"%@", item[@"id"] ?: @""];
+                    if (uid.length > 0 && [uid isEqualToString:targetId]) {
+                        weakSelf.isFriend = YES;
+                        [weakSelf applyFriendState];
+                        break;
+                    }
+                }
+            }
+        }
+    }];
 }
 -(void)configUI{
     self.btn1.layer.cornerRadius = 10;
@@ -201,35 +235,29 @@
     return NO;
 }
 
+- (void)openChat {
+    if ([self.chatType isEqualToString:@"chat"]) {
+        [self.navigationController popViewControllerAnimated:YES];
+        return;
+    }
+    ChatViewController *chatController = [[ChatViewController alloc] initWithConversationChatter:self.username conversationType:EMConversationTypeChat];
+    chatController.titleName = self.username;
+    if (![MyTool JudgeIsEmpty:self.nickname]) {
+        chatController.nickName = self.nickname;
+    } else {
+        chatController.nickName = self.username;
+    }
+    [self.navigationController pushViewController:chatController animated:YES];
+}
+
 - (IBAction)btnClick:(UIButton *)sender {
     if (sender.tag == 0) {
         NSString *buddyName = self.username;
-        if ([self didBuddyExist:buddyName]) {
-            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"已是好友" message:@"是否删除该好友？" preferredStyle:UIAlertControllerStyleAlert];
-            [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
-            [alert addAction:[UIAlertAction actionWithTitle:@"删除好友" style:UIAlertActionStyleDestructive handler:^(UIAlertAction * _Nonnull action) {
-                NSString *plain = [self.username stringByReplacingOccurrencesOfString:@"-aixin" withString:@""];
-                [MyAPI AppDeleteFriendWithFriendId:plain WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
-                    DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
-                    if (retmodel.retSuccess) {
-                        EMError *error = [[EMClient sharedClient].contactManager deleteContact:self.username];
-                        if (!error) {
-                            [MBProgressHUD showSuccess:@"已删除好友"];
-                            [[NSNotificationCenter defaultCenter] postNotificationName:@"userInfo" object:nil];
-                            [self.navigationController popViewControllerAnimated:YES];
-                        } else {
-                            [MBProgressHUD showError:@"删除失败"];
-                        }
-                    } else {
-                        [MBProgressHUD showError:retmodel.retMsg];
-                    }
-                } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
-                    [MBProgressHUD showError:@"网络异常"];
-                }];
-            }]];
-            [self presentViewController:alert animated:YES completion:nil];
+        if (self.isFriend) {
+            [self openChat];
+            return;
         }
-        else if([self hasSendBuddyRequest:buddyName])
+        if([self hasSendBuddyRequest:buddyName])
         {
             NSString *message = [NSString stringWithFormat:NSLocalizedString(@"friend.repeatApply", @"you have send fridend request to '%@'!"), buddyName];
             [EMAlertView showAlertWithTitle:message
@@ -245,19 +273,7 @@
         }
 
     }else{
-        if ([self.chatType isEqualToString:@"chat"]) {
-            [self.navigationController popViewControllerAnimated:YES];
-        }else{
-        ChatViewController *chatController = nil;
-        chatController = [[ChatViewController alloc] initWithConversationChatter:self.username conversationType:EMConversationTypeChat];
-        chatController.titleName =  self.username;
-        if (![MyTool JudgeIsEmpty:self.nickname]) {
-            chatController.nickName = self.nickname;
-        }else{
-             chatController.nickName = self.username;
-        }
-        [self.navigationController pushViewController:chatController animated:YES];
-      }
+        [self openChat];
     }
 }
 - (BOOL)hasSendBuddyRequest:(NSString *)buddyName

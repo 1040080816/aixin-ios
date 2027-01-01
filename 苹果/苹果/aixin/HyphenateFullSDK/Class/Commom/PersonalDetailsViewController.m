@@ -10,6 +10,8 @@
 
 @interface PersonalDetailsViewController ()
 
+@property (nonatomic,strong) UIButton *addFriendButton;
+
 @end
 
 @implementation PersonalDetailsViewController
@@ -22,8 +24,31 @@
     self.view.backgroundColor=DH_Color_UIColorFromRGB(0xF7F7F7);
     
     [self createView];
+    [self checkFriendStatus];
     
     // Do any additional setup after loading the view.
+}
+
+- (void)checkFriendStatus {
+    NSString *targetId = [NSString stringWithFormat:@"%@", self.dic[@"id"] ?: @""];
+    NSString *targetPhone = [NSString stringWithFormat:@"%@", self.dic[@"phone"] ?: @""];
+    WS(weakSelf)
+    [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/userfriendship/list",mainUrl_Base] Param:nil Result:^(id _Nullable responseObject, NSError * _Nonnull error) {
+        NSDictionary *dict = error;
+        if ([dict[@"code"] integerValue] == 200) {
+            NSArray *array = dict[@"data"];
+            if ([array isKindOfClass:[NSArray class]]) {
+                for (NSDictionary *item in array) {
+                    NSString *uid = [NSString stringWithFormat:@"%@", item[@"id"] ?: @""];
+                    NSString *phone = [NSString stringWithFormat:@"%@", item[@"phone"] ?: @""];
+                    if ((targetId.length > 0 && [uid isEqualToString:targetId]) || (targetPhone.length > 0 && [phone isEqualToString:targetPhone])) {
+                        weakSelf.addFriendButton.hidden = YES;
+                        break;
+                    }
+                }
+            }
+        }
+    }];
 }
 
 - (void)viewWillDisappear:(BOOL)animated
@@ -63,6 +88,7 @@
     [btn setTitleColor:RGBA(70, 70, 70, 1) forState:UIControlStateNormal];
     [btn addTarget:self action:@selector(btnAct:) forControlEvents:UIControlEventTouchUpInside];
     [self.view addSubview:btn];
+    self.addFriendButton = btn;
 }
 
 -   (void)btnAct:(UIButton*)btn
@@ -71,6 +97,7 @@
         NSDictionary* dict=error;
         
         if ([dict[@"code"] integerValue]==200) {
+            self.addFriendButton.hidden = YES;
             [SVProgressHUD showSuccessWithStatus:dict[@"message"]];
         }
         else

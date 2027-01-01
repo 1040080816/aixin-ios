@@ -120,7 +120,7 @@
     WS(weakSelf)
     NSString* str=@"";
     if ([self.title isEqualToString:@"人工充值客服"]) {
-        str=@"user/peopleUserList";
+        str=@"roomUser/findRoomCustomerService";
     }
     else if ([self.title isEqualToString:@"游戏问题客服"])
     {
