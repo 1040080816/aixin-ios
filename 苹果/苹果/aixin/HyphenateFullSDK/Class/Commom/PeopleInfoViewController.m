@@ -27,37 +27,34 @@
     [self loadData];
 }
 -(void)loadData{
-    
+
     NSString *plainUsername = [self.username stringByReplacingOccurrencesOfString:@"-aixin" withString:@""];
     ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:plainUsername]];
     _peopleModel = peopleModel;
-    
-    if ([self.username isEqualToString:@"admin"]) {
-        //头像
-        [self.iconImage sd_setImageWithURL:[NSURL URLWithString:main_ImageURLWithDetail(peopleModel.avatarUrl)] placeholderImage:[UIImage imageNamed:@"icon"]];
-        self.usernameLabel.text = self.username;
-        //昵称
-        self.nicknameLabel.text = self.username;
-        self.phone.text = [NSString stringWithFormat:@"爱信号：%@", peopleModel.phone ?: @""];
-    }else{
-        //头像
-        if ([peopleModel.proxy isEqualToString:@"11"]) {
-            //头像
-            [self.iconImage sd_setImageWithURL:[NSURL URLWithString:main_ImageURLWithDetail(peopleModel.avatarUrl)] placeholderImage:[UIImage imageNamed:@"icon"]];
-        }else{
-            //头像
-            [self.iconImage sd_setImageWithURL:[NSURL URLWithString:main_ImageURLWithDetail(peopleModel.avatarUrl)] placeholderImage:[UIImage imageNamed:@"defaoutUser"]];
-        }
 
-        if (peopleModel.phone.length==11) {
-            NSString *phoneStr = [peopleModel.phone stringByReplacingCharactersInRange:NSMakeRange(3, 4) withString:@"****"];
-            self.usernameLabel.text = [NSString stringWithFormat:@"爱信号：%@",phoneStr];
-        }
-        
-        //昵称
-        self.nicknameLabel.text = [NSString stringWithFormat:@"爱信号：%@",peopleModel.nickname];
-        self.phone.text = [NSString stringWithFormat:@"爱信号：%@", peopleModel.phone ?: @""];
+    //头像
+    if ([self.username isEqualToString:@"admin"] || [peopleModel.proxy isEqualToString:@"11"]) {
+        [self.iconImage sd_setImageWithURL:[NSURL URLWithString:main_ImageURLWithDetail(peopleModel.avatarUrl)] placeholderImage:[UIImage imageNamed:@"icon"]];
+    }else{
+        [self.iconImage sd_setImageWithURL:[NSURL URLWithString:main_ImageURLWithDetail(peopleModel.avatarUrl)] placeholderImage:[UIImage imageNamed:@"defaoutUser"]];
     }
+
+    NSString *phone = peopleModel.phone ?: @"";
+    NSString *displayPhone = phone.length > 0 ? phone : plainUsername;
+    if (displayPhone.length == 11) {
+        NSString *phoneStr = [displayPhone stringByReplacingCharactersInRange:NSMakeRange(3, 4) withString:@"****"];
+        self.usernameLabel.text = [NSString stringWithFormat:@"爱信号：%@", phoneStr];
+    }else{
+        self.usernameLabel.text = [NSString stringWithFormat:@"爱信号：%@", displayPhone];
+    }
+
+    NSString *nickname = peopleModel.nickname.length > 0 ? peopleModel.nickname : plainUsername;
+    self.nicknameLabel.text = [NSString stringWithFormat:@"用户名称：%@", nickname];
+    self.phone.text = [NSString stringWithFormat:@"爱信号：%@", phone];
+
+    BOOL isFriend = [self didBuddyExist:self.username];
+    self.remarkView.hidden = !isFriend;
+    self.remarkHeightConstraint.constant = isFriend ? 40 : 0;
 }
 -(void)configUI{
     self.btn1.layer.cornerRadius = 10;
@@ -66,7 +63,9 @@
     self.tousuBtn.layer.masksToBounds = YES;
     //登录名
 
-    self.usernameLabel.text = [NSString stringWithFormat:@"爱信号:%@",self.username];
+    self.usernameLabel.text = @"爱信号：";
+    self.nicknameLabel.text = @"用户名称：";
+    self.phone.text = @"爱信号：";
     self.usernameLabel.font = [MyTool FONT:17];
     self.nicknameLabel.font = [MyTool FONT:16];
     self.phone.font = [MyTool FONT:16];
