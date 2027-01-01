@@ -66,6 +66,8 @@
 @property (nonatomic,strong)NSDictionary *dic;
 //
 @property (nonatomic,assign)BOOL showAddButton;
+@property (nonatomic,assign) BOOL isMembersExpanded;
+@property (nonatomic,strong) UIButton *expandButton;
 //scroView
 @property (nonatomic,assign)NSArray *arrayContentView;
 //
@@ -574,6 +576,7 @@
 - (void)reloadDataSource
 {
     [self.dataSource removeAllObjects];
+    self.isMembersExpanded = NO;
     if (self.isChatroom) {
         [self.dataSource addObjectsFromArray:self.chatroom.memberList];
     } else {
@@ -616,6 +619,7 @@
             }
         }
         dispatch_async(dispatch_get_main_queue(), ^{
+            weakSelf.isMembersExpanded = NO;
             [weakSelf refreshScrollView];
             if (weakSelf.isLoadData) {
                 [weakSelf scrollViewData];
@@ -709,17 +713,15 @@
     else{
         showAddButton = YES;
     }
-    int tmp = ([self.dataSource count] + 1) % self.kColOfRow;
-    int row = (int)([self.dataSource count] + 1) / self.kColOfRow;
-    if (![self.homeListModel.userId isEqualToString:self.userModel.userid]) {
-        tmp = ([self.dataSource count]) % self.kColOfRow;
-        row = (int)([self.dataSource count]) / self.kColOfRow;
-    }
-
-    row += tmp == 0 ? 0 : 1;
+    NSInteger totalItems = self.dataSource.count + (showAddButton ? 1 : 0);
+    NSInteger totalRows = (totalItems + self.kColOfRow - 1) / self.kColOfRow;
+    NSInteger collapsedRows = 2;
+    NSInteger row = self.isMembersExpanded ? totalRows : MIN(totalRows, collapsedRows);
+    BOOL needsExpand = totalRows > collapsedRows;
+    CGFloat expandHeight = needsExpand ? 50 : 0;
     self.scrollView.tag = row;
-    self.scrollView.frame = CGRectMake(10, 0, self.tableView.frame.size.width - 20, row * self.kContactSize);
-    self.scrollView.contentSize = CGSizeMake(self.scrollView.frame.size.width, row * self.kContactSize);
+    self.scrollView.frame = CGRectMake(10, 0, self.tableView.frame.size.width - 20, row * self.kContactSize + expandHeight);
+    self.scrollView.contentSize = CGSizeMake(self.scrollView.frame.size.width, row * self.kContactSize + expandHeight);
     self.showAddButton = showAddButton;
     int i = 0;
     int j = 0;
@@ -764,10 +766,31 @@
         }
     }
     
+    if (needsExpand) {
+        if (!self.expandButton) {
+            self.expandButton = [UIButton buttonWithType:UIButtonTypeSystem];
+            [self.expandButton setTitleColor:[UIColor colorWithRed:0.1 green:0.45 blue:0.9 alpha:1.0] forState:UIControlStateNormal];
+            self.expandButton.titleLabel.font = [MyTool FONT:14];
+            [self.expandButton addTarget:self action:@selector(toggleMembersExpanded) forControlEvents:UIControlEventTouchUpInside];
+        }
+        self.expandButton.frame = CGRectMake(0, row * self.kContactSize, self.scrollView.frame.size.width, 50);
+        [self.expandButton setTitle:(self.isMembersExpanded ? @"收起" : @"展开全部成员") forState:UIControlStateNormal];
+        [self.scrollView addSubview:self.expandButton];
+    } else {
+        [self.expandButton removeFromSuperview];
+    }
+
     [self.tableView reloadData];
     
     
 }
+
+- (void)toggleMembersExpanded
+{
+    self.isMembersExpanded = !self.isMembersExpanded;
+    [self refreshScrollView];
+}
+
 #pragma mark ScrollView加载事件
 -(void)scrollViewData{
     [self ScrollViewLoadData];
