@@ -128,6 +128,7 @@
             }
             weakSelf.pageIndex = status;
             [weakSelf.tableView reloadData];
+            [[NSNotificationCenter defaultCenter] postNotificationName:@"RedPacketRecordDidReload" object:nil];
         }else{
             [SVProgressHUD showInfoWithStatus:retmodel.retMsg];
         }
