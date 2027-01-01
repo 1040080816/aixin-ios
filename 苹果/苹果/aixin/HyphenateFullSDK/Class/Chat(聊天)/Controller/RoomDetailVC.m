@@ -87,6 +87,7 @@
 @property (nonatomic,strong) ZCZHomeListModel *homeListModel;
 
 @property (nonatomic,strong) ZCZPeopleHXModel *peopleModel;//群主对象
+@property (nonatomic,strong) NSMutableDictionary *roomUserRanks;
 
 @property (weak, nonatomic) IBOutlet UISwitch *stch;
 
@@ -226,6 +227,7 @@
     [super viewWillAppear:animated];
     _homeListModel = [ZCZHomeListModel mj_objectWithKeyValues:[MyTool getHomeMsgFromHomeId:_homeListModel.huanxinGroupId]];
     [self.tableView reloadData];
+    [self loadRoomUserRanks];
 }
 
 - (void)viewDidLoad {
@@ -237,6 +239,34 @@
     self.isLoadData = YES;
     self.isLoadDis = YES;
     [self configUI];
+    [self loadRoomUserRanks];
+}
+
+- (void)loadRoomUserRanks {
+    NSString *roomId = self.homeListModel.id;
+    if (roomId.length == 0) {
+        return;
+    }
+    WS(weakSelf)
+    [MyAPI AppGetRoomUserListWithRoomId:roomId WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+        DHResultModel *ret = [DHResultModel dh_setModelByData:json];
+        if (ret.retSuccess && [ret.retData isKindOfClass:[NSDictionary class]]) {
+            NSArray *list = ret.retData[@"list"];
+            if ([list isKindOfClass:[NSArray class]]) {
+                NSMutableDictionary *ranks = [NSMutableDictionary dictionary];
+                for (NSDictionary *item in list) {
+                    id uid = item[@"id"];
+                    id rank = item[@"userRank"];
+                    if (uid != nil && rank != nil) {
+                        ranks[[NSString stringWithFormat:@"%@", uid]] = rank;
+                    }
+                }
+                weakSelf.roomUserRanks = ranks;
+                [weakSelf refreshScrollView];
+            }
+        }
+    } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
+    }];
 }
 
 - (void)pushSwitchChanged:(id)sender
@@ -709,6 +739,7 @@
     vc.homeListModel = self.homeListModel;
     vc.dataSource = array1;
     vc.dic = self.dic;
+    vc.roomUserRanks = self.roomUserRanks;
     vc.roomMasterName = self.roomMasterName;
     vc.chatroomId = self.chatroomId;
     vc.roomType = self.roomType;
@@ -751,6 +782,13 @@
     }
     if ([username isEqualToString:@"admin"] || [peopleModel.userid isEqualToString:ownerId]) {
         return @"群主";
+    }
+    NSString *rank = self.roomUserRanks[peopleModel.userid];
+    if ([rank integerValue] == 1) {
+        return @"管理员";
+    }
+    if ([rank integerValue] == 2) {
+        return @"人工充值客服";
     }
     if ([peopleModel.userid isEqualToString:self.homeListModel.userId]) {
         return @"财务";
@@ -887,6 +925,51 @@
     if ([username1 isEqualToString:username]) {
         return;
     }
+    NSString *ownerId = self.homeListModel.roomBossId;
+    if (ownerId.length == 0 && self.homeListModel.roomBossDTOList.count > 0) {
+        NSDictionary *boss = self.homeListModel.roomBossDTOList.firstObject;
+        ownerId = [NSString stringWithFormat:@"%@", boss[@"id"] ?: @""];
+    }
+    BOOL isOwner = [self.userModel.userid isEqualToString:ownerId];
+    if (isOwner) {
+        ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:[username1 stringByReplacingOccurrencesOfString:@"-aixin" withString:@""]]];
+        UIAlertController *sheet = [UIAlertController alertControllerWithTitle:peopleModel.nickname message:@"设置群内标识" preferredStyle:UIAlertControllerStyleActionSheet];
+        [sheet addAction:[UIAlertAction actionWithTitle:@"设为管理员" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+            [self setMemberRank:username1 rank:@"1"];
+        }]];
+        [sheet addAction:[UIAlertAction actionWithTitle:@"设为人工充值客服" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+            [self setMemberRank:username1 rank:@"2"];
+        }]];
+        [sheet addAction:[UIAlertAction actionWithTitle:@"设为普通成员" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+            [self setMemberRank:username1 rank:@"10"];
+        }]];
+        [sheet addAction:[UIAlertAction actionWithTitle:@"查看资料" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+            [self showMemberProfile:username1];
+        }]];
+        [sheet addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
+        [self presentViewController:sheet animated:YES completion:nil];
+        return;
+    }
+    [self showMemberProfile:username1];
+}
+
+- (void)setMemberRank:(NSString *)username rank:(NSString *)rank {
+    NSString *userId = [username stringByReplacingOccurrencesOfString:@"-aixin" withString:@""];
+    WS(weakSelf)
+    [MyAPI AppSetRoomUserRankWithRoomId:self.homeListModel.id userId:userId rank:rank WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+        DHResultModel *ret = [DHResultModel dh_setModelByData:json];
+        if (ret.retSuccess) {
+            [weakSelf loadRoomUserRanks];
+            [SVProgressHUD showSuccessWithStatus:@"设置成功"];
+        } else {
+            [SVProgressHUD showErrorWithStatus:ret.retMsg ?: @"设置失败"];
+        }
+    } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
+        [SVProgressHUD showErrorWithStatus:@"设置失败"];
+    }];
+}
+
+- (void)showMemberProfile:(NSString *)username1 {
     PeopleInfoViewController *vc = [[PeopleInfoViewController alloc] init];
     vc.username = username1;
     vc.chatType = @"room";

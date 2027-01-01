@@ -1128,4 +1128,12 @@
     return [MyBaseAPI post:[NSString stringWithFormat:@"%@/mobile/zfpay/appPay",mainUrl_Base] params:params success:SUCCESS failure:FAILURE];
 }
 
++(void)AppGetRoomUserListWithRoomId:(NSString *)roomId WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE{
+    NSDictionary *params = @{@"roomId":roomId ?: @"", @"pageNum":@"1", @"pageSize":@"200"};
+    [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/roomUser/list",mainUrl_Base] Param:params Result:SUCCESS FailureBlock:FAILURE];
+}
++(void)AppSetRoomUserRankWithRoomId:(NSString *)roomId userId:(NSString *)userId rank:(NSString *)rank WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE{
+    NSDictionary *params = @{@"roomId":roomId ?: @"", @"userId":userId ?: @"", @"userRank":rank ?: @""};
+    [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/roomUser/setRank",mainUrl_Base] Param:params Result:SUCCESS FailureBlock:FAILURE];
+}
 @end

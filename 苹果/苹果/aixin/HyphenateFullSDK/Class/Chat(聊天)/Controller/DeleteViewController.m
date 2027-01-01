@@ -162,13 +162,25 @@
     
    
     [cell.icon2 sd_setImageWithURL:[NSURL URLWithString:main_ImageURLWithDetail(model.avatarUrl)] placeholderImage:[UIImage imageNamed:@"defaoutUser"]];
+    NSString *ownerId = _homeListModel.roomBossId;
+    if (ownerId.length == 0 && _homeListModel.roomBossDTOList.count > 0) {
+        NSDictionary *boss = _homeListModel.roomBossDTOList.firstObject;
+        ownerId = [NSString stringWithFormat:@"%@", boss[@"id"] ?: @""];
+    }
+    NSString *rank = self.roomUserRanks[model.userid];
     BOOL isCustomerService = ([model.userType integerValue] == 3 || [model.proxy isEqualToString:@"11"]);
-    if ([_homeListModel.userId isEqualToString:model.userid]) {
+    if ([ownerId isEqualToString:model.userid]) {
         cell.userInteractionEnabled = NO;
         cell.backgroundColor = RGBJ(198);
         cell.name.text = [NSString stringWithFormat:@"%@(群主)",model.nickname];
+    }else if ([rank integerValue] == 1) {
+        cell.name.text = [NSString stringWithFormat:@"%@(管理员)",model.nickname];
+    }else if ([rank integerValue] == 2) {
+        cell.name.text = [NSString stringWithFormat:@"%@(人工充值客服)",model.nickname];
     }else if (isCustomerService) {
         cell.name.text = [NSString stringWithFormat:@"%@(人工客服)",model.nickname];
+    }else if ([_homeListModel.userId isEqualToString:model.userid]) {
+        cell.name.text = [NSString stringWithFormat:@"%@(财务)",model.nickname];
     }else{
         cell.name.text = model.nickname;
     }

@@ -17,4 +17,5 @@
 @property (strong,nonatomic)NSDictionary *dic;
 
 @property (nonatomic,strong) ZCZHomeListModel *homeListModel;
+@property (nonatomic,strong) NSDictionary *roomUserRanks;
 @end
