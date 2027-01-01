@@ -153,6 +153,61 @@ static ChatDemoHelper *helper = nil;
     });
 }
 
+- (UIViewController *)topViewControllerForAlert
+{
+    UIViewController *topVC = DHKeyWindow().rootViewController;
+    if (!topVC) {
+        topVC = self.mainVC;
+    }
+    while (topVC) {
+        if (topVC.presentedViewController) {
+            topVC = topVC.presentedViewController;
+        } else if ([topVC isKindOfClass:[UINavigationController class]]) {
+            UIViewController *nextVC = ((UINavigationController *)topVC).topViewController;
+            if (!nextVC || nextVC == topVC) {
+                break;
+            }
+            topVC = nextVC;
+        } else if ([topVC isKindOfClass:[UITabBarController class]]) {
+            UIViewController *nextVC = ((UITabBarController *)topVC).selectedViewController;
+            if (!nextVC || nextVC == topVC) {
+                break;
+            }
+            topVC = nextVC;
+        } else {
+            break;
+        }
+    }
+    return topVC;
+}
+
+- (void)presentAlertController:(UIAlertController *)alertController
+{
+    void (^presentBlock)(void) = ^{
+        UIViewController *topVC = [self topViewControllerForAlert];
+        if (topVC && ![topVC isKindOfClass:[UIAlertController class]]) {
+            [topVC presentViewController:alertController animated:YES completion:nil];
+        }
+    };
+    if ([NSThread isMainThread]) {
+        presentBlock();
+    } else {
+        dispatch_async(dispatch_get_main_queue(), presentBlock);
+    }
+}
+
+- (void)presentLoginAlertWithMessage:(NSString *)message
+{
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [[NSNotificationCenter defaultCenter] postNotificationName:KNOTIFICATION_LOGINCHANGE object:@NO];
+        dispatch_async(dispatch_get_main_queue(), ^{
+            UIAlertController *alertView = [UIAlertController alertControllerWithTitle:NSLocalizedString(@"prompt", @"Prompt") message:message preferredStyle:UIAlertControllerStyleAlert];
+            [alertView addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"ok", @"OK") style:UIAlertActionStyleDefault handler:nil]];
+            [self presentAlertController:alertView];
+        });
+    });
+}
+
 #pragma mark - EMClientDelegate
 
 // 网络状态变化回调
@@ -165,9 +220,10 @@ static ChatDemoHelper *helper = nil;
 {
     if (error) {
         UIAlertController *alertView = [UIAlertController alertControllerWithTitle:nil message:@"自动登录失败，请重新登录" preferredStyle:UIAlertControllerStyleAlert];
-    [alertView addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:nil]];
-    UIViewController *presentVC = self.mainVC ?: DHKeyWindow().rootViewController;
-    [presentVC presentViewController:alertView animated:YES completion:nil];
+        [alertView addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:nil]];
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [self presentAlertController:alertView];
+        });
     } else if([[EMClient sharedClient] isConnected]){
         UIView *view = self.mainVC.view;
 //        [MBProgressHUD showHUDAddedTo:view animated:YES];
@@ -187,31 +243,19 @@ static ChatDemoHelper *helper = nil;
 - (void)userAccountDidLoginFromOtherDevice
 {
     [self _clearHelper];
-     UIAlertController *alertView = [UIAlertController alertControllerWithTitle:NSLocalizedString(@"prompt", @"Prompt") message:NSLocalizedString(@"loginAtOtherDevice", @"your login account has been in other places") preferredStyle:UIAlertControllerStyleAlert];
-    [alertView addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"ok", @"OK") style:UIAlertActionStyleDefault handler:nil]];
-    UIViewController *presentVC = self.mainVC ?: DHKeyWindow().rootViewController;
-    [presentVC presentViewController:alertView animated:YES completion:nil];
-    [[NSNotificationCenter defaultCenter] postNotificationName:KNOTIFICATION_LOGINCHANGE object:@NO];
+    [self presentLoginAlertWithMessage:NSLocalizedString(@"loginAtOtherDevice", @"your login account has been in other places")];
 }
 
 - (void)userAccountDidRemoveFromServer
 {
     [self _clearHelper];
-    UIAlertController *alertView = [UIAlertController alertControllerWithTitle:NSLocalizedString(@"prompt", @"Prompt") message:NSLocalizedString(@"loginUserRemoveFromServer", @"your account has been removed from the server side") preferredStyle:UIAlertControllerStyleAlert];
-    [alertView addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"ok", @"OK") style:UIAlertActionStyleDefault handler:nil]];
-    UIViewController *presentVC = self.mainVC ?: DHKeyWindow().rootViewController;
-    [presentVC presentViewController:alertView animated:YES completion:nil];
-    [[NSNotificationCenter defaultCenter] postNotificationName:KNOTIFICATION_LOGINCHANGE object:@NO];
+    [self presentLoginAlertWithMessage:NSLocalizedString(@"loginUserRemoveFromServer", @"your account has been removed from the server side")];
 }
 
 - (void)userDidForbidByServer
 {
     [self _clearHelper];
-    UIAlertController *alertView = [UIAlertController alertControllerWithTitle:NSLocalizedString(@"prompt", @"Prompt") message:NSLocalizedString(@"servingIsBanned", @"Serving is banned") preferredStyle:UIAlertControllerStyleAlert];
-    [alertView addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"ok", @"OK") style:UIAlertActionStyleDefault handler:nil]];
-    UIViewController *presentVC = self.mainVC ?: DHKeyWindow().rootViewController;
-    [presentVC presentViewController:alertView animated:YES completion:nil];
-    [[NSNotificationCenter defaultCenter] postNotificationName:KNOTIFICATION_LOGINCHANGE object:@NO];
+    [self presentLoginAlertWithMessage:NSLocalizedString(@"servingIsBanned", @"Serving is banned")];
 }
 
 - (void)didServersChanged
@@ -598,11 +642,7 @@ static ChatDemoHelper *helper = nil;
 {
     //升级代理后退出登录
     [self _clearHelper];
-    UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"prompt", @"Prompt") message:NSLocalizedString(@"loginUserRemoveFromServer", @"your account has been removed from the server side") preferredStyle:UIAlertControllerStyleAlert];
-    [alertView addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"ok", @"OK") style:UIAlertActionStyleDefault handler:nil]];
-    UIViewController *presentVC = self.mainVC ?: DHKeyWindow().rootViewController;
-    [presentVC presentViewController:alertView animated:YES completion:nil];
-    [[NSNotificationCenter defaultCenter] postNotificationName:KNOTIFICATION_LOGINCHANGE object:@NO];
+    [self presentLoginAlertWithMessage:NSLocalizedString(@"loginUserRemoveFromServer", @"your account has been removed from the server side")];
     return;
     
     NSMutableArray *viewControllers = [NSMutableArray arrayWithArray:_mainVC.navigationController.viewControllers];
