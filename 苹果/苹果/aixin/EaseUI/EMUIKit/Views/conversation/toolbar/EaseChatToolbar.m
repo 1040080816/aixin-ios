@@ -501,7 +501,7 @@
 //    if (_chatBarType == EMChatToolbarTypeGroup) {
 //          [self setInputViewRightItems:@[faceItem]];
 //    }else{
-    [self setInputViewRightItems:@[]];
+    [self setInputViewRightItems:@[faceItem, moreItem]];
 //    }
     
     if (_chatBarType == EMChatToolbarTypeGroup) {
