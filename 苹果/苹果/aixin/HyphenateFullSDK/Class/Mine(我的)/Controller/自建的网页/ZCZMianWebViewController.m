@@ -13,7 +13,7 @@
 
 #define AFNET_CachePolicy NSURLRequestReloadIgnoringLocalCacheData
 
-@interface ZCZMianWebViewController ()<UIWebViewDelegate,UIActionSheetDelegate,UIGestureRecognizerDelegate>{
+@interface ZCZMianWebViewController ()<UIWebViewDelegate,UIGestureRecognizerDelegate>{
     JSContext * _webviewContext;
 }
 
@@ -296,33 +296,15 @@
     
     dispatch_async(dispatch_get_global_queue(0, 0), ^{
         dispatch_async(dispatch_get_main_queue(),^{
-            UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"取消" destructiveButtonTitle:nil otherButtonTitles:@"保存到相册", nil];
-            actionSheet.delegate = self;
-            actionSheet.tag = 1001;
-            [actionSheet showInView:self.view];
+            UIAlertController *actionSheet = [UIAlertController alertControllerWithTitle:nil message:nil preferredStyle:UIAlertControllerStyleActionSheet];
+            [actionSheet addAction:[UIAlertAction actionWithTitle:@"保存到相册" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+                [self saveImageView];
+            }]];
+            [actionSheet addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
+            [self presentViewController:actionSheet animated:YES completion:nil];
         });
     });
 }
-
-#pragma mark - UIActionSheet delegate
-- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex
-{
-    if (actionSheet.tag==1001) {
-        
-        if (buttonIndex == 0)
-        {
-            [self saveImageView];
-            
-        }else if (buttonIndex == 1){
-            
-        }else
-        {
-            //取消
-        }
-    }
-    
-}
-
 
 -(void)saveImageView{
     

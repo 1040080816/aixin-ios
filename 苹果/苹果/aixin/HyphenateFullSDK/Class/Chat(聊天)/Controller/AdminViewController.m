@@ -8,7 +8,7 @@
 
 #import "AdminViewController.h"
 
-@interface AdminViewController ()<UIAlertViewDelegate,EMClientDelegate,EaseMessageViewControllerDelegate>
+@interface AdminViewController ()<EMClientDelegate,EaseMessageViewControllerDelegate>
 
 @end
 
@@ -58,23 +58,18 @@
         }
     }
     else if ([sender isKindOfClass:[UIButton class]]){
-        UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"prompt", @"Prompt") message:NSLocalizedString(@"sureToDelete", @"please make sure to delete") delegate:self cancelButtonTitle:NSLocalizedString(@"cancel", @"Cancel") otherButtonTitles:NSLocalizedString(@"ok", @"OK"), nil];
-        [alertView show];
+        UIAlertController *alertView = [UIAlertController alertControllerWithTitle:NSLocalizedString(@"prompt", @"Prompt") message:NSLocalizedString(@"sureToDelete", @"please make sure to delete") preferredStyle:UIAlertControllerStyleAlert];
+        [alertView addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"cancel", @"Cancel") style:UIAlertActionStyleCancel handler:nil]];
+        [alertView addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"ok", @"OK") style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+            self.messageTimeIntervalTag = -1;
+            [self.conversation deleteAllMessages:nil];
+            [self.dataArray removeAllObjects];
+            [self.messsagesSource removeAllObjects];
+            [self.tableView reloadData];
+        }]];
+        [self presentViewController:alertView animated:YES completion:nil];
     }
 }
-
-- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
-{
-    if (alertView.cancelButtonIndex != buttonIndex) {
-        self.messageTimeIntervalTag = -1;
-        [self.conversation deleteAllMessages:nil];
-        [self.dataArray removeAllObjects];
-        [self.messsagesSource removeAllObjects];
-        
-        [self.tableView reloadData];
-    }
-}
-
 
 - (BOOL)isOverdueMessageFormessageViewController:(EaseMessageViewController *)viewController
                                     messageModel:(id<IMessageModel>)messageModel{

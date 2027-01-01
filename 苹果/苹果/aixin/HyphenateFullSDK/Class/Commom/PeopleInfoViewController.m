@@ -11,7 +11,7 @@
 #import "MyAPI.h"
 #import "PeoPleInfo.h"
 #import "ChatViewController.h"
-@interface PeopleInfoViewController () <UIAlertViewDelegate>
+@interface PeopleInfoViewController ()
 
 @property (nonatomic,copy)NSString *nickname;
 @property (nonatomic,strong) ZCZPeopleHXModel *peopleModel;
@@ -84,13 +84,29 @@
     if (sender.tag == 0) {
         NSString *buddyName = self.username;
         if ([self didBuddyExist:buddyName]) {
-            UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"已是好友"
-                                                            message:@"是否删除该好友？"
-                                                           delegate:self
-                                                  cancelButtonTitle:@"取消"
-                                                  otherButtonTitles:@"删除好友", nil];
-            alert.tag = 9002;
-            [alert show];
+            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"已是好友" message:@"是否删除该好友？" preferredStyle:UIAlertControllerStyleAlert];
+            [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
+            [alert addAction:[UIAlertAction actionWithTitle:@"删除好友" style:UIAlertActionStyleDestructive handler:^(UIAlertAction * _Nonnull action) {
+                NSString *plain = [self.username stringByReplacingOccurrencesOfString:@"-aixin" withString:@""];
+                [MyAPI AppDeleteFriendWithFriendId:plain WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+                    DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
+                    if (retmodel.retSuccess) {
+                        EMError *error = [[EMClient sharedClient].contactManager deleteContact:self.username];
+                        if (!error) {
+                            [MBProgressHUD showSuccess:@"已删除好友"];
+                            [[NSNotificationCenter defaultCenter] postNotificationName:@"userInfo" object:nil];
+                            [self.navigationController popViewControllerAnimated:YES];
+                        } else {
+                            [MBProgressHUD showError:@"删除失败"];
+                        }
+                    } else {
+                        [MBProgressHUD showError:retmodel.retMsg];
+                    }
+                } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
+                    [MBProgressHUD showError:@"网络异常"];
+                }];
+            }]];
+            [self presentViewController:alert animated:YES completion:nil];
         }
         else if([self hasSendBuddyRequest:buddyName])
         {
@@ -145,42 +161,11 @@
 
 - (void)showMessageAlertView
 {
-    UIAlertView *alert = [[UIAlertView alloc] initWithTitle:nil
-                                                    message:NSLocalizedString(@"saySomething", @"say somthing")
-                                                   delegate:self
-                                          cancelButtonTitle:NSLocalizedString(@"cancel", @"Cancel")
-                                          otherButtonTitles:NSLocalizedString(@"ok", @"OK"), nil];
-    [alert setAlertViewStyle:UIAlertViewStylePlainTextInput];
-    [alert show];
-}
-
-- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex{
-    if (alertView.tag == 9002) {
-        if (buttonIndex != alertView.cancelButtonIndex) {
-            NSString *plain = [self.username stringByReplacingOccurrencesOfString:@"-aixin" withString:@""];
-            [MyAPI AppDeleteFriendWithFriendId:plain WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
-                DHResultModel *retmodel = [DHResultModel dh_setModelByData:json];
-                if (retmodel.retSuccess) {
-                    EMError *error = [[EMClient sharedClient].contactManager deleteContact:self.username];
-                    if (!error) {
-                        [MBProgressHUD showSuccess:@"已删除好友"];
-                        [[NSNotificationCenter defaultCenter] postNotificationName:@"userInfo" object:nil];
-                        [self.navigationController popViewControllerAnimated:YES];
-                    } else {
-                        [MBProgressHUD showError:@"删除失败"];
-                    }
-                } else {
-                    [MBProgressHUD showError:retmodel.retMsg];
-                }
-            } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
-                [MBProgressHUD showError:@"网络异常"];
-            }];
-        }
-        return;
-    }
-    if ([alertView cancelButtonIndex] != buttonIndex) {
-        UITextField *messageTextField = [alertView textFieldAtIndex:0];
-        
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:nil message:NSLocalizedString(@"saySomething", @"say somthing") preferredStyle:UIAlertControllerStyleAlert];
+    [alert addTextFieldWithConfigurationHandler:nil];
+    [alert addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"cancel", @"Cancel") style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"ok", @"OK") style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+        UITextField *messageTextField = alert.textFields.firstObject;
         NSString *messageStr = @"";
         NSString *username = [[EMClient sharedClient] currentUsername];
         NSString *plainId = [username stringByReplacingOccurrencesOfString:@"-aixin" withString:@""];
@@ -190,12 +175,12 @@
         }
         if (messageTextField.text.length > 0) {
             messageStr = [NSString stringWithFormat:@"%@：%@", username, messageTextField.text];
-        }
-        else{
+        } else {
             messageStr = [NSString stringWithFormat:NSLocalizedString(@"friend.somebodyInvite", @"%@ invite you as a friend"), username];
         }
         [self sendFriendApplymessage:messageStr];
-    }
+    }]];
+    [self presentViewController:alert animated:YES completion:nil];
 }
 
 - (void)sendFriendApplymessage:(NSString *)message

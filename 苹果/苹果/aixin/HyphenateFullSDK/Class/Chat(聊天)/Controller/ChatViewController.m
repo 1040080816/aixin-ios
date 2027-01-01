@@ -19,7 +19,7 @@
 #import "ChatDemoHelper.h"
 #import "ZCZTransferMoneyController.h"
 
-@interface ChatViewController ()<UIAlertViewDelegate,EMClientDelegate,EaseMessageViewControllerDelegate,NoPushRedPackageDelegate,UITextFieldDelegate,CWTransferViewControllerDelegate>
+@interface ChatViewController ()<EMClientDelegate,EaseMessageViewControllerDelegate,NoPushRedPackageDelegate,UITextFieldDelegate,CWTransferViewControllerDelegate>
 @property (nonatomic) NSMutableDictionary *emotionDic;
 @property (nonatomic, copy) EaseSelectAtTargetCallback selectedCallback;
 @property (nonatomic,strong)UIView *gragView;
@@ -220,22 +220,18 @@
         }
     }
     else if ([sender isKindOfClass:[UIButton class]]){
-        UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"prompt", @"Prompt") message:NSLocalizedString(@"sureToDelete", @"please make sure to delete") delegate:self cancelButtonTitle:NSLocalizedString(@"cancel", @"Cancel") otherButtonTitles:NSLocalizedString(@"ok", @"OK"), nil];
-        [alertView show];
+        UIAlertController *alertView = [UIAlertController alertControllerWithTitle:NSLocalizedString(@"prompt", @"Prompt") message:NSLocalizedString(@"sureToDelete", @"please make sure to delete") preferredStyle:UIAlertControllerStyleAlert];
+        [alertView addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"cancel", @"Cancel") style:UIAlertActionStyleCancel handler:nil]];
+        [alertView addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"ok", @"OK") style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+            self.messageTimeIntervalTag = -1;
+            [self.conversation deleteAllMessages:nil];
+            [self.dataArray removeAllObjects];
+            [self.messsagesSource removeAllObjects];
+            [self.tableView reloadData];
+        }]];
+        [self presentViewController:alertView animated:YES completion:nil];
     }
 }
-- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
-{
-    if (alertView.cancelButtonIndex != buttonIndex) {
-        self.messageTimeIntervalTag = -1;
-        [self.conversation deleteAllMessages:nil];
-        [self.dataArray removeAllObjects];
-        [self.messsagesSource removeAllObjects];
-        
-        [self.tableView reloadData];
-    }
-}
-
 #pragma mark - 发红包的代理方法
 -(void)NoPushRedPackageDelegateWithParms:(NSDictionary *)dic{
     NSLog(@"代理是否执行");
@@ -933,8 +929,9 @@
                     if (strongSelf) {
                         [strongSelf hideHud];
                         if (error) {
-                            UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Error" message:[NSString stringWithFormat:@"Fetching group members failed [%@]", error.errorDescription] delegate:nil cancelButtonTitle:@"确定" otherButtonTitles:nil, nil];
-                            [alertView show];
+                            UIAlertController *alertView = [UIAlertController alertControllerWithTitle:@"Error" message:[NSString stringWithFormat:@"Fetching group members failed [%@]", error.errorDescription] preferredStyle:UIAlertControllerStyleAlert];
+                            [alertView addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:nil]];
+                            [strongSelf presentViewController:alertView animated:YES completion:nil];
                         }
                         else {
                             NSMutableArray *members = [group.occupants mutableCopy];

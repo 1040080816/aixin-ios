@@ -80,7 +80,7 @@
 
 @end
 
-@interface ChatViewController2 ()<UIAlertViewDelegate,EMClientDelegate,EaseMessageViewControllerDelegate,UITextFieldDelegate,EMGroupManagerDelegate,AVAudioPlayerDelegate,EMChatManagerDelegate>
+@interface ChatViewController2 ()<EMClientDelegate,EaseMessageViewControllerDelegate,UITextFieldDelegate,EMGroupManagerDelegate,AVAudioPlayerDelegate,EMChatManagerDelegate>
 {
     UIMenuItem *_copyMenuItem;
     UIMenuItem *_deleteMenuItem;
@@ -1777,17 +1777,16 @@
 -(void)showPsdView:(NSString *)type{
     //type(1:接龙红包 2:踩雷红包)
     self.psdType = type;
-    UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"请输入支付密码" message:nil delegate:self cancelButtonTitle:@"取消" otherButtonTitles:@"确定", nil];
-    alert.alertViewStyle = UIAlertViewStyleSecureTextInput;
-    alert.tag = 9001;
-    [alert show];
-}
-
-- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
-    if (alertView.tag == 9001 && buttonIndex != alertView.cancelButtonIndex) {
-        NSString *pwd = [alertView textFieldAtIndex:0].text;
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"请输入支付密码" message:nil preferredStyle:UIAlertControllerStyleAlert];
+    [alert addTextFieldWithConfigurationHandler:^(UITextField * _Nonnull textField) {
+        textField.secureTextEntry = YES;
+    }];
+    [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+        NSString *pwd = alert.textFields.firstObject.text;
         [self sendRedAction:pwd andType:self.psdType ?: homeName_CL];
-    }
+    }]];
+    [self presentViewController:alert animated:YES completion:nil];
 }
 
 #pragma mark - 保存用户数据
@@ -1964,8 +1963,9 @@
                     if (strongSelf) {
                         [strongSelf hideHud];
                         if (error) {
-                            UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Error" message:[NSString stringWithFormat:@"Fetching group members failed [%@]", error.errorDescription] delegate:nil cancelButtonTitle:@"确定" otherButtonTitles:nil, nil];
-                            [alertView show];
+                            UIAlertController *alertView = [UIAlertController alertControllerWithTitle:@"Error" message:[NSString stringWithFormat:@"Fetching group members failed [%@]", error.errorDescription] preferredStyle:UIAlertControllerStyleAlert];
+                            [alertView addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:nil]];
+                            [self presentViewController:alertView animated:YES completion:nil];
                         }
                         else {
                             NSMutableArray *members = [group.occupants mutableCopy];

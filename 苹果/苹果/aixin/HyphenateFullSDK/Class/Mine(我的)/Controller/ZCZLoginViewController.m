@@ -353,7 +353,7 @@
 
 @end
 
-@interface ZCZLoginViewController ()<UIAlertViewDelegate>
+@interface ZCZLoginViewController ()
 
 @end
 
@@ -394,8 +394,15 @@
         if (retmodel.retSuccess) {
             weakself.userModel = [ZCZUserModel mj_objectWithKeyValues:retmodel.retData];
             if ([self.userModel.smsVerification integerValue]==1) {
-                UIAlertView* alertView=[[UIAlertView alloc] initWithTitle:@"提示" message:@"账号登录验证" delegate:self cancelButtonTitle:@"确定" otherButtonTitles:nil];
-                [alertView show];
+                UIAlertController *alertView = [UIAlertController alertControllerWithTitle:@"提示" message:@"账号登录验证" preferredStyle:UIAlertControllerStyleAlert];
+                [alertView addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+                    YZViewController *vc = [[YZViewController alloc] init];
+                    vc.phone = self->_phoneTF.text;
+                    [vc setModalTransitionStyle:UIModalTransitionStyleFlipHorizontal];
+                    [self presentViewController:vc animated:YES completion:^{
+                    }];
+                }]];
+                [self presentViewController:alertView animated:YES completion:nil];
             }else{
                 if (![MyTool isNULL:weakself.userModel.userid]){
                     EMNavigationController *navigationController = nil;
@@ -463,16 +470,6 @@
         }
     } WithFailure:^(NSError * _Nonnull error) {
         [SVProgressHUD showErrorWithStatus:@"登录失败"];
-    }];
-}
-
--   (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
-{
-    YZViewController *vc = [[YZViewController alloc]init];
-    vc.phone=_phoneTF.text;
-    [vc setModalTransitionStyle:UIModalTransitionStyleFlipHorizontal];
-    [self presentViewController:vc animated:YES completion:^{
-        
     }];
 }
 

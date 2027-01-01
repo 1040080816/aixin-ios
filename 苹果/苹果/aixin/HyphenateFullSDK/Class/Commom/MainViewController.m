@@ -43,9 +43,9 @@ static NSString *kConversationChatter = @"ConversationChatter";
 static NSString *kGroupName = @"GroupName";
 
 #if DEMO_CALL == 1
-@interface MainViewController () <UIAlertViewDelegate, EMCallManagerDelegate,EMChatManagerDelegate>
+@interface MainViewController () <EMCallManagerDelegate,EMChatManagerDelegate>
 #else
-@interface MainViewController () <UIAlertViewDelegate,JMDropMenuDelegate>
+@interface MainViewController () <JMDropMenuDelegate>
 #endif
 {   ConversationListController *_roomVC;
     CWTXLViewController *_chatListVC;

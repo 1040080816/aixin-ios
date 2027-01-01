@@ -21,7 +21,7 @@
 #import "AdressBookVC.h"
 #import "SweepViewController.h"
 
-@interface AddFriendViewController ()<UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate, UIAlertViewDelegate>
+@interface AddFriendViewController ()<UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate>
 
 @property (strong, nonatomic) UITableView *tableView;
 @property (strong, nonatomic) NSMutableArray *dataSource;
@@ -282,12 +282,9 @@
 
 - (void)showAlertWithTitle:(NSString *)title message:(NSString *)message
 {
-    UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:title
-                                                        message:message
-                                                       delegate:nil
-                                              cancelButtonTitle:NSLocalizedString(@"ok", @"OK")
-                                              otherButtonTitles:nil, nil];
-    [alertView show];
+    UIAlertController *alertView = [UIAlertController alertControllerWithTitle:title message:message preferredStyle:UIAlertControllerStyleAlert];
+    [alertView addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"ok", @"OK") style:UIAlertActionStyleDefault handler:nil]];
+    [self presentViewController:alertView animated:YES completion:nil];
 }
 
 - (void)clearSearchResult
@@ -492,47 +489,30 @@
 
 - (void)showMessageAlertView
 {
-    UIAlertView *alert = [[UIAlertView alloc] initWithTitle:nil
-                                                    message:NSLocalizedString(@"saySomething", @"say somthing")
-                                                   delegate:self
-                                          cancelButtonTitle:NSLocalizedString(@"cancel", @"Cancel")
-                                          otherButtonTitles:NSLocalizedString(@"ok", @"OK"), nil];
-    
- 
-    
-    [alert setAlertViewStyle:UIAlertViewStylePlainTextInput];
-    [alert show];
-}
-
-- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex{
-    if ([alertView cancelButtonIndex] != buttonIndex) {
-        if ([alertView cancelButtonIndex] != buttonIndex) {
-            UITextField *messageTextField = [alertView textFieldAtIndex:0];
-            
-            
-           
-            
-            NSString *messageStr = @"";
-            NSString *username = [[EMClient sharedClient] currentUsername];
-            ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:username]];
-            if (peopleModel.nickname.length == 0) {
-                NSString *plainId = [username stringByReplacingOccurrencesOfString:@"-aixin" withString:@""];
-                peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:plainId]];
-            }
-            username = peopleModel.nickname;
-            if (username.length == 0) {
-                username = [[MyTool getLastLoginUserName] length] > 0 ? [MyTool getLastLoginUserName] : @"我";
-            }
-            if (messageTextField.text.length > 0) {
-                messageStr = [NSString stringWithFormat:@"%@", messageTextField.text];
-            }
-            else{
-                messageStr = [NSString stringWithFormat:NSLocalizedString(@"friend.somebodyInvite", @"%@ invite you as a friend"), username];
-            }
-            [self sendFriendApplyAtIndexPath:self.selectedIndexPath
-                                     message:messageStr];
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:nil message:NSLocalizedString(@"saySomething", @"say somthing") preferredStyle:UIAlertControllerStyleAlert];
+    [alert addTextFieldWithConfigurationHandler:nil];
+    [alert addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"cancel", @"Cancel") style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"ok", @"OK") style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+        UITextField *messageTextField = alert.textFields.firstObject;
+        NSString *messageStr = @"";
+        NSString *username = [[EMClient sharedClient] currentUsername];
+        ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:username]];
+        if (peopleModel.nickname.length == 0) {
+            NSString *plainId = [username stringByReplacingOccurrencesOfString:@"-aixin" withString:@""];
+            peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:plainId]];
         }
-    }
+        username = peopleModel.nickname;
+        if (username.length == 0) {
+            username = [[MyTool getLastLoginUserName] length] > 0 ? [MyTool getLastLoginUserName] : @"我";
+        }
+        if (messageTextField.text.length > 0) {
+            messageStr = [NSString stringWithFormat:@"%@", messageTextField.text];
+        } else {
+            messageStr = [NSString stringWithFormat:NSLocalizedString(@"friend.somebodyInvite", @"%@ invite you as a friend"), username];
+        }
+        [self sendFriendApplyAtIndexPath:self.selectedIndexPath message:messageStr];
+    }]];
+    [self presentViewController:alert animated:YES completion:nil];
 }
 
 - (void)sendFriendApplyAtIndexPath:(NSIndexPath *)indexPath
