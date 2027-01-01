@@ -691,6 +691,25 @@
 }
 
 #pragma mark - 刷新ScrollView
+- (NSString *)roleTitleForMember:(ZCZPeopleHXModel *)peopleModel username:(NSString *)username
+{
+    NSString *ownerId = self.homeListModel.roomBossId;
+    if (ownerId.length == 0 && self.homeListModel.roomBossDTOList.count > 0) {
+        NSDictionary *boss = self.homeListModel.roomBossDTOList.firstObject;
+        ownerId = [NSString stringWithFormat:@"%@", boss[@"id"] ?: @""];
+    }
+    if ([username isEqualToString:@"admin"] || [peopleModel.userid isEqualToString:ownerId]) {
+        return @"群主";
+    }
+    if ([peopleModel.userid isEqualToString:self.homeListModel.userId]) {
+        return @"财务";
+    }
+    if ([peopleModel.userType integerValue] == 3 || [peopleModel.proxy isEqualToString:@"11"]) {
+        return @"客服";
+    }
+    return @"";
+}
+
 - (void)refreshScrollView
 {
      if ([UIScreen mainScreen].bounds.size.height<= 568.000000) {
@@ -737,15 +756,11 @@
                 ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:[usernameId stringByReplacingOccurrencesOfString:@"-aixin" withString:@""]]];
              
                 contactView.label1.text = peopleModel.nickname;
+                contactView.remark = [self roleTitleForMember:peopleModel username:usernameId];
                 if ([usernameId isEqualToString:@"admin"]) {
-                    contactView.remark = @"群主";
                     [contactView.imageView setImage:[UIImage imageNamed:@"icon"]];
                     [contactView setImage:[UIImage imageNamed:@"icon"]];
-                
                 }else{
-                    if ([peopleModel.userid isEqualToString:self.peopleModel.userid]) {
-                        contactView.remark = @"群主";
-                    }
                     [contactView.imageView sd_setImageWithURL:[NSURL URLWithString:main_ImageURLWithDetail(peopleModel.avatarUrl)] placeholderImage:[UIImage imageNamed:@"defaoutUser"]];
                 }
                 
@@ -806,9 +821,7 @@
             ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:[username stringByReplacingOccurrencesOfString:@"-aixin" withString:@""]]];
             [view1.imageView sd_setImageWithURL:[NSURL URLWithString:main_ImageURLWithDetail(peopleModel.avatarUrl)] placeholderImage:[UIImage imageNamed:@"defaoutUser"]];
             view1.label1.text = peopleModel.nickname;
-            if ([peopleModel.userid isEqualToString:self.peopleModel.userid]) {
-                view1.remark = @"群主";
-            }
+            view1.remark = [self roleTitleForMember:peopleModel username:username];
             index += 1;
         }
     }
@@ -848,7 +861,7 @@
     if (section == 0) {
         return 2;
     }else{
-        return 5;
+        return 7;
     }
     
 }
@@ -864,7 +877,7 @@
             return self.scrollView.frame.size.height + 20;
         }
     }else{
-        if (row == 5) {
+        if (row == 6) {
             return 80;
         }else {
             return 50;
@@ -949,6 +962,24 @@
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             return cell;
         }else if(indexPath.row == 4){
+            cell.textLabel.text = @"房间公告";
+            cell.textLabel.font = [MyTool FONT:16];
+            UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
+            line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
+            [cell addSubview:line1];
+            cell.detailTextLabel.text = _homeListModel.notice.length > 0 ? _homeListModel.notice : @"未设置";
+            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            return cell;
+        }else if(indexPath.row == 5){
+            cell.textLabel.text = @"群内加好友";
+            cell.textLabel.font = [MyTool FONT:16];
+            UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
+            line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
+            [cell addSubview:line1];
+            cell.detailTextLabel.text = [self.homeListModel.allowAddFriend isEqualToString:@"0"] ? @"仅群主、财务、客服" : @"允许";
+            cell.accessoryType = UITableViewCellAccessoryNone;
+            return cell;
+        }else if(indexPath.row == 6){
             ExitCell *cell = [_tableView dequeueReusableCellWithIdentifier:@"ExitCell" forIndexPath:indexPath];
             if(cell == nil){
                 cell = [[ExitCell alloc]initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"ExitCell"];
@@ -1027,6 +1058,23 @@
             vc.roomType = [_homeListModel.type integerValue];
             [self.navigationController pushViewController:vc animated:YES];
         }else if (indexPath.row == 4){
+            RoomNoticeVC *changingController = [[RoomNoticeVC alloc] init];
+            changingController.homeListModel = _homeListModel;
+            changingController.chatroomId = self.chatroomId;
+            changingController.titleName = self.titleName;
+            changingController.roomName = self.roomMasterName;
+            changingController.roomType = self.roomType;
+            changingController.addTime = self.addTime;
+            changingController.LabelString = self.notices;
+            changingController.roomHead = self.roomHead;
+            changingController.roomMasterName = self.roomMasterNickName;
+            [self.navigationController pushViewController:changingController animated:YES];
+        }else if (indexPath.row == 5){
+            NSString *rule = [self.homeListModel.allowAddFriend isEqualToString:@"0"] ? @"当前群仅允许添加群主、财务、客服" : @"当前群允许群成员互相添加好友";
+            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"群内加好友" message:[NSString stringWithFormat:@"%@\n该开关由管理后台设置", rule] preferredStyle:UIAlertControllerStyleAlert];
+            [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
+            [self presentViewController:alert animated:YES completion:nil];
+        }else if (indexPath.row == 6){
             //        GroupSettingViewController *settingController = [[GroupSettingViewController alloc] initWithGroup:_chatGroup];
             //        [self.navigationController pushViewController:settingController animated:YES];
         }

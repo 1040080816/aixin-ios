@@ -196,6 +196,7 @@ typedef void(^FAILURE_BLOCK)(NSError * _Nonnull error);
 
 //获取用户加入的所有房间
 +(NSURLSessionDataTask *)AppGetUserJoinRoomWithLoginName:(NSString *)loginName WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
++(NSURLSessionDataTask *)AppGetUserInviteRoomWithPage:(NSString *)page WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
 //批量添加成员到房间
 +(NSURLSessionDataTask *)AppBatchAddCustomerWithRoomId:(NSString *)roomid WithNames :(NSString *)names WithType:(NSString *)type WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
 //轮播图

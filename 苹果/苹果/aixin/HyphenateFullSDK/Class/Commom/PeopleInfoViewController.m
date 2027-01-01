@@ -26,12 +26,9 @@
     [self configUI];
     [self loadData];
 }
--(void)loadData{
-
+- (void)updateProfileUI {
+    ZCZPeopleHXModel *peopleModel = self.peopleModel;
     NSString *plainUsername = [self.username stringByReplacingOccurrencesOfString:@"-aixin" withString:@""];
-    ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:plainUsername]];
-    _peopleModel = peopleModel;
-
     //头像
     if ([self.username isEqualToString:@"admin"] || [peopleModel.proxy isEqualToString:@"11"]) {
         [self.iconImage sd_setImageWithURL:[NSURL URLWithString:main_ImageURLWithDetail(peopleModel.avatarUrl)] placeholderImage:[UIImage imageNamed:@"icon"]];
@@ -42,6 +39,7 @@
     NSString *phone = peopleModel.phone ?: @"";
     NSString *displayPhone = phone.length > 0 ? phone : plainUsername;
     NSString *nickname = peopleModel.nickname.length > 0 ? peopleModel.nickname : plainUsername;
+    self.nickname = nickname;
     self.usernameLabel.text = [NSString stringWithFormat:@"用户名称：%@", nickname];
     self.nicknameLabel.text = [NSString stringWithFormat:@"爱信号：%@", displayPhone];
 
@@ -62,6 +60,44 @@
     self.areaLabel.text = [NSString stringWithFormat:@"地区：%@", area];
     NSString *signature = peopleModel.signature.length > 0 ? peopleModel.signature : @"未设置";
     self.signatureLabel.text = [NSString stringWithFormat:@"个性签名：%@", signature];
+}
+
+-(void)loadData{
+
+    NSString *plainUsername = [self.username stringByReplacingOccurrencesOfString:@"-aixin" withString:@""];
+    ZCZPeopleHXModel *peopleModel = [ZCZPeopleHXModel mj_objectWithKeyValues:[MyTool getPeopleMsgFromHomeId:plainUsername]];
+    _peopleModel = peopleModel;
+
+    [self updateProfileUI];
+
+    __weak typeof(self) weakSelf = self;
+    [MyAPI AppSeeOtherCustomerWithLoginName:self.username WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+        DHResultModel *ret = [DHResultModel dh_setModelByData:json];
+        if (ret.retSuccess && [ret.retData isKindOfClass:[NSDictionary class]]) {
+            NSDictionary *dict = ret.retData;
+            ZCZPeopleHXModel *fresh = [ZCZPeopleHXModel mj_objectWithKeyValues:dict];
+            fresh.userid = [NSString stringWithFormat:@"%@", dict[@"id"] ?: @""];
+            fresh.nickname = dict[@"nickName"] ?: fresh.nickname;
+            fresh.avatarUrl = dict[@"headImg"] ?: fresh.avatarUrl;
+            fresh.userType = [NSString stringWithFormat:@"%@", dict[@"userType"] ?: @""];
+            if ([fresh.userType integerValue] == 3) {
+                fresh.proxy = @"11";
+            }
+            if (fresh.userid.length == 0) {
+                fresh.userid = weakSelf.peopleModel.userid;
+            }
+            if (fresh.nickname.length == 0) {
+                fresh.nickname = weakSelf.peopleModel.nickname;
+            }
+            if (fresh.phone.length == 0) {
+                fresh.phone = weakSelf.peopleModel.phone;
+            }
+            weakSelf.peopleModel = fresh;
+            [MyTool savePeopleMsg:fresh AndHomeId:fresh.userid];
+            [weakSelf updateProfileUI];
+        }
+    } WithFailure:^(NSError *error) {
+    }];
 
     BOOL isFriend = [self didBuddyExist:self.username];
     self.remarkView.hidden = !isFriend;

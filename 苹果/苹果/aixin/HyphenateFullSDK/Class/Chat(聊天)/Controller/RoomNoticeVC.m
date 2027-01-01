@@ -35,8 +35,15 @@
     [self.icon1 sd_setImageWithURL:[NSURL URLWithString:main_ImageURLWithDetail(self.peopleModel.avatarUrl)] placeholderImage:[UIImage imageNamed:@"defaoutUser"]];
     self.name.text = self.peopleModel.nickname;
     self.time.text = self.homeListModel.createTime;
-    
-    if ([_peopleModel.userid isEqualToString:self.userModel.userid]) {
+
+    NSString *ownerId = self.homeListModel.roomBossId;
+    if (ownerId.length == 0 && self.homeListModel.roomBossDTOList.count > 0) {
+        NSDictionary *boss = self.homeListModel.roomBossDTOList.firstObject;
+        ownerId = [NSString stringWithFormat:@"%@", boss[@"id"] ?: @""];
+    }
+    BOOL canEdit = [_peopleModel.userid isEqualToString:self.userModel.userid] || [ownerId isEqualToString:self.userModel.userid];
+
+    if (canEdit) {
         UIButton *addButton = [[UIButton alloc] initWithFrame:CGRectMake(0, 0, 50, 20)];
         [addButton setTitle:@"确认修改"  forState:UIControlStateNormal];
         [addButton addTarget:self action:@selector(updateNotice) forControlEvents:UIControlEventTouchUpInside];
@@ -57,7 +64,7 @@
     self.label.layer.masksToBounds = YES;
     _notice.delegate = self;
 
-    if([self.userModel.userid isEqualToString:_homeListModel.userId]){
+    if(canEdit){
         [self.notice setEditable:YES];
     }else{
         [self.notice setEditable:NO];

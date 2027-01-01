@@ -573,6 +573,11 @@
     NSLog(@"%@",params);
     return [MyBaseAPI post:[NSString stringWithFormat:@"%@/mobile/room/getRoomsByCustomer",mainUrl_Base] params:params success:SUCCESS failure:FAILURE];
 }
+
++(NSURLSessionDataTask *)AppGetUserInviteRoomWithPage:(NSString *)page WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE{
+    NSMutableDictionary *params = [[NSMutableDictionary alloc]initWithObjectsAndKeys:page,@"pageNum",@"20",@"pageSize",nil];
+    return [MyBaseAPI post:[NSString stringWithFormat:@"%@/room/listUserInviteRoom",mainUrl_Base] params:params success:SUCCESS failure:FAILURE];
+}
 //批量添加成员到房间
 +(NSURLSessionDataTask *)AppBatchAddCustomerWithRoomId:(NSString *)roomid WithNames :(NSString *)names WithType:(NSString *)type WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE{
     NSDictionary *params = @{@"id":roomid,@"names":names,@"type":type};

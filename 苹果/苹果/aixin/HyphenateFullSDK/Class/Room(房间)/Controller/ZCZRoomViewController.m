@@ -13,6 +13,9 @@
 #import "ChatViewController2.h"
 #import "SendSingleView.h"
 #import "ZCZHomeSearchController.h"
+#import "MyAPI.h"
+#import "ZCZHomeListModel.h"
+#import "DHResultModel.h"
 
 @interface ZCZRoomViewController ()<UIScrollViewDelegate>
 
@@ -32,6 +35,13 @@
 @property (nonatomic,copy) NSString *homePsdStr;
 @property (nonatomic,copy) NSString *homeHuanxinGroupId;
 
+@end
+
+@interface ZCZInviteRoomViewController : UIViewController <UITableViewDataSource, UITableViewDelegate>
+@property (nonatomic,strong) UITableView *tableView;
+@property (nonatomic,strong) NSMutableArray *dataSource;
+@property (nonatomic,assign) NSInteger pageIndex;
+@property (nonatomic,copy) void (^enterRoomBlock)(ZCZHomeListModel *model);
 @end
 
 @implementation ZCZRoomViewController
@@ -127,6 +137,16 @@
     self.mainScrollView = [[UIScrollView alloc]initWithFrame:CGRectMake(0, 0, kScreen_Width, kScreen_Height - SCREEN_TabBarHeight - SCREEN_NavigationBarHeight)];
     self.mainScrollView.backgroundColor = [UIColor redColor];
     [self.view addSubview:self.mainScrollView];
+
+    UIButton *inviteButton = [UIButton buttonWithType:UIButtonTypeSystem];
+    inviteButton.frame = CGRectMake(0, _mainScrollView_height, kScreen_Width, 50);
+    [inviteButton setTitle:@"邀请关系房间" forState:UIControlStateNormal];
+    inviteButton.titleLabel.font = [MyTool FONT:15];
+    [inviteButton setTitleColor:[UIColor colorWithWhite:0.2 alpha:1.0] forState:UIControlStateNormal];
+    inviteButton.backgroundColor = [UIColor colorWithWhite:0.97 alpha:1.0];
+    [inviteButton addTarget:self action:@selector(openInviteRooms) forControlEvents:UIControlEventTouchUpInside];
+    [self.mainScrollView addSubview:inviteButton];
+    _mainScrollView_height += 50;
     
     [self.mainScrollView setContentSize:CGSizeMake(kScreen_Width*2, _mainScrollView_height)];
     self.mainScrollView.bounces = NO;
@@ -313,5 +333,94 @@
     }];
 }
 
+
+@end
+
+@implementation ZCZInviteRoomViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    self.title = @"邀请关系房间";
+    self.view.backgroundColor = [UIColor whiteColor];
+    self.dataSource = [NSMutableArray array];
+    self.pageIndex = 1;
+
+    self.tableView = [[UITableView alloc] initWithFrame:self.view.bounds style:UITableViewStylePlain];
+    self.tableView.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    self.tableView.delegate = self;
+    self.tableView.dataSource = self;
+    self.tableView.tableFooterView = [[UIView alloc] init];
+    [self.view addSubview:self.tableView];
+
+    __weak typeof(self) weakSelf = self;
+    self.tableView.mj_header = [MJRefreshNormalHeader headerWithRefreshingBlock:^{
+        [weakSelf loadData:1];
+    }];
+    self.tableView.mj_footer = [MJRefreshBackNormalFooter footerWithRefreshingBlock:^{
+        [weakSelf loadData:weakSelf.pageIndex + 1];
+    }];
+    [self.tableView.mj_header beginRefreshing];
+}
+
+- (void)loadData:(NSInteger)page {
+    __weak typeof(self) weakSelf = self;
+    [MyAPI AppGetUserInviteRoomWithPage:[NSString stringWithFormat:@"%ld", (long)page] WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+        [weakSelf.tableView.mj_header endRefreshing];
+        [weakSelf.tableView.mj_footer endRefreshing];
+        DHResultModel *ret = [DHObjectListModel dh_setModelByData:json];
+        if (ret.retSuccess) {
+            DHObjectListModel *obj = ret.retData;
+            if (page == 1) {
+                [weakSelf.dataSource removeAllObjects];
+            }
+            for (NSDictionary *dict in obj.list) {
+                [weakSelf.dataSource addObject:[ZCZHomeListModel mj_objectWithKeyValues:dict]];
+            }
+            weakSelf.pageIndex = page;
+            if (obj.isLastPage) {
+                [weakSelf.tableView.mj_footer endRefreshingWithNoMoreData];
+            }
+            [weakSelf.tableView reloadData];
+        } else {
+            [SVProgressHUD showInfoWithStatus:ret.retMsg];
+        }
+    } WithFailure:^(NSError *error) {
+        [weakSelf.tableView.mj_header endRefreshing];
+        [weakSelf.tableView.mj_footer endRefreshing];
+        [SVProgressHUD showErrorWithStatus:@"连接超时"];
+    }];
+}
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    return self.dataSource.count;
+}
+
+- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
+    return 64.0;
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"InviteRoomCell"];
+    if (cell == nil) {
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"InviteRoomCell"];
+    }
+    ZCZHomeListModel *model = self.dataSource[indexPath.row];
+    cell.textLabel.text = model.name.length > 0 ? model.name : @"房间";
+    cell.textLabel.font = [MyTool FONT:16];
+    cell.detailTextLabel.text = [NSString stringWithFormat:@"房间号：%@", model.roomNumber.length > 0 ? model.roomNumber : model.id];
+    cell.detailTextLabel.font = [MyTool FONT:13];
+    cell.detailTextLabel.textColor = [UIColor grayColor];
+    cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+    return cell;
+}
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
+    ZCZHomeListModel *model = self.dataSource[indexPath.row];
+    if (self.enterRoomBlock) {
+        [self.navigationController popViewControllerAnimated:NO];
+        self.enterRoomBlock(model);
+    }
+}
 
 @end
