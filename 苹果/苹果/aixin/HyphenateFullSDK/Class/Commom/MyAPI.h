@@ -314,6 +314,6 @@ typedef void(^FAILURE_BLOCK)(NSError * _Nonnull error);
 //微信支付
 +(NSURLSessionDataTask *)AppWeiXinWithPrice:(NSString *)price WithLoginName:(NSString *)loginName WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
 
-+(void)AppGetRoomUserListWithRoomId:(NSString *)roomId WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE;
-+(void)AppSetRoomUserRankWithRoomId:(NSString *)roomId userId:(NSString *)userId rank:(NSString *)rank WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE;
++(void)AppGetRoomUserListWithRoomId:(NSString *)roomId WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
++(void)AppSetRoomUserRankWithRoomId:(NSString *)roomId userId:(NSString *)userId rank:(NSString *)rank WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
 @end
