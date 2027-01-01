@@ -284,6 +284,7 @@ typedef void(^FAILURE_BLOCK)(NSError * _Nonnull error);
 
 //忘记密码
 +(NSURLSessionDataTask *)AppForGetPasswordWithPhone:(NSString *)phone WithpassWord:(NSString *)passWord Withcode:(NSString *)code WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE;
++(void)AppForGetPasswordWithPhone:(NSString *)phone WithpassWord:(NSString *)passWord WithCaptcha:(NSString *)captcha WithRandom:(NSString *)random WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE;
 
 #pragma mark - 签到
 +(NSURLSessionDataTask *)AppSignWithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;

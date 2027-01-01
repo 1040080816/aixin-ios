@@ -32,6 +32,7 @@
 @property (nonatomic,strong) NSMutableArray* dataArr;
 @property (nonatomic,assign) NSInteger currentPage;
 @property (nonatomic,strong) UITextField* searchBar;
+@property (nonatomic,assign) NSTimeInterval lastFriendLoadTime;
 
 @end
 
@@ -63,7 +64,10 @@
 {
     [super viewWillAppear:animated];
     
-    [self getFriendData];
+    NSTimeInterval now = [[NSDate date] timeIntervalSince1970];
+    if (self.lastFriendLoadTime == 0 || now - self.lastFriendLoadTime >= 5) {
+        [self getFriendData];
+    }
 }
 
 - (void)scrollViewDidScroll:(UIScrollView *)scrollView
@@ -72,6 +76,8 @@
 }
 
 -   (void)getFriendData{
+    
+    self.lastFriendLoadTime = [[NSDate date] timeIntervalSince1970];
     
     [_dataArr removeAllObjects];
     [_nameArr removeAllObjects];

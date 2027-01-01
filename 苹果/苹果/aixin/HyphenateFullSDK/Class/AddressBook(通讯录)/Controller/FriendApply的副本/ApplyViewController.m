@@ -67,8 +67,6 @@ static ApplyViewController *controller = nil;
     self.navigationItem.backBarButtonItem.title = @"返回";
     self.tableView.tableFooterView = [[UIView alloc] init];
     self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
-    
-    [self loadDataSourceFromLocalDB];
 }
 
 - (void)didReceiveMemoryWarning

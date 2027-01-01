@@ -1012,6 +1012,16 @@
     [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/user/forgetPwd",mainUrl_Base] Param:params Result:SUCCESS FailureBlock:FAILURE];
 }
 
++(void)AppForGetPasswordWithPhone:(NSString *)phone WithpassWord:(NSString *)passWord WithCaptcha:(NSString *)captcha WithRandom:(NSString *)random WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE{
+    NSMutableDictionary *params = [NSMutableDictionary dictionary];
+    [params setObject:phone forKey:@"phone"];
+    [params setObject:passWord forKey:@"newPwd"];
+    [params setObject:captcha forKey:@"captcha"];
+    [params setObject:random forKey:@"random"];
+    NSLog(@"%@",params);
+    [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/user/forgetPwd",mainUrl_Base] Param:params Result:SUCCESS FailureBlock:FAILURE];
+}
+
 #pragma mark - 签到
 +(NSURLSessionDataTask *)AppSignWithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE{
 
