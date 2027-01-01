@@ -35,6 +35,7 @@
 #import "JMDropMenu.h"
 #import "CWGZViewController.h"
 #import "SweepViewController.h"
+#import "CreateGroupViewController.h"
 
 //两次提示的默认间隔
 static const CGFloat kDefaultPlaySoundInterval = 3.0;
@@ -766,7 +767,8 @@ static NSString *kGroupName = @"GroupName";
 -   (void)didSelectRowAtIndex:(NSInteger)index Title:(NSString *)title Image:(NSString *)image
 {
     if (index==0) {
-        
+        CreateGroupViewController *createChatroom = [[CreateGroupViewController alloc] init];
+        [self.navigationController pushViewController:createChatroom animated:YES];
     }
     else if (index==1)
     {
