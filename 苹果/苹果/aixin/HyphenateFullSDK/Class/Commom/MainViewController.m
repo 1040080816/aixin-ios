@@ -760,7 +760,7 @@ static NSString *kGroupName = @"GroupName";
 
 - (void)zhankai
 {
-    [JMDropMenu showDropMenuFrame:CGRectMake(SCREEN_WIDTH-130, SCREEN_NavigationBarHeight, 120, 200) ArrowOffset:90 TitleArr:@[@"创建群聊",@"搜索群聊",@"添加朋友",@"扫一扫"] ImageArr:@[@"qunliao",@"sousuo",@"tongxunlu",@"saoyisao"] Type:JMDropMenuTypeWeChat LayoutType:JMDropMenuLayoutTypeNormal RowHeight:50 Delegate:self];
+    [JMDropMenu showDropMenuFrame:CGRectMake(SCREEN_WIDTH-130, SCREEN_NavigationBarHeight, 120, 200) ArrowOffset:90 TitleArr:@[@"创建群聊",@"加入群聊",@"添加朋友",@"扫一扫"] ImageArr:@[@"qunliao",@"sousuo",@"tongxunlu",@"saoyisao"] Type:JMDropMenuTypeWeChat LayoutType:JMDropMenuLayoutTypeNormal RowHeight:50 Delegate:self];
 }
 
 -   (void)didSelectRowAtIndex:(NSInteger)index Title:(NSString *)title Image:(NSString *)image
