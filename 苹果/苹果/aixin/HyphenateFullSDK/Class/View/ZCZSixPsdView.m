@@ -11,7 +11,7 @@
 #import "IQKeyboardManager.h"
 #import "IQBarButtonItem.h"
 
-@interface ZCZSixPsdView ()<ZCZTextFieldDelegate,UIGestureRecognizerDelegate>
+@interface ZCZSixPsdView ()<ZCZTextFieldDelegate,UIGestureRecognizerDelegate,UITextFieldDelegate>
 
 @property (strong, nonatomic) UIView *payPsdMainView;
 
@@ -30,6 +30,8 @@
 @property (nonatomic,assign) float keyboard_height;
 
 @property (nonatomic,assign) BOOL isStart;
+
+@property (strong, nonatomic) UIAlertController *alertController;
 
 @end
 
@@ -494,12 +496,89 @@
 //
 //}
 
--(void)show{
-    self.inputStr = [[NSMutableString alloc]init];
-    [self reloadTFView];
-    [DHKeyWindow() addSubview:self];
+- (UIViewController *)topViewController {
+    UIWindow *window = DHKeyWindow();
+    UIViewController *vc = window.rootViewController;
+    while (vc.presentedViewController) {
+        vc = vc.presentedViewController;
+    }
+    if ([vc isKindOfClass:[UINavigationController class]]) {
+        vc = ((UINavigationController *)vc).visibleViewController;
+    } else if ([vc isKindOfClass:[UITabBarController class]]) {
+        vc = ((UITabBarController *)vc).selectedViewController;
+    }
+    return vc;
 }
+
+-(void)show{
+    if (self.alertController != nil) {
+        return;
+    }
+    UIViewController *topVC = [self topViewController];
+    if (topVC == nil) {
+        return;
+    }
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"输入支付密码" message:@"请输入6位支付密码" preferredStyle:UIAlertControllerStyleAlert];
+    __weak typeof(self) weakSelf = self;
+    [alert addTextFieldWithConfigurationHandler:^(UITextField * _Nonnull textField) {
+        textField.secureTextEntry = YES;
+        textField.keyboardType = UIKeyboardTypeNumberPad;
+        textField.placeholder = @"请输入6位支付密码";
+        textField.delegate = weakSelf;
+        [textField addTarget:weakSelf action:@selector(textFieldDidChange:) forControlEvents:UIControlEventEditingChanged];
+    }];
+    UIAlertAction *cancel = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:^(UIAlertAction * _Nonnull action) {
+        weakSelf.alertController = nil;
+        if (weakSelf.sixPsdView_cancelAction) {
+            weakSelf.sixPsdView_cancelAction();
+        }
+    }];
+    UIAlertAction *forget = [UIAlertAction actionWithTitle:@"忘记密码?" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+        weakSelf.alertController = nil;
+        if (weakSelf.sixPsdView_forgetPwdAction) {
+            weakSelf.sixPsdView_forgetPwdAction();
+        }
+    }];
+    UIAlertAction *sure = [UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+        UITextField *tf = alert.textFields.firstObject;
+        weakSelf.alertController = nil;
+        if (weakSelf.sixPsdView_sureAction) {
+            weakSelf.sixPsdView_sureAction(tf.text);
+        }
+    }];
+    sure.enabled = NO;
+    [alert addAction:cancel];
+    [alert addAction:forget];
+    [alert addAction:sure];
+    self.alertController = alert;
+    [topVC presentViewController:alert animated:YES completion:nil];
+}
+
+- (void)textFieldDidChange:(UITextField *)textField {
+    for (UIAlertAction *action in self.alertController.actions) {
+        if ([action.title isEqualToString:@"确定"]) {
+            action.enabled = textField.text.length == 6;
+        }
+    }
+}
+
+- (BOOL)textField:(UITextField *)textField shouldChangeCharactersInRange:(NSRange)range replacementString:(NSString *)string {
+    if (string.length == 0) {
+        return YES;
+    }
+    NSCharacterSet *nonDigits = [[NSCharacterSet decimalDigitCharacterSet] invertedSet];
+    if ([string rangeOfCharacterFromSet:nonDigits].location != NSNotFound) {
+        return NO;
+    }
+    NSUInteger newLength = textField.text.length - range.length + string.length;
+    return newLength <= 6;
+}
+
 -(void)hide{
-    [self removeFromSuperview];;
+    if (self.alertController) {
+        [self.alertController dismissViewControllerAnimated:YES completion:nil];
+        self.alertController = nil;
+    }
+    [self removeFromSuperview];
 }
 @end

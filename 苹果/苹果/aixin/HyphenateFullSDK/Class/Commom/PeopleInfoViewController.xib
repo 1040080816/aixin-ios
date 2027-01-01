@@ -124,7 +124,7 @@
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ArEa-Ro-w01">
                     <rect key="frame" x="0.0" y="180" width="375" height="40"/>
                     <subviews>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="地区：未设置" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ArEa-Lb-001">
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="地区：未设置" textAlignment="natural" lineBreakMode="wordWrapping" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ArEa-Lb-001">
                             <rect key="frame" x="25" y="11.5" width="100" height="17"/>
                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
                             <color key="textColor" red="0.20000000000000001" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="calibratedRGB"/>
@@ -135,14 +135,14 @@
                     <constraints>
                         <constraint firstItem="ArEa-Lb-001" firstAttribute="leading" secondItem="ArEa-Ro-w01" secondAttribute="leading" constant="25" id="ArEa-Ll-001"/>
                         <constraint firstItem="ArEa-Lb-001" firstAttribute="trailing" secondItem="ArEa-Ro-w01" secondAttribute="trailing" constant="-25" id="ArEa-Lt-001"/>
-                        <constraint firstItem="ArEa-Lb-001" firstAttribute="centerY" secondItem="ArEa-Ro-w01" secondAttribute="centerY" id="ArEa-Cy-001"/>
-                        <constraint firstAttribute="height" constant="40" id="ArEa-He-001"/>
+                        <constraint firstItem="ArEa-Lb-001" firstAttribute="top" secondItem="ArEa-Ro-w01" secondAttribute="top" constant="10" id="ArEa-Tp-001"/>
+                        <constraint firstAttribute="bottom" secondItem="ArEa-Lb-001" secondAttribute="bottom" constant="10" id="ArEa-Bt-001"/>
                     </constraints>
                 </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="SgNa-Ro-w01">
                     <rect key="frame" x="0.0" y="235" width="375" height="40"/>
                     <subviews>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="个性签名：未设置" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SgNa-Lb-001">
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="个性签名：未设置" textAlignment="natural" lineBreakMode="wordWrapping" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SgNa-Lb-001">
                             <rect key="frame" x="25" y="11.5" width="120" height="17"/>
                             <fontDescription key="fontDescription" type="system" pointSize="14"/>
                             <color key="textColor" red="0.20000000000000001" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="calibratedRGB"/>
@@ -153,8 +153,8 @@
                     <constraints>
                         <constraint firstItem="SgNa-Lb-001" firstAttribute="leading" secondItem="SgNa-Ro-w01" secondAttribute="leading" constant="25" id="SgNa-Ll-001"/>
                         <constraint firstItem="SgNa-Lb-001" firstAttribute="trailing" secondItem="SgNa-Ro-w01" secondAttribute="trailing" constant="-25" id="SgNa-Lt-001"/>
-                        <constraint firstItem="SgNa-Lb-001" firstAttribute="centerY" secondItem="SgNa-Ro-w01" secondAttribute="centerY" id="SgNa-Cy-001"/>
-                        <constraint firstAttribute="height" constant="40" id="SgNa-He-001"/>
+                        <constraint firstItem="SgNa-Lb-001" firstAttribute="top" secondItem="SgNa-Ro-w01" secondAttribute="top" constant="10" id="SgNa-Tp-001"/>
+                        <constraint firstAttribute="bottom" secondItem="SgNa-Lb-001" secondAttribute="bottom" constant="10" id="SgNa-Bt-001"/>
                     </constraints>
                 </view>
             </subviews>

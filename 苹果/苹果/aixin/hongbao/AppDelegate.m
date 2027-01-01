@@ -35,6 +35,10 @@ static NSString *const kAppVersion = @"appVersion";
     self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
     self.window.backgroundColor = [UIColor whiteColor];
     
+    // 关闭 IQKeyboardManager 自动键盘工具栏，避免搜索/聊天/红包输入时出现 0.00 占位、黑色确认按钮和白色工具条
+    [IQKeyboardManager sharedManager].enableAutoToolbar = NO;
+    [IQKeyboardManager sharedManager].shouldShowToolbarPlaceholder = NO;
+    
     //SVProgressHUD
     [SVProgressHUD setMinimumDismissTimeInterval:1.0];
     [SVProgressHUD setDefaultStyle:SVProgressHUDStyleDark];

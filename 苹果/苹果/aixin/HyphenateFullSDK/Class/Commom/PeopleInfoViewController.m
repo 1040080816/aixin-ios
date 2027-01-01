@@ -23,8 +23,41 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.title = @"详细资料";
+    [self setupScrollContainer];
     [self configUI];
     [self loadData];
+}
+
+- (void)setupScrollContainer {
+    UIView *oldRoot = self.view;
+    UIView *newRoot = [[UIView alloc] initWithFrame:oldRoot.bounds];
+    newRoot.backgroundColor = oldRoot.backgroundColor ?: [UIColor whiteColor];
+    UIScrollView *scrollView = [[UIScrollView alloc] init];
+    scrollView.translatesAutoresizingMaskIntoConstraints = NO;
+    scrollView.showsVerticalScrollIndicator = NO;
+    scrollView.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
+    [newRoot addSubview:scrollView];
+    [NSLayoutConstraint activateConstraints:@[
+        [scrollView.topAnchor constraintEqualToAnchor:newRoot.topAnchor],
+        [scrollView.leadingAnchor constraintEqualToAnchor:newRoot.leadingAnchor],
+        [scrollView.trailingAnchor constraintEqualToAnchor:newRoot.trailingAnchor],
+        [scrollView.bottomAnchor constraintEqualToAnchor:newRoot.bottomAnchor],
+    ]];
+    oldRoot.translatesAutoresizingMaskIntoConstraints = NO;
+    [scrollView addSubview:oldRoot];
+    [NSLayoutConstraint activateConstraints:@[
+        [oldRoot.topAnchor constraintEqualToAnchor:scrollView.contentLayoutGuide.topAnchor],
+        [oldRoot.leadingAnchor constraintEqualToAnchor:scrollView.contentLayoutGuide.leadingAnchor],
+        [oldRoot.trailingAnchor constraintEqualToAnchor:scrollView.contentLayoutGuide.trailingAnchor],
+        [oldRoot.widthAnchor constraintEqualToAnchor:scrollView.frameLayoutGuide.widthAnchor],
+    ]];
+    UIView *lastButton = self.tousuBtn ?: self.btn1;
+    if (lastButton) {
+        [oldRoot.bottomAnchor constraintEqualToAnchor:lastButton.bottomAnchor constant:30].active = YES;
+    } else {
+        [oldRoot.bottomAnchor constraintEqualToAnchor:scrollView.contentLayoutGuide.bottomAnchor].active = YES;
+    }
+    self.view = newRoot;
 }
 - (void)updateProfileUI {
     ZCZPeopleHXModel *peopleModel = self.peopleModel;
@@ -92,6 +125,12 @@
             if (fresh.phone.length == 0) {
                 fresh.phone = weakSelf.peopleModel.phone;
             }
+            if (fresh.area.length == 0) {
+                fresh.area = weakSelf.peopleModel.area;
+            }
+            if (fresh.signature.length == 0) {
+                fresh.signature = weakSelf.peopleModel.signature;
+            }
             weakSelf.peopleModel = fresh;
             [MyTool savePeopleMsg:fresh AndHomeId:fresh.userid];
             [weakSelf updateProfileUI];
@@ -121,6 +160,10 @@
     self.usernameLabel.textColor = DH_UIColorFromRGB(0x333333);
     self.nicknameLabel.textColor = DH_UIColorFromRGB(0x333333);
     self.phone.textColor = DH_UIColorFromRGB(0x333333);
+    self.areaLabel.numberOfLines = 0;
+    self.areaLabel.lineBreakMode = NSLineBreakByWordWrapping;
+    self.signatureLabel.numberOfLines = 0;
+    self.signatureLabel.lineBreakMode = NSLineBreakByWordWrapping;
 }
 - (void)didReceiveMemoryWarning {
     [super didReceiveMemoryWarning];
