@@ -45,6 +45,7 @@
 @property (nonatomic,strong) NSString *personal;
 @property (nonatomic,strong) NSArray *roomBossDTOList;
 @property (nonatomic,strong) NSString *roomBossId;
+@property (nonatomic,strong) NSString *allowAddFriend;
 @property (nonatomic,strong) NSArray * roomLeiList;
 @property (nonatomic,strong) NSString *roomImg;
 @property (nonatomic,strong) NSString *roomUrl;

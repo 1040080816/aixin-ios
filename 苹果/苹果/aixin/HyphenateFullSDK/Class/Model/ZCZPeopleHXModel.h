@@ -22,5 +22,9 @@
 @property (nonatomic,copy) NSString * nickname;
 @property (nonatomic,copy) NSString * phone;
 @property (nonatomic,copy) NSString * proxy;
+@property (nonatomic,strong) NSNumber * sex;
+@property (nonatomic,copy) NSString * area;
+@property (nonatomic,copy) NSString * signature;
+@property (nonatomic,copy) NSString * userType;
 
 @end

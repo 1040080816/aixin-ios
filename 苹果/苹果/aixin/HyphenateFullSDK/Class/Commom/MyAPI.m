@@ -88,6 +88,10 @@
     [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/user/updateNickName",mainUrl_Base] Param:params Result:SUCCESS FailureBlock:FAILURE];
 }
 
++(void)AppUpdateProfileWithParams:(NSDictionary *)params WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE{
+    [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/user/updateProfile",mainUrl_Base] Param:params Result:SUCCESS FailureBlock:FAILURE];
+}
+
 //更换手机号
 +(NSURLSessionDataTask *)AppChangePhone:(NSString *)phone WithCode:(NSString *)code WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE{
     NSMutableDictionary *params = [[NSMutableDictionary alloc]initWithObjectsAndKeys:phone,@"phone",code,@"phoneCode",nil];

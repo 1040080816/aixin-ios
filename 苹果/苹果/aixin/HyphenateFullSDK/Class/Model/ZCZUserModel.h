@@ -42,6 +42,8 @@
 @property (nonatomic,copy) NSString *birthday;
 @property (nonatomic,copy) NSString *createTime;
 @property (nonatomic,copy) NSString *gender;
+@property (nonatomic,strong) NSNumber *sex;
+@property (nonatomic,copy) NSString *area;
 @property (nonatomic,copy) NSString * smsVerification;
 
 @property (nonatomic,copy) NSString *proxy;

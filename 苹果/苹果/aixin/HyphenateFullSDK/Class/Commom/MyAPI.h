@@ -97,6 +97,7 @@ typedef void(^FAILURE_BLOCK)(NSError * _Nonnull error);
 +(void)AppRegisterAccountWithAccount:(NSString *)account WithPassword:(NSString *)password WithCaptcha:(NSString *)captcha WithRandom:(NSString *)random WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
 //修改昵称
 +(void)AppChangeNickName:(NSString*)nickName WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE;
++(void)AppUpdateProfileWithParams:(NSDictionary *)params WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE;
 //修改手机号
 +(NSURLSessionDataTask *)AppChangePhone:(NSString *)phone WithCode:(NSString *)code WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE;
 //修改密码

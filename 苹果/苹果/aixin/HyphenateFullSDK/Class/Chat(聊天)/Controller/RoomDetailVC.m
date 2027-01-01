@@ -803,6 +803,13 @@
     PeopleInfoViewController *vc = [[PeopleInfoViewController alloc] init];
     vc.username = username1;
     vc.chatType = @"room";
+    vc.roomBossId = self.homeListModel.roomBossId;
+    if (vc.roomBossId.length == 0 && self.homeListModel.roomBossDTOList.count > 0) {
+        NSDictionary *boss = self.homeListModel.roomBossDTOList.firstObject;
+        vc.roomBossId = [NSString stringWithFormat:@"%@", boss[@"id"] ?: @""];
+    }
+    vc.roomFinanceId = self.homeListModel.userId;
+    vc.allowAddFriend = ![self.homeListModel.allowAddFriend isEqualToString:@"0"];
     [self.navigationController pushViewController:vc animated:YES];
 }
 #pragma mark - Table view data source

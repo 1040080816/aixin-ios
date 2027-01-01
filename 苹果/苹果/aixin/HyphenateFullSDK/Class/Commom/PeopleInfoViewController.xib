@@ -17,6 +17,8 @@
                 <outlet property="nicknameLabel" destination="dD0-3N-ehy" id="Hjk-Hr-4LK"/>
                 <outlet property="usernameLabel" destination="vrR-A6-RVG" id="baG-fo-my4"/>
                 <outlet property="phone" destination="WWe-R0-F11" id="pH0-ut-1qZ"/>
+                <outlet property="areaLabel" destination="ArEa-Lb-001" id="ArEa-Ot-001"/>
+                <outlet property="signatureLabel" destination="SgNa-Lb-001" id="SgNa-Ot-001"/>
                 <outlet property="remarkView" destination="WCU-MD-3gO" id="rmk-Vw-001"/>
                 <outlet property="remarkHeightConstraint" destination="eWz-c0-0Om" id="rmk-Ht-001"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
@@ -34,7 +36,7 @@
                         <constraint firstAttribute="height" constant="36" id="0hV-ZJ-18V"/>
                     </constraints>
                     <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                    <state key="normal" title="发送消息">
+                    <state key="normal" title="添加好友">
                         <color key="titleColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                     </state>
                     <userDefinedRuntimeAttributes>
@@ -61,7 +63,7 @@
                                 </userDefinedRuntimeAttribute>
                             </userDefinedRuntimeAttributes>
                         </imageView>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="爱信号：" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vrR-A6-RVG">
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="用户名称：" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vrR-A6-RVG">
                             <rect key="frame" x="75" y="19" width="200" height="26"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="26" id="6BG-Uv-5ZH"/>
@@ -70,7 +72,7 @@
                             <color key="textColor" red="0.20000000300000001" green="0.20000000300000001" blue="0.20000000300000001" alpha="1" colorSpace="calibratedRGB"/>
                             <nil key="highlightedColor"/>
                         </label>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="用户名称：" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dD0-3N-ehy">
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="爱信号：" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dD0-3N-ehy">
                             <rect key="frame" x="75" y="57" width="200" height="26"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="26" id="iJF-oa-mGf"/>
@@ -79,7 +81,7 @@
                             <color key="textColor" red="0.20000000000000001" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="calibratedRGB"/>
                             <nil key="highlightedColor"/>
                         </label>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="爱信号：" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="WWe-R0-F11">
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="性别：" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="WWe-R0-F11">
                             <rect key="frame" x="75" y="88" width="200" height="26"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="26" id="kB0-6v-mU7"/>
@@ -119,6 +121,42 @@
                         <constraint firstAttribute="height" constant="40" id="eWz-c0-0Om"/>
                     </constraints>
                 </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ArEa-Ro-w01">
+                    <rect key="frame" x="0.0" y="180" width="375" height="40"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="地区：未设置" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ArEa-Lb-001">
+                            <rect key="frame" x="25" y="11.5" width="100" height="17"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                            <color key="textColor" red="0.20000000000000001" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="calibratedRGB"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstItem="ArEa-Lb-001" firstAttribute="leading" secondItem="ArEa-Ro-w01" secondAttribute="leading" constant="25" id="ArEa-Ll-001"/>
+                        <constraint firstItem="ArEa-Lb-001" firstAttribute="trailing" secondItem="ArEa-Ro-w01" secondAttribute="trailing" constant="-25" id="ArEa-Lt-001"/>
+                        <constraint firstItem="ArEa-Lb-001" firstAttribute="centerY" secondItem="ArEa-Ro-w01" secondAttribute="centerY" id="ArEa-Cy-001"/>
+                        <constraint firstAttribute="height" constant="40" id="ArEa-He-001"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="SgNa-Ro-w01">
+                    <rect key="frame" x="0.0" y="235" width="375" height="40"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="个性签名：未设置" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SgNa-Lb-001">
+                            <rect key="frame" x="25" y="11.5" width="120" height="17"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                            <color key="textColor" red="0.20000000000000001" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="calibratedRGB"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstItem="SgNa-Lb-001" firstAttribute="leading" secondItem="SgNa-Ro-w01" secondAttribute="leading" constant="25" id="SgNa-Ll-001"/>
+                        <constraint firstItem="SgNa-Lb-001" firstAttribute="trailing" secondItem="SgNa-Ro-w01" secondAttribute="trailing" constant="-25" id="SgNa-Lt-001"/>
+                        <constraint firstItem="SgNa-Lb-001" firstAttribute="centerY" secondItem="SgNa-Ro-w01" secondAttribute="centerY" id="SgNa-Cy-001"/>
+                        <constraint firstAttribute="height" constant="40" id="SgNa-He-001"/>
+                    </constraints>
+                </view>
             </subviews>
             <color key="backgroundColor" red="0.96862745098039216" green="0.96862745098039216" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
             <constraints>
@@ -129,8 +167,14 @@
                 <constraint firstAttribute="trailing" secondItem="LhM-zs-QJL" secondAttribute="trailing" id="MH8-yr-FEE"/>
                 <constraint firstItem="WCU-MD-3gO" firstAttribute="top" secondItem="LhM-zs-QJL" secondAttribute="bottom" constant="15" id="Qaq-xP-YOC"/>
                 <constraint firstAttribute="trailing" secondItem="HRU-lX-raj" secondAttribute="trailing" constant="30" id="Uaj-V0-5qj"/>
-                <constraint firstItem="HRU-lX-raj" firstAttribute="top" secondItem="WCU-MD-3gO" secondAttribute="bottom" constant="60" id="cDk-Ga-Abp"/>
+                <constraint firstItem="HRU-lX-raj" firstAttribute="top" secondItem="SgNa-Ro-w01" secondAttribute="bottom" constant="60" id="cDk-Ga-Abp"/>
                 <constraint firstItem="LhM-zs-QJL" firstAttribute="top" secondItem="U8j-IP-Hbo" secondAttribute="top" constant="10" id="re2-bS-Qxr"/>
+                <constraint firstItem="ArEa-Ro-w01" firstAttribute="leading" secondItem="U8j-IP-Hbo" secondAttribute="leading" id="ArEa-Le-001"/>
+                <constraint firstItem="U8j-IP-Hbo" firstAttribute="trailing" secondItem="ArEa-Ro-w01" secondAttribute="trailing" id="ArEa-Tr-001"/>
+                <constraint firstItem="ArEa-Ro-w01" firstAttribute="top" secondItem="WCU-MD-3gO" secondAttribute="bottom" constant="15" id="ArEa-To-001"/>
+                <constraint firstItem="SgNa-Ro-w01" firstAttribute="leading" secondItem="U8j-IP-Hbo" secondAttribute="leading" id="SgNa-Le-001"/>
+                <constraint firstItem="U8j-IP-Hbo" firstAttribute="trailing" secondItem="SgNa-Ro-w01" secondAttribute="trailing" id="SgNa-Tr-001"/>
+                <constraint firstItem="SgNa-Ro-w01" firstAttribute="top" secondItem="ArEa-Ro-w01" secondAttribute="bottom" constant="15" id="SgNa-To-001"/>
             </constraints>
             <viewLayoutGuide key="safeArea" id="U8j-IP-Hbo"/>
             <point key="canvasLocation" x="568" y="-561"/>

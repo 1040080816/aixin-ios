@@ -41,16 +41,27 @@
 
     NSString *phone = peopleModel.phone ?: @"";
     NSString *displayPhone = phone.length > 0 ? phone : plainUsername;
-    if (displayPhone.length == 11) {
-        NSString *phoneStr = [displayPhone stringByReplacingCharactersInRange:NSMakeRange(3, 4) withString:@"****"];
-        self.usernameLabel.text = [NSString stringWithFormat:@"爱信号：%@", phoneStr];
-    }else{
-        self.usernameLabel.text = [NSString stringWithFormat:@"爱信号：%@", displayPhone];
-    }
-
     NSString *nickname = peopleModel.nickname.length > 0 ? peopleModel.nickname : plainUsername;
-    self.nicknameLabel.text = [NSString stringWithFormat:@"用户名称：%@", nickname];
-    self.phone.text = [NSString stringWithFormat:@"爱信号：%@", phone];
+    self.usernameLabel.text = [NSString stringWithFormat:@"用户名称：%@", nickname];
+    self.nicknameLabel.text = [NSString stringWithFormat:@"爱信号：%@", displayPhone];
+
+    NSString *sexText = @"未知";
+    if (peopleModel.sex != nil) {
+        NSInteger sexValue = [peopleModel.sex integerValue];
+        if (sexValue == 0) {
+            sexText = @"男";
+        } else if (sexValue == 1) {
+            sexText = @"女";
+        } else if (sexValue == 2) {
+            sexText = @"未知";
+        }
+    }
+    self.phone.text = [NSString stringWithFormat:@"性别：%@", sexText];
+
+    NSString *area = peopleModel.area.length > 0 ? peopleModel.area : @"未设置";
+    self.areaLabel.text = [NSString stringWithFormat:@"地区：%@", area];
+    NSString *signature = peopleModel.signature.length > 0 ? peopleModel.signature : @"未设置";
+    self.signatureLabel.text = [NSString stringWithFormat:@"个性签名：%@", signature];
 
     BOOL isFriend = [self didBuddyExist:self.username];
     self.remarkView.hidden = !isFriend;
@@ -63,9 +74,11 @@
     self.tousuBtn.layer.masksToBounds = YES;
     //登录名
 
-    self.usernameLabel.text = @"爱信号：";
-    self.nicknameLabel.text = @"用户名称：";
-    self.phone.text = @"爱信号：";
+    self.usernameLabel.text = @"用户名称：";
+    self.nicknameLabel.text = @"爱信号：";
+    self.phone.text = @"性别：";
+    self.areaLabel.text = @"地区：未设置";
+    self.signatureLabel.text = @"个性签名：未设置";
     self.usernameLabel.font = [MyTool FONT:17];
     self.nicknameLabel.font = [MyTool FONT:16];
     self.phone.font = [MyTool FONT:16];
@@ -78,6 +91,36 @@
     
 }
 
+
+- (BOOL)canAddFriend
+{
+    if (![self.chatType isEqualToString:@"room"]) {
+        return YES;
+    }
+    if (self.allowAddFriend) {
+        return YES;
+    }
+    NSString *targetId = self.peopleModel.userid;
+    if (targetId.length == 0) {
+        targetId = [self.username stringByReplacingOccurrencesOfString:@"-aixin" withString:@""];
+    }
+    if (targetId.length == 0) {
+        return YES;
+    }
+    if ([targetId isEqualToString:self.roomBossId]) {
+        return YES;
+    }
+    if ([targetId isEqualToString:self.roomFinanceId]) {
+        return YES;
+    }
+    if ([self.peopleModel.userType integerValue] == 3) {
+        return YES;
+    }
+    if ([self.peopleModel.proxy isEqualToString:@"11"]) {
+        return YES;
+    }
+    return NO;
+}
 
 - (IBAction)btnClick:(UIButton *)sender {
     if (sender.tag == 0) {
@@ -116,6 +159,8 @@
                           cancelButtonTitle:NSLocalizedString(@"ok", @"OK")
                           otherButtonTitles:nil];
             
+        }else if (![self canAddFriend]) {
+            [self showHint:@"该群已禁止添加群友，只能添加群主、财务、客服"];
         }else{
             [self showMessageAlertView];
         }

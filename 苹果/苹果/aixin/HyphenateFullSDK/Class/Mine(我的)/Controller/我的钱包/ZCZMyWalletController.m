@@ -60,7 +60,19 @@
 
 
 - (IBAction)withdrawalsAction:(UIButton *)sender {
-    
+    UIAlertController *sheet = [UIAlertController alertControllerWithTitle:@"兑换" message:nil preferredStyle:UIAlertControllerStyleActionSheet];
+    [sheet addAction:[UIAlertAction actionWithTitle:@"银行卡" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+        ZCZAlipayCertificationController *vc = [ZCZAlipayCertificationController new];
+        vc.isAlipayCertification = 2;
+        [self.navigationController pushViewController:vc animated:YES];
+    }]];
+    [sheet addAction:[UIAlertAction actionWithTitle:@"支付宝" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+        ZCZAlipayCertificationController *vc = [ZCZAlipayCertificationController new];
+        vc.isAlipayCertification = 1;
+        [self.navigationController pushViewController:vc animated:YES];
+    }]];
+    [sheet addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
+    [self presentViewController:sheet animated:YES completion:nil];
 }
 
 - (void)viewDidLoad {
