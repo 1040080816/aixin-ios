@@ -861,7 +861,7 @@
     if (section == 0) {
         return 2;
     }else{
-        return 7;
+        return 10;
     }
     
 }
@@ -877,7 +877,7 @@
             return self.scrollView.frame.size.height + 20;
         }
     }else{
-        if (row == 6) {
+        if (row == 9) {
             return 80;
         }else {
             return 50;
@@ -971,6 +971,34 @@
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             return cell;
         }else if(indexPath.row == 5){
+            cell.textLabel.text = @"房间密码";
+            cell.textLabel.font = [MyTool FONT:16];
+            UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
+            line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
+            [cell addSubview:line1];
+            cell.detailTextLabel.text = _homeListModel.password.length > 0 ? @"已设置" : @"未设置";
+            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            return cell;
+        }else if(indexPath.row == 6){
+            cell.textLabel.text = @"房间类型";
+            cell.textLabel.font = [MyTool FONT:16];
+            UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
+            line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
+            [cell addSubview:line1];
+            NSString *roomType = [_homeListModel.type isEqualToString:@"1"] ? @"接龙" : ([_homeListModel.type isEqualToString:@"2"] ? @"踩雷" : @"未知");
+            cell.detailTextLabel.text = roomType;
+            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            return cell;
+        }else if(indexPath.row == 7){
+            cell.textLabel.text = @"房间福利";
+            cell.textLabel.font = [MyTool FONT:16];
+            UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
+            line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
+            [cell addSubview:line1];
+            cell.detailTextLabel.text = [_homeListModel.isWelfare isEqualToString:@"1"] ? @"开启" : @"关闭";
+            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            return cell;
+        }else if(indexPath.row == 8){
             cell.textLabel.text = @"群内加好友";
             cell.textLabel.font = [MyTool FONT:16];
             UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
@@ -979,7 +1007,7 @@
             cell.detailTextLabel.text = [self.homeListModel.allowAddFriend isEqualToString:@"0"] ? @"仅群主、财务、客服" : @"允许";
             cell.accessoryType = UITableViewCellAccessoryNone;
             return cell;
-        }else if(indexPath.row == 6){
+        }else if(indexPath.row == 9){
             ExitCell *cell = [_tableView dequeueReusableCellWithIdentifier:@"ExitCell" forIndexPath:indexPath];
             if(cell == nil){
                 cell = [[ExitCell alloc]initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"ExitCell"];
@@ -1070,11 +1098,31 @@
             changingController.roomMasterName = self.roomMasterNickName;
             [self.navigationController pushViewController:changingController animated:YES];
         }else if (indexPath.row == 5){
+            NSString *pwd = self.homeListModel.password.length > 0 ? self.homeListModel.password : @"未设置";
+            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"房间密码" message:[NSString stringWithFormat:@"当前房间密码：%@", pwd] preferredStyle:UIAlertControllerStyleAlert];
+            [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
+            [self presentViewController:alert animated:YES completion:nil];
+        }else if (indexPath.row == 6){
+            NSString *roomType = [self.homeListModel.type isEqualToString:@"1"] ? @"接龙" : ([self.homeListModel.type isEqualToString:@"2"] ? @"踩雷" : @"未知");
+            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"房间类型" message:[NSString stringWithFormat:@"当前房间类型：%@", roomType] preferredStyle:UIAlertControllerStyleAlert];
+            [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
+            [self presentViewController:alert animated:YES completion:nil];
+        }else if (indexPath.row == 7){
+            NSString *welfare = [self.homeListModel.isWelfare isEqualToString:@"1"] ? @"开启" : @"关闭";
+            NSString *welfareType = self.homeListModel.welfareType.length > 0 ? self.homeListModel.welfareType : @"无";
+            NSString *punish = self.homeListModel.punishType.length > 0 ? self.homeListModel.punishType : @"无";
+            NSString *amount = self.homeListModel.amount.length > 0 ? self.homeListModel.amount : @"0";
+            NSString *odds = self.homeListModel.odds.length > 0 ? self.homeListModel.odds : @"0";
+            NSString *msg = [NSString stringWithFormat:@"福利：%@\n福利类型：%@\n红包金额：%@\n赔率：%@\n惩罚：%@", welfare, welfareType, amount, odds, punish];
+            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"房间设置" message:msg preferredStyle:UIAlertControllerStyleAlert];
+            [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
+            [self presentViewController:alert animated:YES completion:nil];
+        }else if (indexPath.row == 8){
             NSString *rule = [self.homeListModel.allowAddFriend isEqualToString:@"0"] ? @"当前群仅允许添加群主、财务、客服" : @"当前群允许群成员互相添加好友";
             UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"群内加好友" message:[NSString stringWithFormat:@"%@\n该开关由管理后台设置", rule] preferredStyle:UIAlertControllerStyleAlert];
             [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
             [self presentViewController:alert animated:YES completion:nil];
-        }else if (indexPath.row == 6){
+        }else if (indexPath.row == 9){
             //        GroupSettingViewController *settingController = [[GroupSettingViewController alloc] initWithGroup:_chatGroup];
             //        [self.navigationController pushViewController:settingController animated:YES];
         }

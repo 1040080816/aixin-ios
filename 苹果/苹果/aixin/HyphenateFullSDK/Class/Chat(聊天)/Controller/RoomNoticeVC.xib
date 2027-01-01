@@ -16,6 +16,7 @@
                 <outlet property="name" destination="Dah-Bw-UOx" id="qbJ-br-wsh"/>
                 <outlet property="notice" destination="HeG-23-nGd" id="pHo-Rx-aY5"/>
                 <outlet property="time" destination="kwE-6f-7f1" id="Kp9-aZ-aM1"/>
+                <outlet property="editTipLabel" destination="Y2U-Va-z71" id="eTp-Lb-001"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>

@@ -42,6 +42,7 @@
         ownerId = [NSString stringWithFormat:@"%@", boss[@"id"] ?: @""];
     }
     BOOL canEdit = [_peopleModel.userid isEqualToString:self.userModel.userid] || [ownerId isEqualToString:self.userModel.userid];
+    self.editTipLabel.hidden = canEdit;
 
     if (canEdit) {
         UIButton *addButton = [[UIButton alloc] initWithFrame:CGRectMake(0, 0, 50, 20)];
