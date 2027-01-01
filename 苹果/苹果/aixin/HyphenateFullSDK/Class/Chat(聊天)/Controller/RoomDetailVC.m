@@ -1181,21 +1181,10 @@
 
 
 -(UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section{
-    if (section == 1) {
-        UIView *view1 = [[UIView alloc]initWithFrame:CGRectMake(0, 0, self.view.width, 20)];
-        view1.backgroundColor = [UIColor colorWithRed:235/255.0 green:240/255.0 blue:243/255.0 alpha:1.0];
-        return view1;
-    }else{
-        return [[UIView alloc]initWithFrame:CGRectZero];
-    }
-    
+    return [[UIView alloc]initWithFrame:CGRectZero];
 }
 -(CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section{
-    if (section == 1) {
-        return 20;
-    }else{
-        return 0;
-    }
+    return 0;
 }
 
 #pragma mark - 退出或者解散的方法

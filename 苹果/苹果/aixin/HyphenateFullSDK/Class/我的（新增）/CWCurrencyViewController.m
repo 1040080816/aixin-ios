@@ -25,9 +25,16 @@
     
     self.view.backgroundColor=DH_Color_UIColorFromRGB(0xF7F7F7);
     
-    _dataArr=@[@[@"多语言"],@[@"字体大小",@"聊天背景",@"我的表情",@"照片、视频文件"],@[@"更多安全设置"],@[@"发现页管理",@"辅助功能"],@[@"聊天记录迁移",@"储存空间"]];
+    _dataArr=@[];
     
     [self createTabView];
+    
+    UILabel *emptyLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 100, SCREEN_WIDTH, 30)];
+    emptyLabel.text = @"暂无可设置项";
+    emptyLabel.textAlignment = NSTextAlignmentCenter;
+    emptyLabel.textColor = RGBA(150, 150, 150, 1);
+    emptyLabel.font = [MyTool FONT:15];
+    [self.view addSubview:emptyLabel];
     
     // Do any additional setup after loading the view from its nib.
 }
@@ -51,19 +58,12 @@
 
 -   (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
 {
-    return 6;
+    return 0;
 }
 
 -   (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
-    if (section==1) {
-        return 4;
-    }
-    else if (section==3||section==4)
-    {
-        return 2;
-    }
-    return 1;
+    return 0;
 }
 
 -   (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
@@ -73,10 +73,7 @@
 
 -   (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section
 {
-    if (section==5) {
-        return 30;
-    }
-    return 10;
+    return 0;
 }
 
 -   (UIView*)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section

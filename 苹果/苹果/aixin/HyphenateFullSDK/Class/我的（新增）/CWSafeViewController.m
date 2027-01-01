@@ -33,7 +33,7 @@
     
     self.view.backgroundColor=DH_Color_UIColorFromRGB(0xF7F7F7);
     
-    _dataArr=@[@[@"爱信号",@"手机号"],@[@"爱信密码",@"声音锁"],@[@"应急联系人",@"登录设备管理",@"更多安全设置"]];
+    _dataArr=@[];
     
     _nameLabel=[[UILabel alloc] initWithFrame:CGRectMake(SCREEN_WIDTH/2, 15, SCREEN_WIDTH/2-30, 20)];
     _nameLabel.text=dAppManager.currentUser.nickName;
@@ -67,25 +67,22 @@
     }
     [self.view addSubview:_tabView];
     
-    UILabel* label=[[UILabel alloc] initWithFrame:CGRectMake(15, CGRectGetMaxY(_tabView.frame)+10, SCREEN_WIDTH-30, 40)];
-    label.text=@"如果遇到账号信息泄露、忘记密码、诈骗等账号问题，可前往爱信安全中心。";
-    label.font=[MyTool FONT:13];
-    label.textColor=[UIColor grayColor];
-    label.numberOfLines=0;
-    [self.view addSubview:label];
+    UILabel *emptyLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 100, SCREEN_WIDTH, 30)];
+    emptyLabel.text = @"暂无可设置项";
+    emptyLabel.textAlignment = NSTextAlignmentCenter;
+    emptyLabel.textColor = RGBA(150, 150, 150, 1);
+    emptyLabel.font = [MyTool FONT:15];
+    [self.view addSubview:emptyLabel];
 }
 
 -   (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
 {
-    return 3;
+    return 0;
 }
 
 -   (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
-    if (section==2) {
-        return 3;
-    }
-    return 2;
+    return 0;
 }
 
 -   (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
@@ -95,7 +92,7 @@
 
 -   (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section
 {
-    return 10;
+    return 0;
 }
 
 -   (UIView*)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section
