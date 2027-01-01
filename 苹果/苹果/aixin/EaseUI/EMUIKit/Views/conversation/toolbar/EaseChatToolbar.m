@@ -40,15 +40,6 @@
 
 @property (nonatomic,strong) NSArray *currentTextArr;
 
-@property (strong, nonatomic) EaseChatToolbarItem *faceItem;
-@property (strong, nonatomic) EaseChatToolbarItem *moreItem;
-@property (strong, nonatomic) EaseChatToolbarItem *sendItem;
-@property (strong, nonatomic) UIButton *sendButton;
-
-- (void)updateSendButton;
-- (void)sendButtonAction:(id)sender;
-- (UIImage *)cw_modernIconNamed:(NSString *)name fallback:(NSString *)fallback;
-
 @end
 
 @implementation EaseChatToolbar
@@ -358,48 +349,13 @@
  @discussion
  @result
  */
-- (UIImage *)cw_modernIconNamed:(NSString *)name fallback:(NSString *)fallback {
-    if (@available(iOS 13.0, *)) {
-        UIImage *image = [UIImage systemImageNamed:name];
-        if (image) {
-            return image;
-        }
-    }
-    return [UIImage imageNamed:fallback];
-}
-
-- (void)updateSendButton {
-    BOOL hasText = self.inputTextView.text.length > 0;
-    if (hasText) {
-        if (self.sendItem && ![self.rightItems containsObject:self.sendItem]) {
-            [self setInputViewRightItems:@[self.sendItem]];
-        }
-    } else {
-        if (self.faceItem && self.moreItem && ![self.rightItems containsObject:self.faceItem]) {
-            [self setInputViewRightItems:@[self.faceItem, self.moreItem]];
-        }
-    }
-}
-
-- (void)sendButtonAction:(id)sender {
-    if (self.inputTextView.text.length == 0) {
-        return;
-    }
-    if ([self.delegate respondsToSelector:@selector(didSendText:)]) {
-        [self.delegate didSendText:self.inputTextView.text];
-    }
-    self.inputTextView.text = @"";
-    [self _willShowInputTextViewToHeight:[self _getTextViewContentH:self.inputTextView]];
-    [self updateSendButton];
-}
-
 - (void)_setupSubviews
 {
     [self initCurrentTextArr];
     //backgroundImageView
     _backgroundImageView = [[UIImageView alloc] initWithFrame:self.bounds];
     _backgroundImageView.autoresizingMask = UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth;
-    _backgroundImageView.backgroundColor = [UIColor whiteColor];
+    _backgroundImageView.backgroundColor = [UIColor colorWithRed:247.0/255.0 green:247.0/255.0 blue:247.0/255.0 alpha:1.0];
     _backgroundImageView.image = nil;
     [self addSubview:_backgroundImageView];
 
@@ -428,7 +384,7 @@
     _inputTextView = [[EaseTextView alloc] initWithFrame:CGRectMake(self.horizontalPadding, self.verticalPadding, self.frame.size.width - self.verticalPadding * 2, self.frame.size.height - self.verticalPadding * 2)];
     _inputTextView.autoresizingMask = UIViewAutoresizingFlexibleHeight;
     _inputTextView.scrollEnabled = YES;
-    _inputTextView.returnKeyType = UIReturnKeySend;
+    _inputTextView.returnKeyType = UIReturnKeyDefault;
     _inputTextView.enablesReturnKeyAutomatically = YES; // UITextView内部判断send按钮是否可以用
     ZCZHomeListModel *homeListModel = [ZCZHomeListModel mj_objectWithKeyValues:[MyTool getHomeMsgFromHomeId:_conversationId]];
     if (_chatBarType == EMChatToolbarTypeGroup) {
@@ -445,12 +401,13 @@
         _inputTextView.placeHolder = NSEaseLocalizedString(@"message.toolBar.inputPlaceHolder", @"input a new message");
     }
     _inputTextView.delegate = self;
-    _inputTextView.backgroundColor = [UIColor colorWithRed:245/255.0 green:245/255.0 blue:245/255.0 alpha:1.0];
-    _inputTextView.layer.borderWidth = 0.0f;
-    _inputTextView.layer.cornerRadius = 18.0f;
+    _inputTextView.backgroundColor = [UIColor whiteColor];
+    _inputTextView.layer.borderColor = [UIColor colorWithWhite:0.88f alpha:1.0f].CGColor;
+    _inputTextView.layer.borderWidth = 0.5f;
+    _inputTextView.layer.cornerRadius = 6.0f;
     _inputTextView.layer.masksToBounds = YES;
-    _inputTextView.font = [MyTool FONT:16];
-    _inputTextView.textContainerInset = UIEdgeInsetsMake(8.0f, 12.0f, 8.0f, 12.0f);
+    _inputTextView.font = [MyTool FONT:17];
+    _inputTextView.textContainerInset = UIEdgeInsetsMake(7.0f, 5.0f, 7.0f, 5.0f);
     _inputTextView.placeHolderTextColor = [UIColor colorWithRed:0.71f green:0.71f blue:0.71f alpha:1.0f];
     //_inputTextView.tag = 10086;
     _previousTextViewContentHeight = [self _getTextViewContentH:_inputTextView];
@@ -462,9 +419,7 @@
     UIButton *styleChangeButton = [[UIButton alloc] init];
     styleChangeButton.accessibilityIdentifier = @"style";
     styleChangeButton.autoresizingMask = UIViewAutoresizingFlexibleTopMargin;
-    [styleChangeButton setImage:[self cw_modernIconNamed:@"mic" fallback:@"EaseUIResource.bundle/chatBar_record"] forState:UIControlStateNormal];
-    [styleChangeButton setImage:[self cw_modernIconNamed:@"keyboard" fallback:@"EaseUIResource.bundle/chatBar_keyboard"] forState:UIControlStateSelected];
-    styleChangeButton.tintColor = [UIColor colorWithRed:0.35 green:0.35 blue:0.35 alpha:1.0];
+    [styleChangeButton setImage:[UIImage imageNamed:@"EaseUIResource.bundle/chatBar_record"] forState:UIControlStateNormal];
 
     if (_chatBarType == EMChatToolbarTypeGroup) {
         if ([homeListModel.roomBossId isEqualToString:dAppManager.currentUser.userid]) {
@@ -475,7 +430,7 @@
     }
     
     EaseChatToolbarItem *styleItem = [[EaseChatToolbarItem alloc] initWithButton:styleChangeButton withView:nil];
-    [self setInputViewLeftItems:@[styleItem]];
+    [self setInputViewLeftItems:@[]];
     
     //record
     self.recordButton = [[UIButton alloc] initWithFrame:self.inputTextView.frame];
@@ -484,9 +439,10 @@
     [self.recordButton setTitleColor:[UIColor darkGrayColor] forState:UIControlStateNormal];
     [self.recordButton setBackgroundImage:nil forState:UIControlStateNormal];
     [self.recordButton setBackgroundImage:nil forState:UIControlStateHighlighted];
-    self.recordButton.backgroundColor = [UIColor colorWithRed:245/255.0 green:245/255.0 blue:245/255.0 alpha:1.0];
-    self.recordButton.layer.borderWidth = 0.0f;
-    self.recordButton.layer.cornerRadius = 18.0f;
+    self.recordButton.backgroundColor = [UIColor whiteColor];
+    self.recordButton.layer.borderColor = [UIColor colorWithWhite:0.88f alpha:1.0f].CGColor;
+    self.recordButton.layer.borderWidth = 0.5f;
+    self.recordButton.layer.cornerRadius = 6.0f;
     self.recordButton.layer.masksToBounds = YES;
     [self.recordButton setTitle:kTouchToRecord forState:UIControlStateNormal];
     [self.recordButton setTitle:kTouchToFinish forState:UIControlStateHighlighted];
@@ -497,13 +453,12 @@
     self.faceButton = [[UIButton alloc] init];
     self.faceButton.accessibilityIdentifier = @"face";
     self.faceButton.autoresizingMask = UIViewAutoresizingFlexibleTopMargin;
-    [self.faceButton setImage:[self cw_modernIconNamed:@"face.smiling" fallback:@"EaseUIResource.bundle/chatBar_face"] forState:UIControlStateNormal];
-    [self.faceButton setImage:[self cw_modernIconNamed:@"face.smiling.fill" fallback:@"EaseUIResource.bundle/chatBar_faceSelected"] forState:UIControlStateHighlighted];
-    self.faceButton.tintColor = [UIColor colorWithRed:0.35 green:0.35 blue:0.35 alpha:1.0];
+    [self.faceButton setImage:[UIImage imageNamed:@"EaseUIResource.bundle/chatBar_face"] forState:UIControlStateNormal];
+    [self.faceButton setImage:[UIImage imageNamed:@"EaseUIResource.bundle/chatBar_faceSelected"] forState:UIControlStateHighlighted];
 
     if (_chatBarType == EMChatToolbarTypeGroup) {
         if ([homeListModel.roomBossId isEqualToString:dAppManager.currentUser.userid]) {
-            [self.faceButton setImage:[self cw_modernIconNamed:@"keyboard" fallback:@"EaseUIResource.bundle/chatBar_keyboard"] forState:UIControlStateSelected];
+            [self.faceButton setImage:[UIImage imageNamed:@"EaseUIResource.bundle/chatBar_keyboard"] forState:UIControlStateSelected];
             
             [self.faceButton addTarget:self action:@selector(faceButtonAction:) forControlEvents:UIControlEventTouchUpInside];
             
@@ -514,7 +469,7 @@
             [self.recordButton addTarget:self action:@selector(recordDragInside) forControlEvents:UIControlEventTouchDragEnter];
         }
     }else{
-        [self.faceButton setImage:[self cw_modernIconNamed:@"keyboard" fallback:@"EaseUIResource.bundle/chatBar_keyboard"] forState:UIControlStateSelected];
+        [self.faceButton setImage:[UIImage imageNamed:@"EaseUIResource.bundle/chatBar_keyboard"] forState:UIControlStateSelected];
         
         [self.faceButton addTarget:self action:@selector(faceButtonAction:) forControlEvents:UIControlEventTouchUpInside];
         
@@ -525,38 +480,24 @@
         [self.recordButton addTarget:self action:@selector(recordDragInside) forControlEvents:UIControlEventTouchDragEnter];
     }
     EaseChatToolbarItem *faceItem = [[EaseChatToolbarItem alloc] initWithButton:self.faceButton withView:self.faceView];
-    self.faceItem = faceItem;
     //more
     self.moreButton = [[UIButton alloc] init];
     self.moreButton.accessibilityIdentifier = @"more";
     self.moreButton.autoresizingMask = UIViewAutoresizingFlexibleTopMargin;
-    [self.moreButton setImage:[self cw_modernIconNamed:@"plus.circle" fallback:@"EaseUIResource.bundle/chatBar_more"] forState:UIControlStateNormal];
-    [self.moreButton setImage:[self cw_modernIconNamed:@"plus.circle.fill" fallback:@"EaseUIResource.bundle/chatBar_moreSelected"] forState:UIControlStateHighlighted];
-    self.moreButton.tintColor = [UIColor colorWithRed:0.35 green:0.35 blue:0.35 alpha:1.0];
+    [self.moreButton setImage:[UIImage imageNamed:@"EaseUIResource.bundle/chatBar_more"] forState:UIControlStateNormal];
+    [self.moreButton setImage:[UIImage imageNamed:@"EaseUIResource.bundle/chatBar_moreSelected"] forState:UIControlStateHighlighted];
     
     if (_chatBarType == EMChatToolbarTypeGroup) {
         if ([homeListModel.roomBossId isEqualToString:dAppManager.currentUser.userid]) {
-            [self.moreButton setImage:[self cw_modernIconNamed:@"keyboard" fallback:@"EaseUIResource.bundle/chatBar_keyboard"] forState:UIControlStateSelected];
+            [self.moreButton setImage:[UIImage imageNamed:@"EaseUIResource.bundle/chatBar_keyboard"] forState:UIControlStateSelected];
         }
     }else{
-        [self.moreButton setImage:[self cw_modernIconNamed:@"keyboard" fallback:@"EaseUIResource.bundle/chatBar_keyboard"] forState:UIControlStateSelected];
+        [self.moreButton setImage:[UIImage imageNamed:@"EaseUIResource.bundle/chatBar_keyboard"] forState:UIControlStateSelected];
     }
     
     [self.moreButton addTarget:self action:@selector(moreButtonAction:) forControlEvents:UIControlEventTouchUpInside];
     EaseChatToolbarItem *moreItem = [[EaseChatToolbarItem alloc] initWithButton:self.moreButton withView:self.moreView];
-    self.moreItem = moreItem;
-
-    self.sendButton = [UIButton buttonWithType:UIButtonTypeCustom];
-    self.sendButton.frame = CGRectMake(0, 0, 54, 36);
-    [self.sendButton setTitle:@"发送" forState:UIControlStateNormal];
-    [self.sendButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-    self.sendButton.titleLabel.font = [MyTool FONT:14];
-    self.sendButton.backgroundColor = [UIColor colorWithRed:0.996 green:0.341 blue:0.365 alpha:1.0];
-    self.sendButton.layer.cornerRadius = 6.0f;
-    self.sendButton.layer.masksToBounds = YES;
-    [self.sendButton addTarget:self action:@selector(sendButtonAction:) forControlEvents:UIControlEventTouchUpInside];
-    self.sendItem = [[EaseChatToolbarItem alloc] initWithButton:self.sendButton withView:nil];
-
+    
 //    if (_chatBarType == EMChatToolbarTypeGroup) {
 //          [self setInputViewRightItems:@[faceItem]];
 //    }else{
@@ -1022,7 +963,6 @@
             self.inputTextView.text = @"";
             [self _willShowInputTextViewToHeight:[self _getTextViewContentH:self.inputTextView]];
         }
-        [self updateSendButton];
         
         return NO;
     }
@@ -1072,7 +1012,6 @@
     }else{
         [textView setUserInteractionEnabled:YES];
     }
-    [self updateSendButton];
     //[self lengthLimitWithTextView:textView];
 }
 

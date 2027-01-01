@@ -115,6 +115,13 @@
 @property (nonatomic,copy) NSString *roomImg;
 @end
 
+@interface RoomNoticeCell : UITableViewCell
+@property (nonatomic,strong) UILabel *titleLabel;
+@property (nonatomic,strong) UILabel *detailLabel;
+@property (nonatomic,strong) UILabel *noticeLabel;
+@property (nonatomic,strong) UIView *line;
+@end
+
 @implementation RoomDetailVC
 - (void)registerNotifications {
     [self unregisterNotifications];
@@ -337,6 +344,7 @@
     [[NSNotificationCenter defaultCenter]addObserver:self selector:@selector(newAction2:) name:@"setroomname" object:nil];
     _tableView.backgroundColor = [UIColor colorWithRed:235/255.0 green:240/255.0 blue:243/255.0 alpha:1.0];
      _tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
+     _tableView.estimatedRowHeight = 50.0;
      NSString *newPeople = [NSString stringWithFormat:@"%@newPeople",self.roomId];
     [[NSNotificationCenter defaultCenter]addObserver:self selector:@selector(newPeople) name:newPeople object:nil];
     
@@ -921,10 +929,7 @@
         }
     }else{
         if (row == 4) {
-            NSString *notice = _homeListModel.notice.length > 0 ? _homeListModel.notice : @"暂无公告";
-            CGFloat width = self.view.width - 30.0;
-            CGRect rect = [notice boundingRectWithSize:CGSizeMake(width, CGFLOAT_MAX) options:NSStringDrawingUsesLineFragmentOrigin attributes:@{NSFontAttributeName:[MyTool FONT:14]} context:nil];
-            return 50.0 + ceil(rect.size.height) + 16.0;
+            return UITableViewAutomaticDimension;
         }else if (row == 6) {
             return 80;
         }else {
@@ -1021,28 +1026,13 @@
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             return cell;
         }else if(indexPath.row == 4){
-            cell.textLabel.text = @"房间公告";
-            cell.textLabel.font = [MyTool FONT:16];
-            cell.detailTextLabel.text = @"点击编辑";
-            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
-
-            NSString *notice = _homeListModel.notice.length > 0 ? _homeListModel.notice : @"暂无公告";
-            CGFloat width = self.view.width - 30.0;
-            CGRect rect = [notice boundingRectWithSize:CGSizeMake(width, CGFLOAT_MAX) options:NSStringDrawingUsesLineFragmentOrigin attributes:@{NSFontAttributeName:[MyTool FONT:14]} context:nil];
-            CGFloat cellHeight = 50.0 + ceil(rect.size.height) + 16.0;
-            UILabel *noticeLabel = [[UILabel alloc] initWithFrame:CGRectMake(15, 34, width, cellHeight - 44)];
-            noticeLabel.tag = 4001;
-            noticeLabel.numberOfLines = 0;
-            noticeLabel.font = [MyTool FONT:14];
-            noticeLabel.textColor = [UIColor colorWithRed:0.35 green:0.35 blue:0.35 alpha:1.0];
-            noticeLabel.text = notice;
-            [cell.contentView addSubview:noticeLabel];
-
-            UIView *line1 = [[UIView alloc] initWithFrame:CGRectMake(15, cellHeight - 1, self.view.width, 1)];
-            line1.tag = 4002;
-            line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
-            [cell addSubview:line1];
-            return cell;
+            RoomNoticeCell *noticeCell = [tableView dequeueReusableCellWithIdentifier:@"RoomNoticeCell"];
+            if (noticeCell == nil) {
+                noticeCell = [[RoomNoticeCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"RoomNoticeCell"];
+            }
+            noticeCell.noticeLabel.text = _homeListModel.notice.length > 0 ? _homeListModel.notice : @"暂无公告";
+            noticeCell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            return noticeCell;
         }else if(indexPath.row == 5){
             cell.textLabel.text = @"房间福利";
             cell.textLabel.font = [MyTool FONT:16];
@@ -1642,6 +1632,67 @@
         [SVProgressHUD dismiss];
         [MBProgressHUD showError:@"连接超时"];
     }];
+}
+
+@end
+
+@implementation RoomNoticeCell
+
+- (instancetype)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier {
+    self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
+    if (self) {
+        self.selectionStyle = UITableViewCellSelectionStyleNone;
+        self.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+
+        self.titleLabel = [[UILabel alloc] init];
+        self.titleLabel.text = @"房间公告";
+        self.titleLabel.font = [MyTool FONT:16];
+        self.titleLabel.translatesAutoresizingMaskIntoConstraints = NO;
+        [self.contentView addSubview:self.titleLabel];
+
+        self.detailLabel = [[UILabel alloc] init];
+        self.detailLabel.text = @"点击编辑";
+        self.detailLabel.font = [MyTool FONT:14];
+        self.detailLabel.textColor = [UIColor grayColor];
+        self.detailLabel.textAlignment = NSTextAlignmentRight;
+        self.detailLabel.translatesAutoresizingMaskIntoConstraints = NO;
+        [self.contentView addSubview:self.detailLabel];
+
+        self.noticeLabel = [[UILabel alloc] init];
+        self.noticeLabel.font = [MyTool FONT:14];
+        self.noticeLabel.textColor = [UIColor colorWithRed:0.35 green:0.35 blue:0.35 alpha:1.0];
+        self.noticeLabel.numberOfLines = 0;
+        self.noticeLabel.translatesAutoresizingMaskIntoConstraints = NO;
+        [self.contentView addSubview:self.noticeLabel];
+
+        self.line = [[UIView alloc] init];
+        self.line.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
+        self.line.translatesAutoresizingMaskIntoConstraints = NO;
+        [self.contentView addSubview:self.line];
+
+        [self.titleLabel mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.top.equalTo(self.contentView).offset(14);
+            make.left.equalTo(self.contentView).offset(15);
+            make.right.lessThanOrEqualTo(self.detailLabel.mas_left).offset(-8);
+        }];
+        [self.detailLabel mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.centerY.equalTo(self.titleLabel);
+            make.right.equalTo(self.contentView).offset(-30);
+        }];
+        [self.noticeLabel mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.top.equalTo(self.titleLabel.mas_bottom).offset(6);
+            make.left.equalTo(self.contentView).offset(15);
+            make.right.equalTo(self.contentView).offset(-15);
+            make.bottom.equalTo(self.contentView).offset(-12);
+        }];
+        [self.line mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.equalTo(self.contentView).offset(15);
+            make.right.equalTo(self.contentView);
+            make.bottom.equalTo(self.contentView);
+            make.height.mas_equalTo(1);
+        }];
+    }
+    return self;
 }
 
 @end
