@@ -51,9 +51,9 @@
     self.headerView = [[UIView alloc]init];
     [self.view addSubview:self.headerView];
     [self.headerView mas_updateConstraints:^(MASConstraintMaker *make) {
-        make.top.equalTo(self.view).offset(5);
+        make.top.equalTo(self.view).offset(10);
         make.left.right.equalTo(self.view);
-        make.height.mas_equalTo(154);
+        make.height.mas_equalTo(160);
     }];
     [self createUI];
     
@@ -76,145 +76,136 @@
     footerView.backgroundColor = [UIColor colorWithRed:0.88 green:0.88 blue:0.88 alpha:1.0];
     self.tableView.tableFooterView = footerView;
     
-    UIButton *searchButton = [[UIButton alloc] initWithFrame:CGRectMake(0, 0, 60, 44)];
-    searchButton.accessibilityIdentifier = @"search_contact";
-    [searchButton setTitle:@"搜索" forState:UIControlStateNormal];
-    [searchButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
-    [searchButton setTitleColor:[UIColor grayColor] forState:UIControlStateHighlighted];
-    [searchButton addTarget:self action:@selector(searchAction) forControlEvents:UIControlEventTouchUpInside];
-    [self.navigationItem setRightBarButtonItem:[[UIBarButtonItem alloc] initWithCustomView:searchButton]];
   
 }
 
 -(void)createUI{
-    UIView * headview1 = [[UIView alloc]init];
-    headview1.backgroundColor = [UIColor whiteColor];
-    [self.headerView addSubview:headview1];
-    [headview1 mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.top.left.right.equalTo(self.headerView);
-        make.height.mas_equalTo(64);
+    UIView *searchCard = [[UIView alloc] init];
+    searchCard.backgroundColor = [UIColor whiteColor];
+    searchCard.layer.cornerRadius = 10;
+    searchCard.layer.masksToBounds = YES;
+    [self.headerView addSubview:searchCard];
+    [searchCard mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(self.headerView);
+        make.left.equalTo(self.headerView).offset(10);
+        make.right.equalTo(self.headerView).offset(-10);
+        make.height.mas_equalTo(50);
     }];
-    
-    UIImageView * img = [[UIImageView alloc]initWithImage:[UIImage imageNamed:@"sousuo"]];
-    [headview1 addSubview:img];
-    [img mas_updateConstraints:^(MASConstraintMaker *make) {
-        make.top.equalTo(headview1).offset(24);
-        make.left.equalTo(self.view).offset(23);
+
+    UIView *searchBox = [[UIView alloc] init];
+    searchBox.backgroundColor = DH_UIColorFromRGB(0xF0F0F0);
+    searchBox.layer.cornerRadius = 8;
+    searchBox.layer.masksToBounds = YES;
+    [searchCard addSubview:searchBox];
+    [searchBox mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.equalTo(searchCard).offset(10);
+        make.top.equalTo(searchCard).offset(7);
+        make.height.mas_equalTo(36);
+        make.right.equalTo(searchCard).offset(-70);
+    }];
+
+    UIImageView *img = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"sousuo"]];
+    [searchBox addSubview:img];
+    [img mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.equalTo(searchBox).offset(10);
+        make.centerY.equalTo(searchBox);
         make.height.width.mas_equalTo(16);
     }];
-    
-    UIView * lineV = [[UIView alloc]init];
-    lineV.backgroundColor = DH_UIColorFromRGB(0xFE575D);
-    [headview1 addSubview:lineV];
-    [lineV mas_updateConstraints:^(MASConstraintMaker *make) {
-        make.top.equalTo(headview1).offset(49);
-        make.left.equalTo(headview1).offset(23);
-        make.right.equalTo(headview1).offset(-23);
-        make.height.mas_equalTo(0.5);
-    }];
-    
-    self.textField = [[UITextField alloc]init];
-    self.textField.font = [MyTool FONT:12];
+
+    self.textField = [[UITextField alloc] init];
+    self.textField.font = [MyTool FONT:14];
     self.textField.textColor = DH_UIColorFromRGB(0x333333);
-    self.textField.placeholder = @"账号/手机号";
-    [headview1 addSubview:self.textField];
-    [self.textField mas_updateConstraints:^(MASConstraintMaker *make) {
-        make.top.equalTo(headview1).offset(11);
-        make.left.equalTo(headview1).offset(50);
-        make.right.equalTo(headview1).offset(-70);
-        make.height.mas_equalTo(42);
+    self.textField.placeholder = @"微信号/手机号";
+    self.textField.delegate = self;
+    self.textField.returnKeyType = UIReturnKeySearch;
+    self.textField.clearButtonMode = UITextFieldViewModeWhileEditing;
+    [searchBox addSubview:self.textField];
+    [self.textField mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.equalTo(searchBox).offset(32);
+        make.right.equalTo(searchBox).offset(-8);
+        make.centerY.equalTo(searchBox);
+        make.height.mas_equalTo(36);
     }];
-    
-    UIButton * btn = [[UIButton alloc]init];
+
+    UIButton *btn = [[UIButton alloc] init];
     [btn setTitle:@"搜索" forState:0];
     [btn setTitleColor:DH_UIColorFromRGB(0xFE575D) forState:0];
-    btn.titleLabel.font = [MyTool FONT:12];
-    btn.contentHorizontalAlignment = UIControlContentHorizontalAlignmentRight;
-    btn.contentEdgeInsets = UIEdgeInsetsMake(0, 0, 0, 10);
+    btn.titleLabel.font = [MyTool FONT:14];
     [btn addTarget:self action:@selector(searchMethod) forControlEvents:UIControlEventTouchUpInside];
-    [headview1 addSubview:btn];
+    [searchCard addSubview:btn];
     [btn mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.top.equalTo(headview1).offset(11);
-        make.right.equalTo(headview1).offset(-10);
-        make.height.mas_equalTo(42);
-        make.width.mas_equalTo(43);
+        make.right.equalTo(searchCard).offset(-10);
+        make.centerY.equalTo(searchCard);
+        make.height.mas_equalTo(36);
+        make.width.mas_equalTo(52);
     }];
-    
-    
-    UIView * headView2 = [[UIView alloc]init];
-    headView2.backgroundColor = [UIColor whiteColor];
-    [self.headerView addSubview:headView2];
-    [headView2 mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.top.equalTo(headview1.mas_bottom).offset(10);
-        make.left.right.equalTo(self.headerView);
-        make.height.mas_equalTo(80);
+
+    UIView *optionsCard = [[UIView alloc] init];
+    optionsCard.backgroundColor = [UIColor whiteColor];
+    optionsCard.layer.cornerRadius = 10;
+    optionsCard.layer.masksToBounds = YES;
+    [self.headerView addSubview:optionsCard];
+    [optionsCard mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(searchCard.mas_bottom).offset(10);
+        make.left.equalTo(self.headerView).offset(10);
+        make.right.equalTo(self.headerView).offset(-10);
+        make.height.mas_equalTo(100);
     }];
-    
-    UIControl * ctrl1 = [[UIControl alloc]init];
-    ctrl1.tag = 100;
-    [ctrl1 addTarget:self action:@selector(ctrlMethod:) forControlEvents:UIControlEventTouchUpInside];
-    [headView2 addSubview:ctrl1];
-    [ctrl1 mas_updateConstraints:^(MASConstraintMaker *make) {
-        make.top.left.right.equalTo(headView2);
-        make.height.mas_equalTo(40);
-    }];
-    
-    UIControl * ctrl2 = [[UIControl alloc]init];
-    ctrl2.tag = 101;
-    [ctrl2 addTarget:self action:@selector(ctrlMethod:) forControlEvents:UIControlEventTouchUpInside];
-    [headView2 addSubview:ctrl2];
-    [ctrl2 mas_updateConstraints:^(MASConstraintMaker *make) {
-        make.top.mas_equalTo(40);
-        make.left.right.equalTo(headView2);
-        make.height.mas_equalTo(40);
-    }];
-    
-    UIImageView * img1 = [[UIImageView alloc]initWithImage:[UIImage imageNamed:@"saoysao"]];
-    [ctrl1 addSubview:img1];
-    [img1 mas_updateConstraints:^(MASConstraintMaker *make) {
-        make.left.equalTo(ctrl1).offset(25);
-        make.centerY.equalTo(ctrl1);
-        make.height.width.mas_equalTo(24);
-    }];
-    
-    UILabel * lab1 = [[UILabel alloc]init];
-    lab1.text = @"扫一扫";
-    lab1.textColor = DH_UIColorFromRGB(0x333333);
-    lab1.font = [MyTool FONT:12];
-    [ctrl1 addSubview:lab1];
-    [lab1 mas_updateConstraints:^(MASConstraintMaker *make) {
-        make.left.equalTo(ctrl1).offset(65);
-        make.centerY.equalTo(ctrl1);
-    }];
-    
-    UIImageView * img2 = [[UIImageView alloc]initWithImage:[UIImage imageNamed:@"sjlxr"]];
-    [ctrl2 addSubview:img2];
-    [img2 mas_updateConstraints:^(MASConstraintMaker *make) {
-        make.left.equalTo(ctrl2).offset(25);
-        make.centerY.equalTo(ctrl2);
-        make.height.width.mas_equalTo(24);
-    }];
-    
-    UILabel * lab2 = [[UILabel alloc]init];
-    lab2.text = @"手机联系人";
-    lab2.textColor = DH_UIColorFromRGB(0x333333);
-    lab2.font = [MyTool FONT:12];
-    [ctrl2 addSubview:lab2];
-    [lab2 mas_updateConstraints:^(MASConstraintMaker *make) {
-        make.left.equalTo(ctrl2).offset(65);
-        make.centerY.equalTo(ctrl2);
-    }];
-    
-    UIView * lineV2 = [[UIView alloc]init];
-    lineV2.backgroundColor = DH_UIColorFromRGB(0xEDEDED);
-    [headView2 addSubview:lineV2];
-    [lineV2 mas_updateConstraints:^(MASConstraintMaker *make) {
-        make.top.mas_equalTo(40);
-        make.left.equalTo(headView2).offset(25);
-        make.right.equalTo(headView2);
-        make.height.mas_equalTo(0.5);
-    }];
+
+    for (int i = 0; i < 2; i++) {
+        UIControl *ctrl = [[UIControl alloc] init];
+        ctrl.tag = 100 + i;
+        [ctrl addTarget:self action:@selector(ctrlMethod:) forControlEvents:UIControlEventTouchUpInside];
+        [optionsCard addSubview:ctrl];
+        [ctrl mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.top.equalTo(optionsCard).offset(i * 50);
+            make.left.right.equalTo(optionsCard);
+            make.height.mas_equalTo(50);
+        }];
+
+        UIImageView *icon = [[UIImageView alloc] initWithImage:[UIImage imageNamed:(i == 0 ? @"saoysao" : @"sjlxr")]];
+        [ctrl addSubview:icon];
+        [icon mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.equalTo(ctrl).offset(16);
+            make.centerY.equalTo(ctrl);
+            make.height.width.mas_equalTo(24);
+        }];
+
+        UILabel *label = [[UILabel alloc] init];
+        label.text = (i == 0 ? @"扫一扫" : @"手机联系人");
+        label.textColor = DH_UIColorFromRGB(0x333333);
+        label.font = [MyTool FONT:15];
+        [ctrl addSubview:label];
+        [label mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.left.equalTo(ctrl).offset(52);
+            make.centerY.equalTo(ctrl);
+        }];
+
+        UILabel *arrow = [[UILabel alloc] init];
+        arrow.text = @"›";
+        arrow.textColor = DH_UIColorFromRGB(0xC7C7CC);
+        arrow.font = [UIFont systemFontOfSize:22];
+        arrow.textAlignment = NSTextAlignmentRight;
+        [ctrl addSubview:arrow];
+        [arrow mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.right.equalTo(ctrl).offset(-16);
+            make.centerY.equalTo(ctrl);
+        }];
+
+        if (i == 0) {
+            UIView *line = [[UIView alloc] init];
+            line.backgroundColor = DH_UIColorFromRGB(0xEDEDED);
+            [optionsCard addSubview:line];
+            [line mas_makeConstraints:^(MASConstraintMaker *make) {
+                make.top.equalTo(optionsCard).offset(50);
+                make.left.equalTo(optionsCard).offset(52);
+                make.right.equalTo(optionsCard);
+                make.height.mas_equalTo(0.5);
+            }];
+        }
+    }
 }
+
 -(void)ctrlMethod:(UIControl *)ctrl{
     if (ctrl.tag == 100) {
         [self.navigationController pushViewController:[SweepViewController new] animated:YES];

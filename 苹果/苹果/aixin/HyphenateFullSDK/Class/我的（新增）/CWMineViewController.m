@@ -25,7 +25,6 @@
 #import <SDWebImage/SDImageCache.h>
 #import <SDWebImage/SDWebImageManager.h>
 #import "DetailCell2.h"
-#import "ZCZCreateHomeMainController.h"
 #import "EQViewController.h"
 #import "WXPayViewController.h"
 #import "WthdrawalViewController.h"
@@ -101,8 +100,8 @@
     _phoneLabel.text=@"爱信号：";
     _phoneLabel.textColor=RGBA(70, 70, 70, 1);
     
-    _imageArr=@[@[@"qianbao"],@[@"tx"],@[@"zhgl",@"td",@"erweimashengc",@"qunliao"],@[@"shez"]];
-    _titleArr=@[@[@"钱包"],@[@"提现"],@[@"账号管理",@"我的代理团队",@"代理二维码生成",@"创建房间"],@[@"设置"]];
+    _imageArr=@[@[@"qianbao"],@[@"tx"],@[@"zhgl",@"td",@"erweimashengc"],@[@"shez"]];
+    _titleArr=@[@[@"钱包"],@[@"提现"],@[@"账号管理",@"我的代理团队",@"代理二维码生成"],@[@"设置"]];
     
     [self createTabView];
     
@@ -134,7 +133,7 @@
 -   (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
     if (section==3) {
-        return 4;
+        return 3;
     }
     return 1;
 }
@@ -186,7 +185,7 @@
         cell.textLabel.textColor=RGBA(70, 70, 70, 1);
         
         if (indexPath.section==3) {
-            if (indexPath.row!=3) {
+            if (indexPath.row!=2) {
                 UIView* line=[[UIView alloc] initWithFrame:CGRectMake(0, 49, SCREEN_WIDTH, 0.5)];
                 line.backgroundColor=RGBA(242, 242, 242, 1);
                 [cell.contentView addSubview:line];
@@ -220,15 +219,11 @@
             //推荐
             [self.navigationController pushViewController:[CWProfitViewController new] animated:YES];
         }
-        else if (indexPath.row==2)
+        else
         {
             ZCZMianWebViewController *vc = [[ ZCZMianWebViewController alloc]init];
             vc.title = @"推广海报";
             [self.navigationController pushViewController:vc animated:YES];
-        }
-        else
-        {
-            [self.navigationController pushViewController:[ZCZCreateHomeMainController new] animated:YES];
         }
     }
     else

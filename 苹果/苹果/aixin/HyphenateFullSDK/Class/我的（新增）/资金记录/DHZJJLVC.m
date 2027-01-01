@@ -107,10 +107,18 @@
     self.grabMoneyLB.textAlignment = NSTextAlignmentRight;
     [statsView addArrangedSubview:self.grabMoneyLB];
 
+    for (NSLayoutConstraint *constraint in self.view.constraints) {
+        if ((constraint.firstItem == self.moneyLB && constraint.firstAttribute == NSLayoutAttributeTrailing) ||
+            (constraint.secondItem == self.moneyLB && constraint.secondAttribute == NSLayoutAttributeTrailing)) {
+            constraint.active = NO;
+            break;
+        }
+    }
     [NSLayoutConstraint activateConstraints:@[
-        [statsView.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor constant:10.0],
+        [statsView.centerYAnchor constraintEqualToAnchor:self.moneyLB.centerYAnchor],
         [statsView.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor constant:-10.0],
         [statsView.heightAnchor constraintEqualToConstant:20.0],
+        [self.moneyLB.trailingAnchor constraintLessThanOrEqualToAnchor:statsView.leadingAnchor constant:-8.0],
     ]];
 }
 

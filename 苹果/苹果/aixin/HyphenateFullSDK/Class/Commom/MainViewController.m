@@ -35,7 +35,6 @@
 #import "JMDropMenu.h"
 #import "CWGZViewController.h"
 #import "SweepViewController.h"
-#import "CreateGroupViewController.h"
 
 //两次提示的默认间隔
 static const CGFloat kDefaultPlaySoundInterval = 3.0;
@@ -761,16 +760,22 @@ static NSString *kGroupName = @"GroupName";
 
 - (void)zhankai
 {
-    [JMDropMenu showDropMenuFrame:CGRectMake(SCREEN_WIDTH-130, SCREEN_NavigationBarHeight, 120, 150) ArrowOffset:90 TitleArr:@[@"发起群聊",@"添加朋友",@"扫一扫"] ImageArr:@[@"qunliao",@"tongxunlu",@"saoyisao"] Type:JMDropMenuTypeWeChat LayoutType:JMDropMenuLayoutTypeNormal RowHeight:50 Delegate:self];
+    [JMDropMenu showDropMenuFrame:CGRectMake(SCREEN_WIDTH-130, SCREEN_NavigationBarHeight, 120, 200) ArrowOffset:90 TitleArr:@[@"创建群聊",@"搜索群聊",@"添加朋友",@"扫一扫"] ImageArr:@[@"qunliao",@"sousuo",@"tongxunlu",@"saoyisao"] Type:JMDropMenuTypeWeChat LayoutType:JMDropMenuLayoutTypeNormal RowHeight:50 Delegate:self];
 }
 
 -   (void)didSelectRowAtIndex:(NSInteger)index Title:(NSString *)title Image:(NSString *)image
 {
     if (index==0) {
-        CreateGroupViewController *createChatroom = [[CreateGroupViewController alloc] init];
-        [self.navigationController pushViewController:createChatroom animated:YES];
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"创建群聊" message:@"请联系客服" preferredStyle:UIAlertControllerStyleAlert];
+        [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
+        [self presentViewController:alert animated:YES completion:nil];
     }
     else if (index==1)
+    {
+        SeachViewController *addController = [[SeachViewController alloc] init];
+        [self.navigationController pushViewController:addController animated:YES];
+    }
+    else if (index==2)
     {
         [self.navigationController pushViewController:[AddFriendViewController new] animated:YES];
     }
