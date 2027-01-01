@@ -140,12 +140,9 @@ static EaseLocationViewController *defaultLocation = nil;
 {
     [self hideHud];
     if (error.code == 0) {
-        UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:nil
-                                                            message:[error.userInfo objectForKey:NSLocalizedRecoverySuggestionErrorKey]
-                                                           delegate:nil
-                                                  cancelButtonTitle:NSEaseLocalizedString(@"ok", @"OK")
-                                                  otherButtonTitles:nil, nil];
-        [alertView show];
+        UIAlertController *alertView = [UIAlertController alertControllerWithTitle:nil message:[error.userInfo objectForKey:NSLocalizedRecoverySuggestionErrorKey] preferredStyle:UIAlertControllerStyleAlert];
+        [alertView addAction:[UIAlertAction actionWithTitle:NSEaseLocalizedString(@"ok", @"OK") style:UIAlertActionStyleDefault handler:nil]];
+        [self presentViewController:alertView animated:YES completion:nil];
     }
 }
 

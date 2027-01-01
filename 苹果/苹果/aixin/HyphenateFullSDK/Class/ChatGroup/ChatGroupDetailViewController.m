@@ -25,7 +25,7 @@
 #define kColOfRow 5
 #define kContactSize 60
 
-@interface ChatGroupDetailViewController ()<EMGroupManagerDelegate, EMChooseViewDelegate, UIActionSheetDelegate>
+@interface ChatGroupDetailViewController ()<EMGroupManagerDelegate, EMChooseViewDelegate>
 
 - (void)unregisterNotifications;
 - (void)registerNotifications;
@@ -330,8 +330,9 @@
 {
     NSInteger maxUsersCount = _chatGroup.setting.maxUsersCount;
     if (([selectedSources count] + _chatGroup.membersCount) > maxUsersCount) {
-        UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"group.maxUserCount", nil) message:nil delegate:nil cancelButtonTitle:NSLocalizedString(@"ok", @"OK") otherButtonTitles:nil, nil];
-        [alertView show];
+        UIAlertController *alertView = [UIAlertController alertControllerWithTitle:NSLocalizedString(@"group.maxUserCount", nil) message:nil preferredStyle:UIAlertControllerStyleAlert];
+        [alertView addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"ok", @"OK") style:UIAlertActionStyleDefault handler:nil]];
+        [self presentViewController:alertView animated:YES completion:nil];
         
         return NO;
     }
@@ -567,8 +568,39 @@
                         return;
                     }
                     _selectedContact = contactView;
-                    UIActionSheet *sheet = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:NSLocalizedString(@"cancel", @"cancel") destructiveButtonTitle:nil otherButtonTitles:NSLocalizedString(@"delete", @"deleting member..."), NSLocalizedString(@"friend.block", @"add to black list"), nil];
-                    [sheet showInView:self.view];
+                    UIAlertController *sheet = [UIAlertController alertControllerWithTitle:nil message:nil preferredStyle:UIAlertControllerStyleActionSheet];
+                    [sheet addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"delete", @"deleting member...") style:UIAlertActionStyleDestructive handler:^(UIAlertAction * _Nonnull action) {
+                        NSInteger index = self->_selectedContact.index;
+                        [self->_selectedContact deleteContact:index];
+                        self->_selectedContact = nil;
+                    }]];
+                    [sheet addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"friend.block", @"add to black list") style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+                        NSInteger index = self->_selectedContact.index;
+                        [self showHudInView:self.view hint:NSLocalizedString(@"group.ban.adding", @"Adding to black list..")];
+                        NSArray *occupants = [NSArray arrayWithObject:[self.dataSource objectAtIndex:index]];
+                        __weak ChatGroupDetailViewController *weakSelf = self;
+                        dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^(){
+                            EMError *error = nil;
+                            EMGroup *group = [[EMClient sharedClient].groupManager blockOccupants:occupants
+                                                                                       fromGroup:weakSelf.chatGroup.groupId
+                                                                                           error:&error];
+                            dispatch_async(dispatch_get_main_queue(), ^{
+                                [weakSelf hideHud];
+                                if (!error) {
+                                    weakSelf.chatGroup = group;
+                                    [weakSelf.dataSource removeObjectAtIndex:index];
+                                    [weakSelf refreshScrollView];
+                                } else {
+                                    [weakSelf showHint:error.errorDescription];
+                                }
+                            });
+                        });
+                        self->_selectedContact = nil;
+                    }]];
+                    [sheet addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"cancel", @"cancel") style:UIAlertActionStyleCancel handler:^(UIAlertAction * _Nonnull action) {
+                        self->_selectedContact = nil;
+                    }]];
+                    [self presentViewController:sheet animated:YES completion:nil];
                 }
             }
         }
@@ -669,44 +701,4 @@
     NSLog(@"ignored group list:%@.", ignoredGroupList);
 }
 
-#pragma mark - UIActionSheetDelegate
-- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex
-{
-    NSInteger index = _selectedContact.index;
-    if (buttonIndex == 0)
-    {
-        //delete
-        _selectedContact.deleteContact(index);
-    }
-    else if (buttonIndex == 1)
-    {
-        //add to black list
-        [self showHudInView:self.view hint:NSLocalizedString(@"group.ban.adding", @"Adding to black list..")];
-        NSArray *occupants = [NSArray arrayWithObject:[self.dataSource objectAtIndex:_selectedContact.index]];
-        __weak ChatGroupDetailViewController *weakSelf = self;
-        dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^(){
-            EMError *error = nil;
-            EMGroup *group = [[EMClient sharedClient].groupManager blockOccupants:occupants
-                                                                       fromGroup:weakSelf.chatGroup.groupId
-                                                                           error:&error];
-            dispatch_async(dispatch_get_main_queue(), ^{
-                [weakSelf hideHud];
-                if (!error) {
-                    weakSelf.chatGroup = group;
-                    [weakSelf.dataSource removeObjectAtIndex:index];
-                    [weakSelf refreshScrollView];
-                }
-                else{
-                    [weakSelf showHint:error.errorDescription];
-                }
-            });
-        });
-    }
-    _selectedContact = nil;
-}
-
-- (void)actionSheetCancel:(UIActionSheet *)actionSheet
-{
-    _selectedContact = nil;
-}
 @end

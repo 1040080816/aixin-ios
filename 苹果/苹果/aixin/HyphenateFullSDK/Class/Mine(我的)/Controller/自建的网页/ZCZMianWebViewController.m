@@ -13,8 +13,7 @@
 
 #define AFNET_CachePolicy NSURLRequestReloadIgnoringLocalCacheData
 
-@interface ZCZMianWebViewController ()<UIWebViewDelegate,UIGestureRecognizerDelegate>{
-    JSContext * _webviewContext;
+@interface ZCZMianWebViewController ()<WKNavigationDelegate, WKScriptMessageHandler, UIGestureRecognizerDelegate>{
 }
 
 @property (nonatomic,assign) BOOL isAllowSave;
@@ -29,16 +28,25 @@
     [super viewDidLoad];
     
     _promptUrlString = @"";
-    self.webView.delegate = self;
-    self.webView.backgroundColor = [UIColor colorWithRed:255/255.0 green:77/255.0 blue:87/255.0 alpha:1.0];
+    WKWebView *webView = [[WKWebView alloc] initWithFrame:self.view.bounds];
+    webView.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    webView.navigationDelegate = self;
+    webView.opaque = NO;
+    [self.view addSubview:webView];
+    self.webView = webView;
+    self.view.backgroundColor = [UIColor colorWithRed:255/255.0 green:77/255.0 blue:87/255.0 alpha:1.0];
     self.webView.scrollView.backgroundColor = [UIColor colorWithRed:255/255.0 green:77/255.0 blue:87/255.0 alpha:1.0];
+    if (@available(iOS 14.0, *)) {
+        self.webView.backgroundColor = [UIColor colorWithRed:255/255.0 green:77/255.0 blue:87/255.0 alpha:1.0];
+    }
     if (@available(iOS 11.0, *)) {
         self.webView.scrollView.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
     }
     self.webView.scrollView.contentInset = UIEdgeInsetsZero;
     self.webView.scrollView.scrollIndicatorInsets = UIEdgeInsetsZero;
-    self.webView.delegate = self;
-    
+    WKUserContentController *ucc = self.webView.configuration.userContentController;
+    NSString *shim = @"window.app = window.app || {}; window.app.saveImageView = function(){ window.webkit.messageHandlers.app.postMessage(saveImageView); };";
+    [ucc addUserScript:[[WKUserScript alloc] initWithSource:shim injectionTime:WKUserScriptInjectionTimeAtDocumentStart forMainFrameOnly:NO]];
     [self getwebUrl];
     
     //    UILongPressGestureRecognizer *longPressGestureRecognizer = [[UILongPressGestureRecognizer alloc]
@@ -63,6 +71,15 @@
     }
     
     _isAllowSave = YES;
+}
+
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    [self.webView.configuration.userContentController addScriptMessageHandler:self name:@"app"];
+}
+- (void)viewWillDisappear:(BOOL)animated {
+    [super viewWillDisappear:animated];
+    [self.webView.configuration.userContentController removeScriptMessageHandlerForName:@"app"];
 }
 
 -   (void)getwebUrl
@@ -102,145 +119,59 @@
     return YES;
 }
 
--(BOOL)webView:(UIWebView *)webView shouldStartLoadWithRequest:(NSURLRequest *)request navigationType:(UIWebViewNavigationType)navigationType{
-    
-    NSString *urlString = [[request URL]  absoluteString];
-    NSLog(@"====urlString:%@",urlString);
-    if ([[request URL].absoluteString hasPrefix:@"alipay://alipayclient/"]) {
-        if ([[UIApplication sharedApplication] canOpenURL:[request URL]]) {
-            [[UIApplication sharedApplication] openURL:[request URL] options:@{UIApplicationOpenURLOptionUniversalLinksOnly: @NO} completionHandler:^(BOOL success) {
-                
-//                NSString *orderInfo = [[AlipaySDK defaultService] fetchOrderInfoFromH5PayUrl:[request URL].absoluteString];
-//                NSLog(@"orderInfo----%@",orderInfo);
-//
-//                if (orderInfo.length > 0) {
-//                    // 调用支付接口进行支付
-//                    [[AlipaySDK defaultService]payUrlOrder:orderInfo fromScheme:@"com.haoniu.CW.YuanXiao" callback:^(NSDictionary* result) {
-//                        // 处理返回结果
-//                        NSString* resultCode = result[@"resultCode"];
-//                        //建议操作: 根据resultCode做处理
-//
-//                        NSLog(@"%@",resultCode);
-//
-//                        // returnUrl 代表 第三方App需要跳转的成功页URL
-//                        NSString* returnUrl = result[@"returnUrl"];
-//
-//                        NSLog(@"第三方url----%@",returnUrl);
-//                        //建议操作: 打开returnUrl
-//                    }];
-//                }
-                
+- (void)webView:(WKWebView *)webView decidePolicyForNavigationAction:(WKNavigationAction *)navigationAction decisionHandler:(void (^)(WKNavigationActionPolicy))decisionHandler {
+    NSURLRequest *request = navigationAction.request;
+    NSString *urlString = request.URL.absoluteString;
+    NSLog(@"====urlString:%@", urlString);
+    if ([urlString hasPrefix:@"alipay://alipayclient/"]) {
+        if ([[UIApplication sharedApplication] canOpenURL:request.URL]) {
+            [[UIApplication sharedApplication] openURL:request.URL options:@{UIApplicationOpenURLOptionUniversalLinksOnly: @NO} completionHandler:^(BOOL success) {
             }];
         }
-        return NO;
+        decisionHandler(WKNavigationActionPolicyCancel);
+        return;
     }
-    
-//    NSString * orderInfo = [[AlipaySDK defaultService] fetchOrderInfoFromH5PayUrl:[request.URL absoluteString]];
-//    NSLog(@"orderInfo:%@",orderInfo);
-//    if (orderInfo.length > 0) {
-//
-//        [[AlipaySDK defaultService] payUrlOrder:orderInfo fromScheme:@"com.tiaosui.tiaoSuiAPP" callback:^(NSDictionary *resultDic) {
-//            NSLog(@"resultDic = %@",resultDic);
-//            [[NSNotificationCenter defaultCenter] removeObserver:@"Alipay_Pay"];
-//            //创建一个消息对象
-//            NSNotification * notice = [NSNotification notificationWithName:@"Alipay_Pay" object:nil userInfo:resultDic];
-//            //发送消息
-//            [[NSNotificationCenter defaultCenter]postNotification:notice];
-//        }];
-//        return NO;
-//    }
-    
-//    _promptUrlString = [NSString stringWithFormat:@"%@！！！%@",_promptUrlString,urlString];
-//
-//    UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"提示"
-//                                                    message:_promptUrlString
-//                                                   delegate:nil cancelButtonTitle:@"确认" otherButtonTitles:nil];
-//    [alert show];
-    
-    NSMutableURLRequest *mutableRequest = [request mutableCopy];
-    
-    NSDictionary *requestHeaders = request.allHTTPHeaderFields;
-    
-    //alipays://platformapi/startapp?saId=10000007&clientVersion=3.7.0.0718&qrcode=https%3A%2F%2Fqr.alipay.com%2FFKX034527BJMFH2L7L0502%3F_s%3Dweb-other
-//    https://qr.alipay.com/FKX04806QHHDXSEZ2UJM8A
-//    alipays://platformapi/startapp?saId=10000007&clientVersion=3.7.0.0718&qrcode=https%3A%2F%2Fqr.alipay.com%2FFKX04806QHHDXSEZ2UJM8A%3F_s%3Dweb-other
-    if ( [urlString containsString:@"alipays://platformapi/startapp"]) {
-        //-----------方法1------------
-        NSRange range = [urlString rangeOfString:@"alipays://platformapi/startapp"]; //截取的字符串起始位置
-        NSString * resultStr = [urlString substringFromIndex:range.location]; //截取字符串
-        
+    if ([urlString containsString:@"alipays://platformapi/startapp"]) {
+        NSRange range = [urlString rangeOfString:@"alipays://platformapi/startapp"];
+        NSString *resultStr = [urlString substringFromIndex:range.location];
         NSURL *alipayURL = [NSURL URLWithString:resultStr];
-        
         [[UIApplication sharedApplication] openURL:alipayURL options:@{UIApplicationOpenURLOptionUniversalLinksOnly: @NO} completionHandler:^(BOOL success) {
-            
         }];
-        return YES;
+        decisionHandler(WKNavigationActionPolicyCancel);
+        return;
     }
-    
-    if ( [urlString containsString:@"https://ds.alipay.com/"]) {
-        //-----------方法1------------
-        NSRange range = [urlString rangeOfString:@"https://ds.alipay.com/"]; //截取的字符串起始位置
-        NSString * resultStr = [urlString substringFromIndex:range.location]; //截取字符串
-        
+    if ([urlString containsString:@"https://ds.alipay.com/"]) {
+        NSRange range = [urlString rangeOfString:@"https://ds.alipay.com/"];
+        NSString *resultStr = [urlString substringFromIndex:range.location];
         NSURL *alipayURL = [NSURL URLWithString:resultStr];
-        
         [[UIApplication sharedApplication] openURL:alipayURL options:@{UIApplicationOpenURLOptionUniversalLinksOnly: @NO} completionHandler:^(BOOL success) {
-            
         }];
-        return YES;
+        decisionHandler(WKNavigationActionPolicyCancel);
+        return;
     }
-    
-    
-    if ( [urlString containsString:@"wxp://"]) {
-        //-----------方法1------------
-        NSRange range = [urlString rangeOfString:@"wxp://"]; //截取的字符串起始位置
-        NSString * resultStr = [urlString substringFromIndex:range.location]; //截取字符串
-        
+    if ([urlString containsString:@"wxp://"]) {
+        NSRange range = [urlString rangeOfString:@"wxp://"];
+        NSString *resultStr = [urlString substringFromIndex:range.location];
         NSURL *alipayURL = [NSURL URLWithString:resultStr];
-        
         [[UIApplication sharedApplication] openURL:alipayURL options:@{UIApplicationOpenURLOptionUniversalLinksOnly: @NO} completionHandler:^(BOOL success) {
-            
         }];
-        
-        //-----------方法2------------
-        
-        //        [[UIApplication sharedApplication] openURL:[NSURL URLWithString:urlString] options:@{UIApplicationOpenURLOptionUniversalLinksOnly: @NO} completionHandler:^(BOOL success) {
-        //        }];
-        
-        
-        return YES;
+        decisionHandler(WKNavigationActionPolicyCancel);
+        return;
     }
-    
     if ([urlString containsString:@"about:blank"]) {
-////        if ([self.webView canGoBack]) {
-////            [self.webView goBack];
-////        }else{
-//            [self.navigationController popViewControllerAnimated:YES];
-////        }
-        return NO;
+        decisionHandler(WKNavigationActionPolicyCancel);
+        return;
     }
-    
-    // 判断请求头是否已包含，如果不判断该字段会导致webview加载时死循环
-    
+    NSDictionary *requestHeaders = request.allHTTPHeaderFields;
     if (requestHeaders[@"token"] && requestHeaders[@"clienttype"]) {
-        
-        return YES;
-        
-    } else {
-        
-        [mutableRequest setValue:[MyTool getToken] forHTTPHeaderField:@"token"];
-        
-        [mutableRequest setValue:@"ios" forHTTPHeaderField:@"clienttype"];
-        
-        request = [mutableRequest copy];
-        
-        [webView loadRequest:request];
-        
-        return NO;
-        
+        decisionHandler(WKNavigationActionPolicyAllow);
+        return;
     }
-    
-    return YES;
+    NSMutableURLRequest *mutableRequest = [request mutableCopy];
+    [mutableRequest setValue:[MyTool getToken] forHTTPHeaderField:@"token"];
+    [mutableRequest setValue:@"ios" forHTTPHeaderField:@"clienttype"];
+    [webView loadRequest:mutableRequest];
+    decisionHandler(WKNavigationActionPolicyCancel);
 }
 
 -(void)applicationWebLoad:(NSString *)urlString
@@ -262,23 +193,21 @@
     
 }
 
-- (void)webView:(UIWebView *)webView didFailLoadWithError:(NSError *)error{
-    
+- (void)webView:(WKWebView *)webView didFailNavigation:(WKNavigation *)navigation withError:(NSError *)error{
+    NSLog(@"%@",error);
+}
+- (void)webView:(WKWebView *)webView didFailProvisionalNavigation:(WKNavigation *)navigation withError:(NSError *)error{
     NSLog(@"%@",error);
 }
 
 
 
--(void)webViewDidFinishLoad:(UIWebView *)webView{
-    
-    //禁止复制粘贴
-    // Disable user selection
-    //[webView stringByEvaluatingJavaScriptFromString:@"document.documentElement.style.webkitUserSelect='none';"];
-    // Disable callout
-    //[webView stringByEvaluatingJavaScriptFromString:@"document.documentElement.style.webkitTouchCallout='none';"];
-    
-    _webviewContext = [webView valueForKeyPath:@"documentView.webView.mainFrame.javaScriptContext"];
-    _webviewContext[@"app"] = self;
+- (void)webView:(WKWebView *)webView didFinishNavigation:(WKNavigation *)navigation{
+}
+- (void)userContentController:(WKUserContentController *)userContentController didReceiveScriptMessage:(WKScriptMessage *)message {
+    if ([message.body isEqualToString:@"saveImageView"]) {
+        [self saveImageView];
+    }
 }
 
 -(void)waitAllowSave{
@@ -307,41 +236,13 @@
 }
 
 -(void)saveImageView{
-    
-    
-    CGSize imageSize = [[UIScreen mainScreen] bounds].size;
-    
-    if (NULL != &UIGraphicsBeginImageContextWithOptions) {
-        UIGraphicsBeginImageContextWithOptions(imageSize,NO, 0);
-    } else {
-        UIGraphicsBeginImageContext(imageSize);
-    }
-    
-    
-    
-    CGContextRef context =UIGraphicsGetCurrentContext();
-    
-    for (UIWindow *window in [[UIApplication sharedApplication] windows]) {
-        
-        if (![window respondsToSelector:@selector(screen)] || [window screen] == [UIScreen mainScreen]) {
-            
-            CGContextSaveGState(context);
-            
-            CGContextTranslateCTM(context, [window center].x, [window center].y);
-            
-            CGContextConcatCTM(context, [window transform]);
-            
-            CGContextTranslateCTM(context, -[window bounds].size.width*[[window layer] anchorPoint].x, -[window bounds].size.height*[[window layer] anchorPoint].y);
-            [[window layer]renderInContext:context];
-            CGContextRestoreGState(context);
+    [self.webView takeSnapshotWithConfiguration:nil completionHandler:^(UIImage * _Nullable snapshotImage, NSError * _Nullable error) {
+        if (error || !snapshotImage) {
+            [MBProgressHUD showError:@"保存失败"];
+            return;
         }
-    }
-    
-    UIImage *image = UIGraphicsGetImageFromCurrentImageContext();
-    
-    UIGraphicsEndImageContext();
-    
-    UIImageWriteToSavedPhotosAlbum(image,self, @selector(imageSavedToPhotosAlbum:didFinishSavingWithError:contextInfo:),nil);
+        UIImageWriteToSavedPhotosAlbum(snapshotImage, self, @selector(imageSavedToPhotosAlbum:didFinishSavingWithError:contextInfo:), nil);
+    }];
 }
 
 - (void)imageSavedToPhotosAlbum:(UIImage *)image didFinishSavingWithError:(NSError *)error contextInfo:(void *)contextInfo

@@ -40,7 +40,6 @@
 #import "ZCZAuditAgencyController.h"
 #import "ZCZMyWalletController.h"
 
-#import "UIAlertView+Block.h"
 
 #import <UShareUI/UShareUI.h>
 

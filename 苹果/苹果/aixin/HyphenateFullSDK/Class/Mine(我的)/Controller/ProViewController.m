@@ -8,8 +8,9 @@
 
 #import "ProViewController.h"
 #import "NavView.h"
-@interface ProViewController ()
-@property (nonatomic,strong)UIWebView *webView;
+#import <WebKit/WebKit.h>
+@interface ProViewController ()<WKNavigationDelegate>
+@property (nonatomic,strong)WKWebView *webView;
 @end
 
 @implementation ProViewController
@@ -29,7 +30,7 @@
     
 }
 - (void)simpleUIWebViewTest {
-    UIWebView *webView = [[UIWebView alloc] initWithFrame:CGRectMake(0, 64, SWidth,SHeight-64)];
+    WKWebView *webView = [[WKWebView alloc] initWithFrame:CGRectMake(0, 64, SWidth,SHeight-64)];
     
     // 2.创建URL
     NSURL *url = [NSURL URLWithString:self.url];
@@ -39,7 +40,7 @@
     [webView loadRequest:request];
     // 5.最后将webView添加到界面
     [self.view addSubview:webView];
-    self.webView.delegate = self;
+    self.webView.navigationDelegate = self;
     self.webView = webView;
     
 }
@@ -48,15 +49,22 @@
     
 }
 //开始加载网页
-- (void)webViewDidStartLoad:(UIWebView *)webView{
+- (void)webView:(WKWebView *)webView didStartProvisionalNavigation:(WKNavigation *)navigation{
     
 }
 //网页加载完成
--(void)webViewDidFinishLoad:(UIWebView *)webView{
+-(void)webView:(WKWebView *)webView didFinishNavigation:(WKNavigation *)navigation{
     [self hideHud];
 }
 //网页加载错误
-- (void)webView:(UIWebView *)webView didFailLoadWithError:(NSError *)error{
+- (void)webView:(WKWebView *)webView didFailNavigation:(WKNavigation *)navigation withError:(NSError *)error{
+    if (error.code == NSURLErrorCancelled) return;
+    [self hideHud];
+    [MBProgressHUD showError:@"网络异常，请稍后重试"];
+    [self.navigationController popViewControllerAnimated:YES];
+}
+- (void)webView:(WKWebView *)webView didFailProvisionalNavigation:(WKNavigation *)navigation withError:(NSError *)error{
+    if (error.code == NSURLErrorCancelled) return;
     [self hideHud];
     [MBProgressHUD showError:@"网络异常，请稍后重试"];
     [self.navigationController popViewControllerAnimated:YES];

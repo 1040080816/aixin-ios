@@ -12,7 +12,7 @@
 
 #import "PublicGroupDetailViewController.h"
 
-@interface PublicGroupDetailViewController ()<UIAlertViewDelegate>
+@interface PublicGroupDetailViewController ()
 
 @property (strong, nonatomic) NSString *groupId;
 @property (strong, nonatomic) EMGroup *group;
@@ -169,20 +169,6 @@
     }
 }
 
-#pragma mark - alertView delegate
-
-- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex{
-    if ([alertView cancelButtonIndex] != buttonIndex) {
-        UITextField *messageTextField = [alertView textFieldAtIndex:0];
-        
-        NSString *messageStr = @"";
-        if (messageTextField.text.length > 0) {
-            messageStr = messageTextField.text;
-        }
-        [self applyJoinGroup:_groupId withGroupname:_group.subject message:messageStr];
-    }
-}
-
 #pragma mark - action
 
 - (BOOL)isJoined:(EMGroup *)group
@@ -235,9 +221,18 @@
 
 - (void)showMessageAlertView
 {
-    UIAlertView *alert = [[UIAlertView alloc] initWithTitle:nil message:NSLocalizedString(@"saySomething", @"say somthing") delegate:self cancelButtonTitle:NSLocalizedString(@"cancel", @"Cancel") otherButtonTitles:NSLocalizedString(@"ok", @"OK"), nil];
-    [alert setAlertViewStyle:UIAlertViewStylePlainTextInput];
-    [alert show];
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:nil message:NSLocalizedString(@"saySomething", @"say somthing") preferredStyle:UIAlertControllerStyleAlert];
+    [alert addTextFieldWithConfigurationHandler:nil];
+    [alert addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"cancel", @"Cancel") style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"ok", @"OK") style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+        UITextField *messageTextField = alert.textFields.firstObject;
+        NSString *messageStr = @"";
+        if (messageTextField.text.length > 0) {
+            messageStr = messageTextField.text;
+        }
+        [self applyJoinGroup:_groupId withGroupname:_group.subject message:messageStr];
+    }]];
+    [self presentViewController:alert animated:YES completion:nil];
 }
 
 - (void)joinAction

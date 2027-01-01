@@ -17,7 +17,7 @@
 #import "BaseTableViewCell.h"
 #import "DuiCell.h"
 #import "MyAPI.h"
-@interface AddFViewController ()<UIActionSheetDelegate, EaseUserCellDelegate>
+@interface AddFViewController ()<EaseUserCellDelegate>
 {
     NSIndexPath *_currentLongPressIndex;
 }

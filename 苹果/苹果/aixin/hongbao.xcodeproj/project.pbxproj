@@ -1065,7 +1065,6 @@
 		8444849A1FCFC20D00BA1763 /* img_phb@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 844484971FCFC20A00BA1763 /* img_phb@2x.png */; };
 		8444849B1FCFC20D00BA1763 /* img_head_show2@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 844484981FCFC20C00BA1763 /* img_head_show2@2x.png */; };
 		844506841FF1E46B00326B6E /* img_PromotionAgency@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 844506831FF1E46B00326B6E /* img_PromotionAgency@2x.png */; };
-		844506A11FF1F73300326B6E /* UIAlertView+Block.m in Sources */ = {isa = PBXBuildFile; fileRef = 844506A01FF1F73300326B6E /* UIAlertView+Block.m */; };
 		844506A41FF232CD00326B6E /* ZCZShareModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 844506A21FF232CA00326B6E /* ZCZShareModel.m */; };
 		844506C81FF239D600326B6E /* libWeChatSDK.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 844506C31FF239D600326B6E /* libWeChatSDK.a */; };
 		844506C91FF239D600326B6E /* README.txt in Resources */ = {isa = PBXBuildFile; fileRef = 844506C41FF239D600326B6E /* README.txt */; };
@@ -2783,8 +2782,6 @@
 		844484971FCFC20A00BA1763 /* img_phb@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "img_phb@2x.png"; sourceTree = "<group>"; };
 		844484981FCFC20C00BA1763 /* img_head_show2@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "img_head_show2@2x.png"; sourceTree = "<group>"; };
 		844506831FF1E46B00326B6E /* img_PromotionAgency@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "img_PromotionAgency@2x.png"; sourceTree = "<group>"; };
-		8445069F1FF1F73100326B6E /* UIAlertView+Block.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIAlertView+Block.h"; sourceTree = "<group>"; };
-		844506A01FF1F73300326B6E /* UIAlertView+Block.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIAlertView+Block.m"; sourceTree = "<group>"; };
 		844506A21FF232CA00326B6E /* ZCZShareModel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ZCZShareModel.m; sourceTree = "<group>"; };
 		844506A31FF232CC00326B6E /* ZCZShareModel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ZCZShareModel.h; sourceTree = "<group>"; };
 		844506C31FF239D600326B6E /* libWeChatSDK.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libWeChatSDK.a; sourceTree = "<group>"; };
@@ -5558,8 +5555,6 @@
 				84D4F63C2002FA9D003CD16A /* NSString+Size.m */,
 				84D4F6392002FA9D003CD16A /* UINavigationBar+ZCZCustomHeight.h */,
 				84D4F63B2002FA9D003CD16A /* UINavigationBar+ZCZCustomHeight.m */,
-				8445069F1FF1F73100326B6E /* UIAlertView+Block.h */,
-				844506A01FF1F73300326B6E /* UIAlertView+Block.m */,
 				843FDB0F1FDA7D6B005665FA /* NSString+RegexCategory.h */,
 				843FDB101FDA7D6E005665FA /* NSString+RegexCategory.m */,
 				2DB97DB41E37320A0081BA7E /* UIImageView+HeadImage.h */,
@@ -7511,7 +7506,6 @@
 				187DC96D21240F7000501E26 /* UINavigationController+FDFullscreenPopGesture.m in Sources */,
 				2DB976181E35B77F0081BA7E /* UIImageView+EMWebCache.m in Sources */,
 				8495A1381FD8F52000F6FCAE /* ZCZCreditExchangeModel.m in Sources */,
-				844506A11FF1F73300326B6E /* UIAlertView+Block.m in Sources */,
 				2D16AD461E901528002F8D8E /* LBXScanViewStyle.m in Sources */,
 				2DB976531E35B77F0081BA7E /* EaseRecordView.m in Sources */,
 				2D3189701EAD839700E521F2 /* OverdueTableViewCell.m in Sources */,

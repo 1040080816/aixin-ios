@@ -64,6 +64,13 @@
     
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:[NSString stringWithFormat:@"%@/common/getCaptcha?random=%d",mainUrl_Base,self.num]]];
     NSURLRequest *newRequest = [request copy];
+    if (!self.txView) {
+        WKWebView *webView = [[WKWebView alloc] initWithFrame:CGRectMake(160, 7, 108, 40)];
+        webView.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin | UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleRightMargin | UIViewAutoresizingFlexibleTopMargin | UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleBottomMargin;
+        UIView *container = [self.view viewWithTag:1001];
+        [container addSubview:webView];
+        self.txView = webView;
+    }
     [self.txView loadRequest:newRequest];
 }
 

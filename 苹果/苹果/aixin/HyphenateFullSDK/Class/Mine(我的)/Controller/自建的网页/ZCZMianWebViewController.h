@@ -7,12 +7,13 @@
 //
 
 #import "BaseViewController.h"
+#import <WebKit/WebKit.h>
 
 
 @interface ZCZMianWebViewController : BaseViewController
 
 //@property (nonatomic,strong) NSString *urlStr;
 
-@property (weak, nonatomic) IBOutlet UIWebView *webView;
+@property (strong, nonatomic) WKWebView *webView;
 
 @end

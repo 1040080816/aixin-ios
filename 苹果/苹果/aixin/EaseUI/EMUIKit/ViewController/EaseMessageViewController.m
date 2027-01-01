@@ -756,8 +756,9 @@
     }
     else
     {
-        UIAlertView* alretView=[[UIAlertView alloc] initWithTitle:@"提示" message:[NSString stringWithFormat:@"余额： %.2f元",[self.userModel.funMoney floatValue]] delegate:nil cancelButtonTitle:@"确定" otherButtonTitles:nil];
-        [alretView show];
+        UIAlertController *alretView = [UIAlertController alertControllerWithTitle:@"提示" message:[NSString stringWithFormat:@"余额： %.2f元",[self.userModel.funMoney floatValue]] preferredStyle:UIAlertControllerStyleAlert];
+        [alretView addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:nil]];
+        [self presentViewController:alretView animated:YES completion:nil];
     }
 }
 

@@ -25,7 +25,6 @@ static EaseMessageReadManager *detailInstance = nil;
 @property (strong, nonatomic) NSMutableArray *photos;
 @property (strong, nonatomic) UINavigationController *photoNavigationController;
 
-@property (strong, nonatomic) UIAlertView *textAlertView;
 
 @end
 

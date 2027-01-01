@@ -7,6 +7,7 @@
 //
 
 #import "BaseViewController.h"
+#import <WebKit/WebKit.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -15,7 +16,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (weak, nonatomic) IBOutlet UITextField *phoneTF;
 @property (weak, nonatomic) IBOutlet UITextField *txTF;
 @property (weak, nonatomic) IBOutlet UITextField *codeTF;
-@property (weak, nonatomic) IBOutlet UIWebView *txView;
+@property (strong, nonatomic) WKWebView *txView;
 @property (weak, nonatomic) IBOutlet UIButton *sendCodeBtn;
 
 @property (nonatomic, copy) NSString* phone;

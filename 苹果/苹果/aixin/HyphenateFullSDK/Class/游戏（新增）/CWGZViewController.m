@@ -7,6 +7,7 @@
 //
 
 #import "CWGZViewController.h"
+#import <WebKit/WebKit.h>
 
 @interface CWGZViewController ()
 {
@@ -31,7 +32,7 @@
 -   (void)createView
 {
     
-    UIWebView * vb = [[UIWebView alloc]init];
+    WKWebView * vb = [[WKWebView alloc]init];
     vb.translatesAutoresizingMaskIntoConstraints = NO;
     vb.backgroundColor = [UIColor whiteColor];
     [self.view addSubview:vb];
