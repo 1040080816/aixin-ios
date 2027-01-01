@@ -712,6 +712,19 @@
 }
 
 #pragma mark - 刷新ScrollView
+- (BOOL)canEditRoomInfo
+{
+    NSString *ownerId = self.homeListModel.roomBossId;
+    if (ownerId.length == 0 && self.homeListModel.roomBossDTOList.count > 0) {
+        NSDictionary *boss = self.homeListModel.roomBossDTOList.firstObject;
+        ownerId = [NSString stringWithFormat:@"%@", boss[@"id"] ?: @""];
+    }
+    BOOL isOwner = [self.userModel.userid isEqualToString:ownerId];
+    BOOL isCreator = [self.userModel.userid isEqualToString:self.homeListModel.userId];
+    BOOL isCustomerService = [self.userModel.proxy isEqualToString:@"11"];
+    return isOwner || isCreator || isCustomerService;
+}
+
 - (BOOL)canDissolveRoom
 {
     NSString *ownerId = self.homeListModel.roomBossId;
