@@ -198,32 +198,6 @@
         label1.font = [MyTool FONT:13];
         [_scrollview addSubview:label1];
         
-        UIButton *transferAccounts = [UIButton buttonWithType:UIButtonTypeCustom];
-        [transferAccounts setFrame:CGRectMake(insets * 3 + CHAT_BUTTON_SIZE * 2, 10, CHAT_BUTTON_SIZE , CHAT_BUTTON_SIZE)];
-        [transferAccounts setImage:[UIImage imageNamed:@"zhuan"] forState:UIControlStateNormal];
-        [transferAccounts addTarget:self action:@selector(tranforMoney) forControlEvents:UIControlEventTouchUpInside];
-        transferAccounts.tag = MOREVIEW_BUTTON_TAG ;
-        [_scrollview addSubview:transferAccounts];
-        UILabel *label2 = [[UILabel alloc]initWithFrame:CGRectMake(insets * 2.5 + CHAT_BUTTON_SIZE * 2, 10+CHAT_BUTTON_SIZE, CHAT_BUTTON_SIZE+insets, 30)];
-        label2.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
-        label2.text = @"转账";
-        label2.textAlignment = NSTextAlignmentCenter;
-        label2.font = [MyTool FONT:13];
-        [_scrollview addSubview:label2];
-
-        UIButton *hongbaoButton = [UIButton buttonWithType:UIButtonTypeCustom];
-        [hongbaoButton setFrame:CGRectMake(insets * 4 + CHAT_BUTTON_SIZE * 3, 10, CHAT_BUTTON_SIZE , CHAT_BUTTON_SIZE)];
-        [hongbaoButton setImage:[UIImage imageNamed:@"img_TransferMoney"] forState:UIControlStateNormal];
-        [hongbaoButton addTarget:self action:@selector(tranforMoneyHistory) forControlEvents:UIControlEventTouchUpInside];
-        hongbaoButton.tag = MOREVIEW_BUTTON_TAG + 1;
-        [_scrollview addSubview:hongbaoButton];
-        UILabel *label4 = [[UILabel alloc]initWithFrame:CGRectMake(insets * 3.5 + CHAT_BUTTON_SIZE * 3, 10+CHAT_BUTTON_SIZE, CHAT_BUTTON_SIZE + insets, 30)];
-        label4.textColor = [UIColor colorWithRed:91/255.0 green:96/255.0 blue:100/255.0 alpha:1.0];
-        label4.text = @"转账记录";
-        label4.textAlignment = NSTextAlignmentCenter;
-        label4.font = [MyTool FONT:13];
-        [_scrollview addSubview:label4];
-        
         frame.size.height = CHAT_BUTTON_SIZE + 50;
     }
     

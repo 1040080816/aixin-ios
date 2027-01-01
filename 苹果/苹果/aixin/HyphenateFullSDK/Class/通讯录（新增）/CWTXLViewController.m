@@ -31,7 +31,6 @@
 @property (nonatomic,strong) UITableView* tabView;
 @property (nonatomic,strong) NSMutableArray* dataArr;
 @property (nonatomic,assign) NSInteger currentPage;
-@property (nonatomic,strong) UITextField* searchBar;
 @property (nonatomic,assign) NSTimeInterval lastFriendLoadTime;
 
 @end
@@ -68,11 +67,6 @@
     if (self.lastFriendLoadTime == 0 || now - self.lastFriendLoadTime >= 5) {
         [self getFriendData];
     }
-}
-
-- (void)scrollViewDidScroll:(UIScrollView *)scrollView
-{
-    [_searchBar resignFirstResponder];
 }
 
 -   (void)getFriendData{
@@ -268,48 +262,12 @@
     
 }
 
--(UISearchBar *)searchBar{
-    if (!_searchBar) {
-        _searchBar = [[UITextField alloc]initWithFrame:CGRectMake(15, 10, SCREEN_WIDTH-30, 40)];
-        _searchBar.backgroundColor = [UIColor whiteColor];
-        _searchBar.font = [MyTool FONT:15];
-        _searchBar.layer.cornerRadius=3.0f;
-        _searchBar.layer.masksToBounds=YES;
-        _searchBar.textColor = DH_Color_UIColorFromRGB(0x333333);
-        _searchBar.textAlignment = NSTextAlignmentLeft;
-        _searchBar.placeholder = @"搜索";
-        _searchBar.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"搜索" attributes:@{NSForegroundColorAttributeName: DH_Color_UIColorFromRGB(0x999999)}];
-        _searchBar.returnKeyType = UIReturnKeySearch;
-        
-        _searchBar.leftViewMode = UITextFieldViewModeAlways;
-        UIImageView *loginImgV = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"sous"]];
-        UIView *lv = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 40, 40)];
-        loginImgV.center = lv.center;
-        [lv addSubview:loginImgV];
-        _searchBar.leftView = lv;
-        _searchBar.delegate = self;
-    }
-    return _searchBar;
-}
-
--(BOOL)textFieldShouldReturn:(UITextField *)textField{
-    NSLog(@"===textFieldShouldReturn");
-//    if (textField.text.length == 0) {
-//        [SVProgressHUD showInfoWithStatus:@"请输入手机号"];
-//        return NO;
-//    }
-    [textField resignFirstResponder];
-//    [self getFriendData];
-    return YES;
-}
-
 -   (void)createView
 {
     self.view.backgroundColor = DH_Color_UIColorFromRGB(0xf7f7f7);
-    [self.view addSubview:self.searchBar];
     
     self.currentPage = 1;
-    _tabView=[[UITableView alloc] initWithFrame:CGRectMake(0, 60, SCREEN_WIDTH, SCREEN_HEIGHT-SCREEN_NavigationBarHeight-SCREEN_TabBarHeight-60)];
+    _tabView=[[UITableView alloc] initWithFrame:CGRectMake(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT-SCREEN_NavigationBarHeight-SCREEN_TabBarHeight)];
     _tabView.backgroundColor=DH_Color_UIColorFromRGB(0xf7f7f7);
     _tabView.delegate=self;
     _tabView.dataSource=self;
