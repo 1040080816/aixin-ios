@@ -16,6 +16,7 @@
                 <outlet property="iconImage" destination="eY4-Zj-76b" id="mzW-LP-Eiq"/>
                 <outlet property="nicknameLabel" destination="dD0-3N-ehy" id="Hjk-Hr-4LK"/>
                 <outlet property="usernameLabel" destination="vrR-A6-RVG" id="baG-fo-my4"/>
+                <outlet property="phone" destination="WWe-R0-F11" id="pH0-ut-1qZ"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
@@ -59,30 +60,30 @@
                             </userDefinedRuntimeAttributes>
                         </imageView>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="123123" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vrR-A6-RVG">
-                            <rect key="frame" x="75" y="19" width="47" height="11"/>
+                            <rect key="frame" x="75" y="19" width="200" height="26"/>
                             <constraints>
-                                <constraint firstAttribute="height" constant="11" id="6BG-Uv-5ZH"/>
+                                <constraint firstAttribute="height" constant="26" id="6BG-Uv-5ZH"/>
                             </constraints>
-                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
                             <color key="textColor" red="0.20000000300000001" green="0.20000000300000001" blue="0.20000000300000001" alpha="1" colorSpace="calibratedRGB"/>
                             <nil key="highlightedColor"/>
                         </label>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="账号：123" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dD0-3N-ehy">
-                            <rect key="frame" x="75" y="42" width="48" height="10"/>
+                            <rect key="frame" x="75" y="57" width="200" height="26"/>
                             <constraints>
-                                <constraint firstAttribute="height" constant="10" id="iJF-oa-mGf"/>
+                                <constraint firstAttribute="height" constant="26" id="iJF-oa-mGf"/>
                             </constraints>
-                            <fontDescription key="fontDescription" type="system" pointSize="10"/>
-                            <color key="textColor" red="0.59999999999999998" green="0.59999999999999998" blue="0.59999999999999998" alpha="1" colorSpace="calibratedRGB"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                            <color key="textColor" red="0.20000000000000001" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="calibratedRGB"/>
                             <nil key="highlightedColor"/>
                         </label>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="昵称：123" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="WWe-R0-F11">
-                            <rect key="frame" x="75" y="57" width="48" height="10"/>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="爱信号：123" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="WWe-R0-F11">
+                            <rect key="frame" x="75" y="88" width="200" height="26"/>
                             <constraints>
-                                <constraint firstAttribute="height" constant="10" id="kB0-6v-mU7"/>
+                                <constraint firstAttribute="height" constant="26" id="kB0-6v-mU7"/>
                             </constraints>
-                            <fontDescription key="fontDescription" type="system" pointSize="10"/>
-                            <color key="textColor" red="0.59999999999999998" green="0.59999999999999998" blue="0.59999999999999998" alpha="1" colorSpace="calibratedRGB"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                            <color key="textColor" red="0.20000000000000001" green="0.20000000000000001" blue="0.20000000000000001" alpha="1" colorSpace="calibratedRGB"/>
                             <nil key="highlightedColor"/>
                         </label>
                     </subviews>
@@ -90,7 +91,7 @@
                     <constraints>
                         <constraint firstItem="dD0-3N-ehy" firstAttribute="top" secondItem="vrR-A6-RVG" secondAttribute="bottom" constant="12" id="0Fv-Ei-YWp"/>
                         <constraint firstItem="dD0-3N-ehy" firstAttribute="leading" secondItem="eY4-Zj-76b" secondAttribute="trailing" constant="15" id="ASM-mg-NK5"/>
-                        <constraint firstAttribute="height" constant="80" id="LKx-KR-tm1"/>
+                        <constraint firstAttribute="height" constant="120" id="LKx-KR-tm1"/>
                         <constraint firstItem="vrR-A6-RVG" firstAttribute="leading" secondItem="eY4-Zj-76b" secondAttribute="trailing" constant="15" id="O4s-Gh-kfh"/>
                         <constraint firstItem="eY4-Zj-76b" firstAttribute="centerY" secondItem="LhM-zs-QJL" secondAttribute="centerY" id="TRA-tF-Vsi"/>
                         <constraint firstItem="WWe-R0-F11" firstAttribute="top" secondItem="dD0-3N-ehy" secondAttribute="bottom" constant="5" id="atw-iz-swf"/>

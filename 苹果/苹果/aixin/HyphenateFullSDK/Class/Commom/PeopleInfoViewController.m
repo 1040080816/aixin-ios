@@ -51,11 +51,11 @@
 
         if (peopleModel.phone.length==11) {
             NSString *phoneStr = [peopleModel.phone stringByReplacingCharactersInRange:NSMakeRange(3, 4) withString:@"****"];
-            self.usernameLabel.text = [NSString stringWithFormat:@"用户名：%@",phoneStr];
+            self.usernameLabel.text = [NSString stringWithFormat:@"爱信号：%@",phoneStr];
         }
         
         //昵称
-        self.nicknameLabel.text = [NSString stringWithFormat:@"昵    称：%@",peopleModel.nickname];
+        self.nicknameLabel.text = [NSString stringWithFormat:@"爱信号：%@",peopleModel.nickname];
         self.phone.text = [NSString stringWithFormat:@"爱信号：%@", peopleModel.phone ?: @""];
     }
 }
@@ -66,7 +66,13 @@
     self.tousuBtn.layer.masksToBounds = YES;
     //登录名
 
-    self.usernameLabel.text = [NSString stringWithFormat:@"用户名:%@",self.username];
+    self.usernameLabel.text = [NSString stringWithFormat:@"爱信号:%@",self.username];
+    self.usernameLabel.font = [MyTool FONT:17];
+    self.nicknameLabel.font = [MyTool FONT:16];
+    self.phone.font = [MyTool FONT:16];
+    self.usernameLabel.textColor = DH_UIColorFromRGB(0x333333);
+    self.nicknameLabel.textColor = DH_UIColorFromRGB(0x333333);
+    self.phone.textColor = DH_UIColorFromRGB(0x333333);
 }
 - (void)didReceiveMemoryWarning {
     [super didReceiveMemoryWarning];
