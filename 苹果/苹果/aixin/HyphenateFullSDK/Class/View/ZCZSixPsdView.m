@@ -83,8 +83,24 @@
     [contview addSubview:line1];
     
     self.inputStr = [[NSMutableString alloc]init];
+    self.inputView = [[UIView alloc]initWithFrame:CGRectMake((kScreen_Width-243.5)/2.0, CGRectGetMaxY(line1.frame)+12, 243.5, 41)];
+    self.inputView.backgroundColor = [UIColor clearColor];
+    [contview addSubview:self.inputView];
+    for (int i = 0 ;i<6;i++) {
+        UITextField * tf = [[UITextField alloc]initWithFrame:CGRectMake(i*40.5+0.5, 0.5, 40, 40)];
+        tf.backgroundColor = [UIColor whiteColor];
+        tf.secureTextEntry = NO;
+        tf.textAlignment = NSTextAlignmentCenter;
+        tf.font = [MyTool FONT:20];
+        tf.layer.borderWidth = 1.0 / [UIScreen mainScreen].scale;
+        tf.layer.borderColor = DH_UIColorFromRGB(0xcccccc).CGColor;
+        tf.tag = 100 + i;
+        tf.userInteractionEnabled = NO;
+        tf.enabled = NO;
+        [self.inputView addSubview:tf];
+    }
     
-    UIButton * btn = [[UIButton alloc]initWithFrame:CGRectMake(kScreen_Width-85, 52, 70, 45)];
+    UIButton * btn = [[UIButton alloc]initWithFrame:CGRectMake(kScreen_Width-85, CGRectGetMaxY(self.inputView.frame), 70, 45)];
     [btn setTitle:@"忘记密码?" forState:0];
     [btn setTitleColor:DH_UIColorFromRGB(0xD63D1D) forState:0];
     btn.contentHorizontalAlignment = UIControlContentHorizontalAlignmentRight;

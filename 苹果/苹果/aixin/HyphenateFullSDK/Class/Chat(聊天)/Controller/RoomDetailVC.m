@@ -995,7 +995,7 @@
     if (section == 0) {
         return 2;
     }else{
-        return 7;
+        return 6;
     }
     
 }
@@ -1011,7 +1011,7 @@
             return self.scrollView.frame.size.height + 20;
         }
     }else{
-        if (row == 6) {
+        if (row == 5) {
             return 80;
         }else {
             return 50;
@@ -1116,15 +1116,6 @@
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             return cell;
         }else if(indexPath.row == 5){
-            cell.textLabel.text = @"房间福利";
-            cell.textLabel.font = [MyTool FONT:16];
-            UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
-            line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
-            [cell addSubview:line1];
-            cell.detailTextLabel.text = [_homeListModel.isWelfare isEqualToString:@"1"] ? @"开启" : @"关闭";
-            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
-            return cell;
-        }else if(indexPath.row == 6){
             ExitCell *cell = [_tableView dequeueReusableCellWithIdentifier:@"ExitCell" forIndexPath:indexPath];
             if(cell == nil){
                 cell = [[ExitCell alloc]initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"ExitCell"];
@@ -1214,16 +1205,6 @@
             changingController.roomMasterName = self.roomMasterNickName;
             [self.navigationController pushViewController:changingController animated:YES];
         }else if (indexPath.row == 5){
-            NSString *welfare = [self.homeListModel.isWelfare isEqualToString:@"1"] ? @"开启" : @"关闭";
-            NSString *welfareType = self.homeListModel.welfareType.length > 0 ? self.homeListModel.welfareType : @"无";
-            NSString *punish = self.homeListModel.punishType.length > 0 ? self.homeListModel.punishType : @"无";
-            NSString *amount = self.homeListModel.amount.length > 0 ? self.homeListModel.amount : @"0";
-            NSString *odds = self.homeListModel.odds.length > 0 ? self.homeListModel.odds : @"0";
-            NSString *msg = [NSString stringWithFormat:@"福利：%@\n福利类型：%@\n红包金额：%@\n赔率：%@\n惩罚：%@", welfare, welfareType, amount, odds, punish];
-            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"房间设置" message:msg preferredStyle:UIAlertControllerStyleAlert];
-            [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
-            [self presentViewController:alert animated:YES completion:nil];
-        }else if (indexPath.row == 6){
             // exit handled by ExitCell
         }
     }
