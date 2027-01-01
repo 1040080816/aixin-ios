@@ -858,9 +858,6 @@
             cell.textLabel.text = @"房间成员";
             cell.textLabel.font = [MyTool FONT:16];
             cell.accessoryType = UITableViewCellAccessoryNone;
-            UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
-            line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
-            [cell addSubview:line1];
             cell.detailTextLabel.text = [NSString stringWithFormat:@"%lu人",(unsigned long)[self currentOccupantsCount]];
             return cell;
         }else{
