@@ -756,7 +756,7 @@
         return @"财务";
     }
     if ([peopleModel.userType integerValue] == 3 || [peopleModel.proxy isEqualToString:@"11"]) {
-        return @"客服";
+        return @"人工客服";
     }
     return @"";
 }

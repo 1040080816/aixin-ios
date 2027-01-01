@@ -162,10 +162,13 @@
     
    
     [cell.icon2 sd_setImageWithURL:[NSURL URLWithString:main_ImageURLWithDetail(model.avatarUrl)] placeholderImage:[UIImage imageNamed:@"defaoutUser"]];
+    BOOL isCustomerService = ([model.userType integerValue] == 3 || [model.proxy isEqualToString:@"11"]);
     if ([_homeListModel.userId isEqualToString:model.userid]) {
         cell.userInteractionEnabled = NO;
         cell.backgroundColor = RGBJ(198);
         cell.name.text = [NSString stringWithFormat:@"%@(群主)",model.nickname];
+    }else if (isCustomerService) {
+        cell.name.text = [NSString stringWithFormat:@"%@(人工客服)",model.nickname];
     }else{
         cell.name.text = model.nickname;
     }
