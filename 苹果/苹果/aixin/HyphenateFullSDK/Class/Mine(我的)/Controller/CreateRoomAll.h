@@ -12,4 +12,5 @@
 @property (weak, nonatomic) IBOutlet UIView *bgView;
 - (IBAction)btn:(UIButton *)sender;
 @property (nonatomic,copy)NSString *roomCardNumString;
+@property (nonatomic,copy)NSString *customTitle;
 @end

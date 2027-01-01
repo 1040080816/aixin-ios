@@ -19,7 +19,7 @@
     [self configUI];
 }
 -(void)configUI{
-    self.navigationItem.title = @"选择房间类型";
+    self.navigationItem.title = self.customTitle.length > 0 ? self.customTitle : @"选择房间类型";
     self.bgView.layer.cornerRadius = 10;
     self.bgView.layer.masksToBounds = YES;
 }
