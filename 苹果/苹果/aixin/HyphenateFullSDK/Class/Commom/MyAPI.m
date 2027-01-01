@@ -1130,10 +1130,18 @@
 
 +(void)AppGetRoomUserListWithRoomId:(NSString *)roomId WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE{
     NSDictionary *params = @{@"roomId":roomId ?: @"", @"pageNum":@"1", @"pageSize":@"200"};
-    [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/roomUser/list",mainUrl_Base] Param:params Result:SUCCESS FailureBlock:FAILURE];
+    [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/roomUser/list",mainUrl_Base] Param:params Result:^(id _Nullable responseObject, NSError * _Nonnull error) {
+        if (SUCCESS) SUCCESS(nil, error);
+    } FailureBlock:^(NSError * _Nonnull error) {
+        if (FAILURE) FAILURE(nil, error);
+    }];
 }
 +(void)AppSetRoomUserRankWithRoomId:(NSString *)roomId userId:(NSString *)userId rank:(NSString *)rank WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAIL_BLOCK)FAILURE{
     NSDictionary *params = @{@"roomId":roomId ?: @"", @"userId":userId ?: @"", @"userRank":rank ?: @""};
-    [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/roomUser/setRank",mainUrl_Base] Param:params Result:SUCCESS FailureBlock:FAILURE];
+    [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/roomUser/setRank",mainUrl_Base] Param:params Result:^(id _Nullable responseObject, NSError * _Nonnull error) {
+        if (SUCCESS) SUCCESS(nil, error);
+    } FailureBlock:^(NSError * _Nonnull error) {
+        if (FAILURE) FAILURE(nil, error);
+    }];
 }
 @end
