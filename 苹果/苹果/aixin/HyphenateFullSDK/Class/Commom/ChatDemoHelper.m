@@ -471,28 +471,43 @@ static ChatDemoHelper *helper = nil;
                inviter:(NSString *)aInviter
                message:(NSString *)aMessage
 {
-//    UIAlertController *alertView = [UIAlertController alertControllerWithTitle:NSLocalizedString(@"prompt", @"Prompt") message:[NSString stringWithFormat:@"%@ invite you to group: %@ [%@]", aInviter, aGroup.subject, aGroup.groupId] delegate:nil cancelButtonTitle:NSLocalizedString(@"ok", @"OK") otherButtonTitles:nil, nil];
-//    [alertView show];
     NSLog(@"==didJoinedGroup");
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [[ApplyViewController shareController] removeSentApplyForGroupId:aGroup.groupId];
+        if (self.mainVC) {
+            [self.mainVC setupUntreatedApplyCount];
+        }
+    });
 }
 
 - (void)didReceiveDeclinedJoinGroup:(NSString *)aGroupId
                              reason:(NSString *)aReason
 {
-//    if (!aReason || aReason.length == 0) {
-//        aReason = [NSString stringWithFormat:NSLocalizedString(@"group.beRefusedToJoin", @"be refused to join the group\'%@\'"), aGroupId];
-//    }
-//    UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"prompt", @"Prompt") message:aReason delegate:nil cancelButtonTitle:NSLocalizedString(@"ok", @"OK") otherButtonTitles:nil, nil];
-//    [alertView show];
     NSLog(@"==didReceiveDeclinedJoinGroup");
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [[ApplyViewController shareController] removeSentApplyForGroupId:aGroupId];
+        if (self.mainVC) {
+            [self.mainVC setupUntreatedApplyCount];
+        }
+    });
+    NSString *message = aReason.length > 0 ? [NSString stringWithFormat:@"管理员拒绝了您的加群申请：%@", aReason] : @"管理员拒绝了您的加群申请";
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"提示" message:message preferredStyle:UIAlertControllerStyleAlert];
+    [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
+    [self presentAlertController:alert];
 }
 
 - (void)didReceiveAcceptedJoinGroup:(EMGroup *)aGroup
 {
-//    NSString *message = [NSString stringWithFormat:NSLocalizedString(@"group.agreedAndJoined", @"agreed to join the group of \'%@\'"), aGroup.subject];
-//    UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"prompt", @"Prompt") message:message delegate:nil cancelButtonTitle:NSLocalizedString(@"ok", @"OK") otherButtonTitles:nil, nil];
-//    [alertView show];
     NSLog(@"==didReceiveAcceptedJoinGroup");
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [[ApplyViewController shareController] removeSentApplyForGroupId:aGroup.groupId];
+        if (self.mainVC) {
+            [self.mainVC setupUntreatedApplyCount];
+        }
+    });
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"提示" message:@"管理员已通过您的加群申请" preferredStyle:UIAlertControllerStyleAlert];
+    [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
+    [self presentAlertController:alert];
 }
 
 - (void)didReceiveGroupInvitation:(NSString *)aGroupId

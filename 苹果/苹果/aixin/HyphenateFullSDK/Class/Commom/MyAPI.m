@@ -92,8 +92,12 @@
     [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/user/updateProfile",mainUrl_Base] Param:params Result:SUCCESS FailureBlock:FAILURE];
 }
 
-+(void)AppTodayRedPacketStatsWithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE{
-    [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/api/frontBase/redPacket/todayStats",mainUrl_Base] Param:nil Result:SUCCESS FailureBlock:FAILURE];
++(void)AppTodayRedPacketStatsWithHuanxinGroupId:(NSString *)huanxinGroupId WithSuccessBlock:(SUCCESS_BLOCK)SUCCESS WithFailure:(FAILURE_BLOCK)FAILURE{
+    NSMutableDictionary *params = [NSMutableDictionary dictionary];
+    if (![MyTool isNULL:huanxinGroupId]) {
+        [params setObject:huanxinGroupId forKey:@"huanxinGroupId"];
+    }
+    [MyBaseAPI POST_RAW:[NSString stringWithFormat:@"%@/api/frontBase/redPacket/todayStats",mainUrl_Base] Param:params Result:SUCCESS FailureBlock:FAILURE];
 }
 
 //更换手机号

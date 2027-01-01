@@ -18,6 +18,7 @@
                 <outlet property="btn4" destination="s2U-I8-LwV" id="c3v-Wf-ekg"/>
                 <outlet property="btnLIne" destination="imd-ld-FdA" id="oZE-jC-HhX"/>
                 <outlet property="moneyLB" destination="XU7-b9-1B3" id="NZc-OL-2c6"/>
+                <outlet property="walletTitleLB" destination="Nkw-D5-rdR" id="wT1-2b-001"/>
                 <outlet property="scrollView" destination="1f2-Pd-YFR" id="k3l-yW-jR9"/>
                 <outlet property="titleView" destination="OPT-dY-yqi" id="mdp-tJ-kwT"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>

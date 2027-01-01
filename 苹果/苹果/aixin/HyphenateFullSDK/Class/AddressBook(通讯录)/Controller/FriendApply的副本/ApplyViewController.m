@@ -153,6 +153,10 @@ static ApplyViewController *controller = nil;
                 cell.refuseButton.hidden = YES;
                 NSString *reason = entity.reason ?: @"";
                 cell.contentLabel.text = reason.length > 0 ? [NSString stringWithFormat:@"%@（等待验证）", reason] : @"等待对方验证";
+            } else if (applyStyle == ApplyStyleJoinGroup && entity.sent) {
+                cell.addButton.hidden = YES;
+                cell.refuseButton.hidden = YES;
+                cell.contentLabel.text = @"等待管理员通过";
             } else {
                 cell.addButton.hidden = NO;
                 cell.refuseButton.hidden = NO;
@@ -421,6 +425,27 @@ static ApplyViewController *controller = nil;
     NSMutableArray *toRemove = [NSMutableArray array];
     for (ApplyEntity *entity in self.dataSource) {
         if (entity.sent && [entity.applicantUsername isEqualToString:username]) {
+            [toRemove addObject:entity];
+        }
+    }
+    if (toRemove.count == 0) {
+        return;
+    }
+    for (ApplyEntity *entity in toRemove) {
+        [self.dataSource removeObject:entity];
+        [[InvitationManager sharedInstance] removeInvitation:entity loginUser:[self loginUsername]];
+    }
+    [self.tableView reloadData];
+}
+
+- (void)removeSentApplyForGroupId:(NSString *)groupId
+{
+    if (groupId.length == 0) {
+        return;
+    }
+    NSMutableArray *toRemove = [NSMutableArray array];
+    for (ApplyEntity *entity in self.dataSource) {
+        if (entity.sent && [entity.groupId isEqualToString:groupId]) {
             [toRemove addObject:entity];
         }
     }

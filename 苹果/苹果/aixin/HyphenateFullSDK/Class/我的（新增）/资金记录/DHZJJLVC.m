@@ -21,6 +21,9 @@
 @property (nonatomic,assign) NSInteger selectIdx;
 @property (nonatomic,strong) UILabel *sendMoneyLB;
 @property (nonatomic,strong) UILabel *grabMoneyLB;
+@property (nonatomic,strong) UILabel *walletMoneyLB;
+
+- (UILabel *)makeAmountLabel;
 
 @end
 
@@ -78,6 +81,7 @@
 -(void)viewWillAppear:(BOOL)animated{
     [super viewWillAppear:animated];
     self.moneyLB.text = [NSString stringWithFormat:@"¥%0.2f",[dAppManager.currentUser.money floatValue]];
+    self.walletMoneyLB.text = self.moneyLB.text;
     [self loadTodayStats];
 }
 
@@ -86,52 +90,71 @@
 }
 
 -(void)setupTodayStatsView{
-    UIStackView *statsView = [[UIStackView alloc] init];
-    statsView.axis = UILayoutConstraintAxisHorizontal;
-    statsView.spacing = 12.0;
-    statsView.alignment = UIStackViewAlignmentCenter;
-    statsView.translatesAutoresizingMaskIntoConstraints = NO;
-    [self.view addSubview:statsView];
+    self.walletTitleLB.hidden = YES;
+    self.moneyLB.hidden = YES;
 
-    self.sendMoneyLB = [[UILabel alloc] init];
-    self.sendMoneyLB.font = [MyTool FONT:12];
-    self.sendMoneyLB.textColor = [UIColor colorWithWhite:0.35 alpha:1.0];
-    self.sendMoneyLB.text = @"今日收益 ¥0.00";
-    self.sendMoneyLB.textAlignment = NSTextAlignmentRight;
-    [statsView addArrangedSubview:self.sendMoneyLB];
+    UIStackView *headerStack = [[UIStackView alloc] init];
+    headerStack.axis = UILayoutConstraintAxisHorizontal;
+    headerStack.distribution = UIStackViewDistributionFillEqually;
+    headerStack.alignment = UIStackViewAlignmentTop;
+    headerStack.spacing = 10.0;
+    headerStack.translatesAutoresizingMaskIntoConstraints = NO;
+    [self.view addSubview:headerStack];
 
-    self.grabMoneyLB = [[UILabel alloc] init];
-    self.grabMoneyLB.font = [MyTool FONT:12];
-    self.grabMoneyLB.textColor = [UIColor colorWithWhite:0.35 alpha:1.0];
-    self.grabMoneyLB.text = @"今日抢包 ¥0.00";
-    self.grabMoneyLB.textAlignment = NSTextAlignmentRight;
-    [statsView addArrangedSubview:self.grabMoneyLB];
+    NSArray *titles = @[@"我的钱包（金）", @"今日收益", @"今日抢包"];
+    self.walletMoneyLB = [self makeAmountLabel];
+    self.sendMoneyLB = [self makeAmountLabel];
+    self.grabMoneyLB = [self makeAmountLabel];
+    self.walletMoneyLB.text = self.moneyLB.text.length > 0 ? self.moneyLB.text : @"¥0.00";
+    self.sendMoneyLB.text = @"¥0.00";
+    self.grabMoneyLB.text = @"¥0.00";
+    NSArray *amounts = @[self.walletMoneyLB, self.sendMoneyLB, self.grabMoneyLB];
 
-    for (NSLayoutConstraint *constraint in self.view.constraints) {
-        if ((constraint.firstItem == self.moneyLB && constraint.firstAttribute == NSLayoutAttributeTrailing) ||
-            (constraint.secondItem == self.moneyLB && constraint.secondAttribute == NSLayoutAttributeTrailing)) {
-            constraint.active = NO;
-            break;
-        }
+    for (NSInteger i = 0; i < titles.count; i++) {
+        UIStackView *column = [[UIStackView alloc] init];
+        column.axis = UILayoutConstraintAxisVertical;
+        column.alignment = UIStackViewAlignmentLeading;
+        column.spacing = 4.0;
+        column.translatesAutoresizingMaskIntoConstraints = NO;
+
+        UILabel *titleLabel = [[UILabel alloc] init];
+        titleLabel.text = titles[i];
+        titleLabel.font = [MyTool FONT:13];
+        titleLabel.textColor = [UIColor colorWithWhite:0.35 alpha:1.0];
+        titleLabel.translatesAutoresizingMaskIntoConstraints = NO;
+        [column addArrangedSubview:titleLabel];
+        [column addArrangedSubview:amounts[i]];
+
+        [headerStack addArrangedSubview:column];
     }
+
     [NSLayoutConstraint activateConstraints:@[
-        [statsView.centerYAnchor constraintEqualToAnchor:self.moneyLB.centerYAnchor],
-        [statsView.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor constant:-10.0],
-        [statsView.heightAnchor constraintEqualToConstant:20.0],
-        [self.moneyLB.trailingAnchor constraintLessThanOrEqualToAnchor:statsView.leadingAnchor constant:-8.0],
+        [headerStack.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor constant:10.0],
+        [headerStack.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor constant:10.0],
+        [headerStack.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor constant:-10.0],
+        [headerStack.heightAnchor constraintEqualToConstant:70.0],
     ]];
 }
 
+- (UILabel *)makeAmountLabel {
+    UILabel *label = [[UILabel alloc] init];
+    label.font = [MyTool FONT:20];
+    label.textColor = [UIColor colorWithWhite:0.2 alpha:1.0];
+    label.textAlignment = NSTextAlignmentLeft;
+    label.translatesAutoresizingMaskIntoConstraints = NO;
+    return label;
+}
+
 -(void)loadTodayStats{
-    [MyAPI AppTodayRedPacketStatsWithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+    [MyAPI AppTodayRedPacketStatsWithHuanxinGroupId:self.huanxinGroupId WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
         DHResultModel *ret = [DHResultModel dh_setModelByData:json];
         if (ret.retSuccess) {
             NSDictionary *dict = ret.retData;
             if ([dict isKindOfClass:[NSDictionary class]]) {
                 id send = dict[@"sendMoney"] ?: dict[@"sendmoney"];
                 id grab = dict[@"grabMoney"] ?: dict[@"grabmoney"];
-                self.sendMoneyLB.text = [NSString stringWithFormat:@"今日收益 ¥%0.2f", [send floatValue]];
-                self.grabMoneyLB.text = [NSString stringWithFormat:@"今日抢包 ¥%0.2f", [grab floatValue]];
+                self.sendMoneyLB.text = [NSString stringWithFormat:@"¥%0.2f", [send floatValue]];
+                self.grabMoneyLB.text = [NSString stringWithFormat:@"¥%0.2f", [grab floatValue]];
             }
         }
     } WithFailure:^(NSError *error) {

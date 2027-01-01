@@ -20,6 +20,9 @@
 #import "ChatDemoHelper.h"
 #import "LoginModel.h"
 #import "ForgetPdViewController.h"
+#import "ChatViewController2.h"
+#import "ZCZHomeListModel.h"
+#import "DHResultModel.h"
 @interface LoginViewController ()<UITextFieldDelegate,UIApplicationDelegate>
 @property (nonatomic,strong)UILabel *label1;
 @property (nonatomic,strong)UILabel *label2;
@@ -285,6 +288,7 @@
                     navigationController.navigationBar.accessibilityIdentifier = @"navigationbar";
                     AppDelegate *appDele = [UIApplication sharedApplication].delegate;
                     appDele.window.rootViewController = navigationController;
+                    [self autoEnterInviteRoomWithNavigationController:navigationController];
                 }
                 
             }else{
@@ -342,4 +346,31 @@
     }
     return YES;
 }
+
+- (void)autoEnterInviteRoomWithNavigationController:(EMNavigationController *)navigationController {
+    NSString *key = [NSString stringWithFormat:@"autoEnterInviteRoom_%@", self.userModel.userid];
+    if ([[NSUserDefaults standardUserDefaults] boolForKey:key]) {
+        return;
+    }
+    [MyAPI AppGetUserInviteRoomWithPage:@"1" WithSuccessBlock:^(NSURLSessionDataTask *data, id json) {
+        DHObjectListModel *ret = [DHObjectListModel dh_setModelByData:json];
+        if (!ret.retSuccess || ![ret.retData isKindOfClass:[DHObjectListModel class]]) {
+            return;
+        }
+        DHObjectListModel *obj = (DHObjectListModel *)ret.retData;
+        if (obj.list.count == 0) {
+            return;
+        }
+        ZCZHomeListModel *model = [ZCZHomeListModel mj_objectWithKeyValues:obj.list.firstObject];
+        [[NSUserDefaults standardUserDefaults] setBool:YES forKey:key];
+        [[NSUserDefaults standardUserDefaults] synchronize];
+        dispatch_async(dispatch_get_main_queue(), ^{
+            ChatViewController2 *chatVC = [[ChatViewController2 alloc] initWithConversationChatter:model.huanxinGroupId conversationType:EMConversationTypeChatRoom roomType:[model.type integerValue]];
+            chatVC.roomId = model.huanxinGroupId;
+            [navigationController pushViewController:chatVC animated:YES];
+        });
+    } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
+    }];
+}
+
 @end

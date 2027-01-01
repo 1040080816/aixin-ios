@@ -34,5 +34,6 @@ typedef enum{
 - (void)clear;
 
 - (void)removeSentApplyForUsername:(NSString *)username;
+- (void)removeSentApplyForGroupId:(NSString *)groupId;
 
 @end

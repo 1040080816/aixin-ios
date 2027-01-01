@@ -1710,6 +1710,7 @@
 - (void)moreViewZDAction:(EaseChatBarMoreView *)moreView{
     [self.chatToolbar endEditing:YES];
     DHZJJLVC *vc = [DHZJJLVC new];
+    vc.huanxinGroupId = self.roomId;
     [self.navigationController pushViewController:vc animated:YES];
 }
 

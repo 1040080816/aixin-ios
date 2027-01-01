@@ -14,6 +14,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 
 @property (weak, nonatomic) IBOutlet UILabel *moneyLB;
+@property (weak, nonatomic) IBOutlet UILabel *walletTitleLB;
 
 @property (weak, nonatomic) IBOutlet UIView *titleView;
 @property (weak, nonatomic) IBOutlet UIButton *btn1;
@@ -24,6 +25,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 
 @property (weak, nonatomic) IBOutlet UIScrollView *scrollView;
+@property (nonatomic,copy) NSString *huanxinGroupId;
 
 @end
 

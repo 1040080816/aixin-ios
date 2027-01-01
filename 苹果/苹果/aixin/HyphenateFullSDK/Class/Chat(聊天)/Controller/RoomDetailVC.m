@@ -709,7 +709,10 @@
         NSDictionary *boss = self.homeListModel.roomBossDTOList.firstObject;
         ownerId = [NSString stringWithFormat:@"%@", boss[@"id"] ?: @""];
     }
-    return [self.userModel.userid isEqualToString:self.homeListModel.userId] || [self.userModel.userid isEqualToString:ownerId];
+    if (ownerId.length == 0) {
+        ownerId = self.homeListModel.userId;
+    }
+    return [self.userModel.userid isEqualToString:ownerId];
 }
 
 - (NSString *)roleTitleForMember:(ZCZPeopleHXModel *)peopleModel username:(NSString *)username
@@ -882,7 +885,7 @@
     if (section == 0) {
         return 2;
     }else{
-        return 11;
+        return 10;
     }
     
 }
@@ -898,7 +901,7 @@
             return self.scrollView.frame.size.height + 20;
         }
     }else{
-        if (row == 10) {
+        if (row == 9) {
             return 80;
         }else {
             return 50;
@@ -1029,15 +1032,6 @@
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             return cell;
         }else if(indexPath.row == 9){
-            cell.textLabel.text = @"群内加好友";
-            cell.textLabel.font = [MyTool FONT:16];
-            UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
-            line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
-            [cell addSubview:line1];
-            cell.detailTextLabel.text = [self.homeListModel.allowAddFriend isEqualToString:@"0"] ? @"仅群主、财务、客服" : @"允许";
-            cell.accessoryType = UITableViewCellAccessoryNone;
-            return cell;
-        }else if(indexPath.row == 10){
             ExitCell *cell = [_tableView dequeueReusableCellWithIdentifier:@"ExitCell" forIndexPath:indexPath];
             if(cell == nil){
                 cell = [[ExitCell alloc]initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"ExitCell"];
@@ -1152,11 +1146,6 @@
             vc.roomId = self.homeListModel.id;
             [self.navigationController pushViewController:vc animated:YES];
         }else if (indexPath.row == 9){
-            NSString *rule = [self.homeListModel.allowAddFriend isEqualToString:@"0"] ? @"当前群仅允许添加群主、财务、客服" : @"当前群允许群成员互相添加好友";
-            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"群内加好友" message:[NSString stringWithFormat:@"%@\n该开关由管理后台设置", rule] preferredStyle:UIAlertControllerStyleAlert];
-            [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
-            [self presentViewController:alert animated:YES completion:nil];
-        }else if (indexPath.row == 10){
             //        GroupSettingViewController *settingController = [[GroupSettingViewController alloc] initWithGroup:_chatGroup];
             //        [self.navigationController pushViewController:settingController animated:YES];
         }
