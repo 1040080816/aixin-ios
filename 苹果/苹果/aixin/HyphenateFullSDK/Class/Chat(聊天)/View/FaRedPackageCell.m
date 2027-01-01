@@ -152,12 +152,12 @@ static CGFloat cw_contentSizeScale(void)
     CGFloat padding = 12.0f;
     CGFloat avatarSize = 40.0f;
     CGFloat gap = 8.0f;
-    CGFloat bubbleX = width - padding - avatarSize - gap - bubbleW;
     CGFloat maxBubbleW = width - padding * 2.0f - avatarSize - gap;
     CGFloat bubbleW = MIN(MAX(230.0f * width / 390.0f * cw_contentSizeScale(), 170.0f), maxBubbleW);
     CGFloat bubbleH = bubbleW * 100.0f / 255.0f;
     CGFloat s = bubbleW / 255.0f;
     CGFloat bubbleY = 30.0f;
+    CGFloat bubbleX = width - padding - avatarSize - gap - bubbleW;
 
     self.iconImage.frame = CGRectMake(width - padding - avatarSize, bubbleY, avatarSize, avatarSize);
     self.iconImage.contentMode = UIViewContentModeScaleAspectFill;
