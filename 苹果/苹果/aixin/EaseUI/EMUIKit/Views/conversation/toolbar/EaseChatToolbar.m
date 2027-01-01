@@ -386,7 +386,20 @@
     _inputTextView.scrollEnabled = YES;
     _inputTextView.returnKeyType = UIReturnKeyDefault;
     _inputTextView.enablesReturnKeyAutomatically = YES; // UITextView内部判断send按钮是否可以用
-    _inputTextView.placeHolder = NSEaseLocalizedString(@"message.toolBar.inputPlaceHolder", @"input a new message");
+    ZCZHomeListModel *homeListModel = [ZCZHomeListModel mj_objectWithKeyValues:[MyTool getHomeMsgFromHomeId:_conversationId]];
+    if (_chatBarType == EMChatToolbarTypeGroup) {
+        if ([homeListModel.roomBossId isEqualToString:dAppManager.currentUser.userid]) {
+            _inputTextView.placeHolder = NSEaseLocalizedString(@"message.toolBar.inputPlaceHolder", @"input a new message");
+        }
+        else
+        {
+            _inputTextView.placeHolder = @"已全员禁言";
+        }
+    }
+    else
+    {
+        _inputTextView.placeHolder = NSEaseLocalizedString(@"message.toolBar.inputPlaceHolder", @"input a new message");
+    }
     _inputTextView.delegate = self;
     _inputTextView.backgroundColor = [UIColor whiteColor];
     _inputTextView.layer.borderColor = [UIColor colorWithWhite:0.88f alpha:1.0f].CGColor;
@@ -408,7 +421,13 @@
     styleChangeButton.autoresizingMask = UIViewAutoresizingFlexibleTopMargin;
     [styleChangeButton setImage:[UIImage imageNamed:@"EaseUIResource.bundle/chatBar_record"] forState:UIControlStateNormal];
 
-    [styleChangeButton addTarget:self action:@selector(styleButtonAction:) forControlEvents:UIControlEventTouchUpInside];
+    if (_chatBarType == EMChatToolbarTypeGroup) {
+        if ([homeListModel.roomBossId isEqualToString:dAppManager.currentUser.userid]) {
+            [styleChangeButton addTarget:self action:@selector(styleButtonAction:) forControlEvents:UIControlEventTouchUpInside];
+        }
+    }else{
+        [styleChangeButton addTarget:self action:@selector(styleButtonAction:) forControlEvents:UIControlEventTouchUpInside];
+    }
     
     EaseChatToolbarItem *styleItem = [[EaseChatToolbarItem alloc] initWithButton:styleChangeButton withView:nil];
     [self setInputViewLeftItems:@[]];
@@ -437,15 +456,29 @@
     [self.faceButton setImage:[UIImage imageNamed:@"EaseUIResource.bundle/chatBar_face"] forState:UIControlStateNormal];
     [self.faceButton setImage:[UIImage imageNamed:@"EaseUIResource.bundle/chatBar_faceSelected"] forState:UIControlStateHighlighted];
 
-    [self.faceButton setImage:[UIImage imageNamed:@"EaseUIResource.bundle/chatBar_keyboard"] forState:UIControlStateSelected];
-    
-    [self.faceButton addTarget:self action:@selector(faceButtonAction:) forControlEvents:UIControlEventTouchUpInside];
-    
-    [self.recordButton addTarget:self action:@selector(recordButtonTouchDown) forControlEvents:UIControlEventTouchDown];
-    [self.recordButton addTarget:self action:@selector(recordButtonTouchUpOutside) forControlEvents:UIControlEventTouchUpOutside];
-    [self.recordButton addTarget:self action:@selector(recordButtonTouchUpInside) forControlEvents:UIControlEventTouchUpInside];
-    [self.recordButton addTarget:self action:@selector(recordDragOutside) forControlEvents:UIControlEventTouchDragExit];
-    [self.recordButton addTarget:self action:@selector(recordDragInside) forControlEvents:UIControlEventTouchDragEnter];
+    if (_chatBarType == EMChatToolbarTypeGroup) {
+        if ([homeListModel.roomBossId isEqualToString:dAppManager.currentUser.userid]) {
+            [self.faceButton setImage:[UIImage imageNamed:@"EaseUIResource.bundle/chatBar_keyboard"] forState:UIControlStateSelected];
+            
+            [self.faceButton addTarget:self action:@selector(faceButtonAction:) forControlEvents:UIControlEventTouchUpInside];
+            
+            [self.recordButton addTarget:self action:@selector(recordButtonTouchDown) forControlEvents:UIControlEventTouchDown];
+            [self.recordButton addTarget:self action:@selector(recordButtonTouchUpOutside) forControlEvents:UIControlEventTouchUpOutside];
+            [self.recordButton addTarget:self action:@selector(recordButtonTouchUpInside) forControlEvents:UIControlEventTouchUpInside];
+            [self.recordButton addTarget:self action:@selector(recordDragOutside) forControlEvents:UIControlEventTouchDragExit];
+            [self.recordButton addTarget:self action:@selector(recordDragInside) forControlEvents:UIControlEventTouchDragEnter];
+        }
+    }else{
+        [self.faceButton setImage:[UIImage imageNamed:@"EaseUIResource.bundle/chatBar_keyboard"] forState:UIControlStateSelected];
+        
+        [self.faceButton addTarget:self action:@selector(faceButtonAction:) forControlEvents:UIControlEventTouchUpInside];
+        
+        [self.recordButton addTarget:self action:@selector(recordButtonTouchDown) forControlEvents:UIControlEventTouchDown];
+        [self.recordButton addTarget:self action:@selector(recordButtonTouchUpOutside) forControlEvents:UIControlEventTouchUpOutside];
+        [self.recordButton addTarget:self action:@selector(recordButtonTouchUpInside) forControlEvents:UIControlEventTouchUpInside];
+        [self.recordButton addTarget:self action:@selector(recordDragOutside) forControlEvents:UIControlEventTouchDragExit];
+        [self.recordButton addTarget:self action:@selector(recordDragInside) forControlEvents:UIControlEventTouchDragEnter];
+    }
     EaseChatToolbarItem *faceItem = [[EaseChatToolbarItem alloc] initWithButton:self.faceButton withView:self.faceView];
     //more
     self.moreButton = [[UIButton alloc] init];
@@ -454,7 +487,13 @@
     [self.moreButton setImage:[UIImage imageNamed:@"EaseUIResource.bundle/chatBar_more"] forState:UIControlStateNormal];
     [self.moreButton setImage:[UIImage imageNamed:@"EaseUIResource.bundle/chatBar_moreSelected"] forState:UIControlStateHighlighted];
     
-    [self.moreButton setImage:[UIImage imageNamed:@"EaseUIResource.bundle/chatBar_keyboard"] forState:UIControlStateSelected];
+    if (_chatBarType == EMChatToolbarTypeGroup) {
+        if ([homeListModel.roomBossId isEqualToString:dAppManager.currentUser.userid]) {
+            [self.moreButton setImage:[UIImage imageNamed:@"EaseUIResource.bundle/chatBar_keyboard"] forState:UIControlStateSelected];
+        }
+    }else{
+        [self.moreButton setImage:[UIImage imageNamed:@"EaseUIResource.bundle/chatBar_keyboard"] forState:UIControlStateSelected];
+    }
     
     [self.moreButton addTarget:self action:@selector(moreButtonAction:) forControlEvents:UIControlEventTouchUpInside];
     EaseChatToolbarItem *moreItem = [[EaseChatToolbarItem alloc] initWithButton:self.moreButton withView:self.moreView];
@@ -465,7 +504,19 @@
     [self setInputViewRightItems:@[faceItem, moreItem]];
 //    }
     
-    [self.inputTextView setUserInteractionEnabled:YES];
+    if (_chatBarType == EMChatToolbarTypeGroup) {
+        NSLog(@"inputTextView=%@,%@",homeListModel.roomBossId,dAppManager.currentUser.userid);
+
+        if ([homeListModel.roomBossId isEqualToString:dAppManager.currentUser.userid]) {
+            [self.inputTextView setUserInteractionEnabled:YES];
+        }
+        else
+        {
+            [self.inputTextView setUserInteractionEnabled:NO];
+        }
+    }else{
+        [self.inputTextView setUserInteractionEnabled:YES];
+    }
 }
 
 - (void)dealloc
@@ -840,7 +891,19 @@
         item.button.selected = NO;
     }
     
-    [textView setUserInteractionEnabled:YES];
+    ZCZHomeListModel *homeListModel = [ZCZHomeListModel mj_objectWithKeyValues:[MyTool getHomeMsgFromHomeId:_conversationId]];
+    if (_chatBarType == EMChatToolbarTypeGroup) {
+        
+        if ([homeListModel.roomBossId isEqualToString:dAppManager.currentUser.userid]) {
+            [textView setUserInteractionEnabled:YES];
+        }
+        else
+        {
+            [textView setUserInteractionEnabled:NO];
+        }
+    }else{
+        [textView setUserInteractionEnabled:YES];
+    }
     
     return YES;
 }
@@ -848,15 +911,45 @@
 - (void)textViewDidBeginEditing:(UITextView *)textView
 {
 
+    if (_chatBarType == EMChatToolbarTypeGroup) {
+       
+    }else{
+          [textView becomeFirstResponder];
+    }
     if ([self.delegate respondsToSelector:@selector(inputTextViewDidBeginEditing:)]) {
         [self.delegate inputTextViewDidBeginEditing:self.inputTextView];
     }
-    [textView setUserInteractionEnabled:YES];
+    
+    ZCZHomeListModel *homeListModel = [ZCZHomeListModel mj_objectWithKeyValues:[MyTool getHomeMsgFromHomeId:_conversationId]];
+    if (_chatBarType == EMChatToolbarTypeGroup) {
+        
+        if ([homeListModel.roomBossId isEqualToString:dAppManager.currentUser.userid]) {
+            [textView setUserInteractionEnabled:YES];
+        }
+        else
+        {
+            [textView setUserInteractionEnabled:NO];
+        }
+    }else{
+        [textView setUserInteractionEnabled:YES];
+    }
 }
 
 - (void)textViewDidEndEditing:(UITextView *)textView
 {
-    [textView setUserInteractionEnabled:YES];
+    ZCZHomeListModel *homeListModel = [ZCZHomeListModel mj_objectWithKeyValues:[MyTool getHomeMsgFromHomeId:_conversationId]];
+    if (_chatBarType == EMChatToolbarTypeGroup) {
+        
+        if ([homeListModel.roomBossId isEqualToString:dAppManager.currentUser.userid]) {
+            [textView setUserInteractionEnabled:YES];
+        }
+        else
+        {
+            [textView setUserInteractionEnabled:NO];
+        }
+    }else{
+        [textView setUserInteractionEnabled:YES];
+    }
     _inputTextViewSelect = NO;
 }
 
@@ -887,14 +980,38 @@
             return ![self.delegate didDeleteCharacterFromLocation:range.location];
         }
     }
-    [textView setUserInteractionEnabled:YES];
+    ZCZHomeListModel *homeListModel = [ZCZHomeListModel mj_objectWithKeyValues:[MyTool getHomeMsgFromHomeId:_conversationId]];
+    if (_chatBarType == EMChatToolbarTypeGroup) {
+        
+        if ([homeListModel.roomBossId isEqualToString:dAppManager.currentUser.userid]) {
+            [textView setUserInteractionEnabled:YES];
+        }
+        else
+        {
+            [textView setUserInteractionEnabled:NO];
+        }
+    }else{
+        [textView setUserInteractionEnabled:YES];
+    }
     return YES;
 }
 
 - (void)textViewDidChange:(UITextView *)textView
 {
     [self _willShowInputTextViewToHeight:[self _getTextViewContentH:textView]];
-    [textView setUserInteractionEnabled:YES];
+    ZCZHomeListModel *homeListModel = [ZCZHomeListModel mj_objectWithKeyValues:[MyTool getHomeMsgFromHomeId:_conversationId]];
+    if (_chatBarType == EMChatToolbarTypeGroup) {
+        
+        if ([homeListModel.roomBossId isEqualToString:dAppManager.currentUser.userid]) {
+            [textView setUserInteractionEnabled:YES];
+        }
+        else
+        {
+            [textView setUserInteractionEnabled:NO];
+        }
+    }else{
+        [textView setUserInteractionEnabled:YES];
+    }
     //[self lengthLimitWithTextView:textView];
 }
 
