@@ -9,6 +9,7 @@
 #import "CWSafeViewController.h"
 #import "ChangePassWordVC.h"
 #import "ZCZSettingPayPsdController.h"
+#import "ZCZRegisterViewController.h"
 
 @interface CWSafeViewController ()<UITableViewDelegate,UITableViewDataSource>
 {
@@ -33,7 +34,7 @@
     
     self.view.backgroundColor=DH_Color_UIColorFromRGB(0xF7F7F7);
     
-    _dataArr=@[];
+    _dataArr=@[@[@"找回密码"]];
     
     _nameLabel=[[UILabel alloc] initWithFrame:CGRectMake(SCREEN_WIDTH/2, 15, SCREEN_WIDTH/2-30, 20)];
     _nameLabel.text=dAppManager.currentUser.nickName;
@@ -67,22 +68,16 @@
     }
     [self.view addSubview:_tabView];
     
-    UILabel *emptyLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 100, SCREEN_WIDTH, 30)];
-    emptyLabel.text = @"暂无可设置项";
-    emptyLabel.textAlignment = NSTextAlignmentCenter;
-    emptyLabel.textColor = RGBA(150, 150, 150, 1);
-    emptyLabel.font = [MyTool FONT:15];
-    [self.view addSubview:emptyLabel];
 }
 
 -   (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
 {
-    return 0;
+    return 1;
 }
 
 -   (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
-    return 0;
+    return 1;
 }
 
 -   (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
@@ -92,7 +87,7 @@
 
 -   (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section
 {
-    return 0;
+    return 10;
 }
 
 -   (UIView*)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section
@@ -105,64 +100,27 @@
 -   (UITableViewCell*)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
     static NSString* strID=@"cellID";
-    
-    UITableViewCell* cell=[tableView dequeueReusableCellWithIdentifier:nil];
+    UITableViewCell* cell=[tableView dequeueReusableCellWithIdentifier:strID];
     if (cell==nil) {
         cell=[[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:strID];
     }
-    cell.selectionStyle=NO;
-    
+    cell.selectionStyle=UITableViewCellSelectionStyleDefault;
     cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
-    
     cell.textLabel.text=_dataArr[indexPath.section][indexPath.row];
     cell.textLabel.textColor=RGBA(70, 70, 70, 1);
-    
-    if (indexPath.section==0) {
-        if (indexPath.row==0) {
-            [cell.contentView addSubview:_nameLabel];
-            
-            UIView* line=[[UIView alloc] initWithFrame:CGRectMake(0, 49, SCREEN_WIDTH, 0.5)];
-            line.backgroundColor=RGBA(242, 242, 242, 1);
-            [cell.contentView addSubview:line];
-        }
-        else
-        {
-            [cell.contentView addSubview:_phoneLabel];
-        }
-    }
-    else if (indexPath.section==1)
-    {
-        UILabel* label=[[UILabel alloc] initWithFrame:CGRectMake(SCREEN_WIDTH/2, 15, SCREEN_WIDTH/2-30, 20)];
-        label.textAlignment=NSTextAlignmentRight;
-        label.textColor=[UIColor grayColor];
-        [cell.contentView addSubview:label];
-        if (indexPath.row==0) {
-            label.text=@"已设置";
-            
-            UIView* line=[[UIView alloc] initWithFrame:CGRectMake(0, 49, SCREEN_WIDTH, 0.5)];
-            line.backgroundColor=RGBA(242, 242, 242, 1);
-            [cell.contentView addSubview:line];
-        }
-        else
-        {
-            label.text=@"未设置";
-        }
-    }
-    else
-    {
-        if (indexPath.row!=2) {
-            UIView* line=[[UIView alloc] initWithFrame:CGRectMake(0, 49, SCREEN_WIDTH, 0.5)];
-            line.backgroundColor=RGBA(242, 242, 242, 1);
-            [cell.contentView addSubview:line];
-        }
-    }
-    
     return cell;
 }
 
 -   (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
+    if (indexPath.section == 0 && indexPath.row == 0) {
+        ZCZRegisterViewController *vc = [[ZCZRegisterViewController alloc] init];
+        vc.type = 2;
+        UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:vc];
+        nav.modalPresentationStyle = UIModalPresentationFullScreen;
+        [self presentViewController:nav animated:YES completion:nil];
+    }
 }
 
 /*
