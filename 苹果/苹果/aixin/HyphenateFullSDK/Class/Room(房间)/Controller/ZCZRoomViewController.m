@@ -384,7 +384,7 @@
         } else {
             [SVProgressHUD showInfoWithStatus:ret.retMsg];
         }
-    } WithFailure:^(NSError *error) {
+    } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
         [weakSelf.tableView.mj_header endRefreshing];
         [weakSelf.tableView.mj_footer endRefreshing];
         [SVProgressHUD showErrorWithStatus:@"连接超时"];
