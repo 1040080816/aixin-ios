@@ -96,7 +96,7 @@
             [MyTool savePeopleMsg:fresh AndHomeId:fresh.userid];
             [weakSelf updateProfileUI];
         }
-    } WithFailure:^(NSError *error) {
+    } WithFailure:^(NSURLSessionDataTask *data, NSError *error) {
     }];
 
     BOOL isFriend = [self didBuddyExist:self.username];
