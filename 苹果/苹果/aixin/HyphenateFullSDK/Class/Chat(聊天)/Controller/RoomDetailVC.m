@@ -1011,9 +1011,7 @@
             return self.scrollView.frame.size.height + 20;
         }
     }else{
-        if (row == 4) {
-            return UITableViewAutomaticDimension;
-        }else if (row == 6) {
+        if (row == 6) {
             return 80;
         }else {
             return 50;
@@ -1109,13 +1107,14 @@
             cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
             return cell;
         }else if(indexPath.row == 4){
-            RoomNoticeCell *noticeCell = [tableView dequeueReusableCellWithIdentifier:@"RoomNoticeCell"];
-            if (noticeCell == nil) {
-                noticeCell = [[RoomNoticeCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"RoomNoticeCell"];
-            }
-            noticeCell.noticeLabel.text = _homeListModel.notice.length > 0 ? _homeListModel.notice : @"暂无公告";
-            noticeCell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
-            return noticeCell;
+            cell.textLabel.text = @"房间公告";
+            cell.textLabel.font = [MyTool FONT:16];
+            UIView *line1 = [[UIView alloc]initWithFrame:CGRectMake(15, 49, self.view.width, 1)];
+            line1.backgroundColor = [UIColor colorWithRed:239/255.0 green:239/255.0 blue:239/255.0 alpha:1.0];
+            [cell addSubview:line1];
+            cell.detailTextLabel.text = _homeListModel.notice.length > 0 ? @"点击查看" : @"暂无公告";
+            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            return cell;
         }else if(indexPath.row == 5){
             cell.textLabel.text = @"房间福利";
             cell.textLabel.font = [MyTool FONT:16];

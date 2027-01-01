@@ -83,24 +83,8 @@
     [contview addSubview:line1];
     
     self.inputStr = [[NSMutableString alloc]init];
-    self.inputView = [[UIView alloc]initWithFrame:CGRectMake((kScreen_Width-243.5)/2.0, CGRectGetMaxY(line1.frame)+12, 243.5, 41)];
-    [contview addSubview:self.inputView];
-//    self.inputView.layer.masksToBounds = YES;
-//    self.inputView.layer.cornerRadius = 4;
-    self.inputView.backgroundColor = DH_UIColorFromRGB(0xcccccc);
     
-    for (int i = 0 ;i<6;i++) {
-        UITextField *  tf = [[UITextField alloc]initWithFrame:CGRectMake(i*40.5+0.5, 0.5, 40, 40)];
-        tf.backgroundColor = [UIColor whiteColor];
-        tf.secureTextEntry = YES;
-        tf.textAlignment = NSTextAlignmentCenter;
-        tf.tag = 100 + i;
-        tf.userInteractionEnabled = NO;
-        tf.enabled = NO;
-        [self.inputView addSubview:tf];
-    }
-    
-    UIButton * btn = [[UIButton alloc]initWithFrame:CGRectMake(kScreen_Width-85, CGRectGetMaxY(self.inputView.frame), 70, 45)];
+    UIButton * btn = [[UIButton alloc]initWithFrame:CGRectMake(kScreen_Width-85, 52, 70, 45)];
     [btn setTitle:@"忘记密码?" forState:0];
     [btn setTitleColor:DH_UIColorFromRGB(0xD63D1D) forState:0];
     btn.contentHorizontalAlignment = UIControlContentHorizontalAlignmentRight;
@@ -511,47 +495,9 @@
 }
 
 -(void)show{
-    if (self.alertController != nil) {
-        return;
-    }
-    UIViewController *topVC = [self topViewController];
-    if (topVC == nil) {
-        return;
-    }
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"输入支付密码" message:@"请输入6位支付密码" preferredStyle:UIAlertControllerStyleAlert];
-    __weak typeof(self) weakSelf = self;
-    [alert addTextFieldWithConfigurationHandler:^(UITextField * _Nonnull textField) {
-        textField.secureTextEntry = YES;
-        textField.keyboardType = UIKeyboardTypeNumberPad;
-        textField.placeholder = @"请输入6位支付密码";
-        textField.delegate = weakSelf;
-        [textField addTarget:weakSelf action:@selector(textFieldDidChange:) forControlEvents:UIControlEventEditingChanged];
-    }];
-    UIAlertAction *cancel = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:^(UIAlertAction * _Nonnull action) {
-        weakSelf.alertController = nil;
-        if (weakSelf.sixPsdView_cancelAction) {
-            weakSelf.sixPsdView_cancelAction();
-        }
-    }];
-    UIAlertAction *forget = [UIAlertAction actionWithTitle:@"忘记密码?" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
-        weakSelf.alertController = nil;
-        if (weakSelf.sixPsdView_forgetPwdAction) {
-            weakSelf.sixPsdView_forgetPwdAction();
-        }
-    }];
-    UIAlertAction *sure = [UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
-        UITextField *tf = alert.textFields.firstObject;
-        weakSelf.alertController = nil;
-        if (weakSelf.sixPsdView_sureAction) {
-            weakSelf.sixPsdView_sureAction(tf.text);
-        }
-    }];
-    sure.enabled = NO;
-    [alert addAction:cancel];
-    [alert addAction:forget];
-    [alert addAction:sure];
-    self.alertController = alert;
-    [topVC presentViewController:alert animated:YES completion:nil];
+    self.inputStr = [[NSMutableString alloc]init];
+    [self reloadTFView];
+    [DHKeyWindow() addSubview:self];
 }
 
 - (void)textFieldDidChange:(UITextField *)textField {
@@ -575,10 +521,6 @@
 }
 
 -(void)hide{
-    if (self.alertController) {
-        [self.alertController dismissViewControllerAnimated:YES completion:nil];
-        self.alertController = nil;
-    }
     [self removeFromSuperview];
 }
 @end
