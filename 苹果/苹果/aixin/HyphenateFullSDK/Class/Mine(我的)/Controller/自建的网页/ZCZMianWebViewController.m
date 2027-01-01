@@ -85,7 +85,8 @@
 -   (void)getwebUrl
 {
     if ([self.title isEqualToString:@"充值"]) {
-        NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:[NSString stringWithFormat:@"%@%@",dAppManager.commonModel.rechargeUrl,dAppManager.currentUser.token]]];
+        NSString *baseUrl = self.customRechargeUrl.length > 0 ? self.customRechargeUrl : dAppManager.commonModel.rechargeUrl;
+        NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:[NSString stringWithFormat:@"%@%@",baseUrl,dAppManager.currentUser.token]]];
         
         [request setValue:dAppManager.currentUser.token forHTTPHeaderField:@"token"];
         [request setValue:@"ios" forHTTPHeaderField:@"clienttype"];

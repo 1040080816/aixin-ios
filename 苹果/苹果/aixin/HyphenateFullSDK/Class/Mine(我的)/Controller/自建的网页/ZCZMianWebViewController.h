@@ -16,4 +16,7 @@
 
 @property (strong, nonatomic) WKWebView *webView;
 
+/** 房间专属充值页链接，为空则使用全局充值链接 */
+@property (nonatomic,copy) NSString *customRechargeUrl;
+
 @end

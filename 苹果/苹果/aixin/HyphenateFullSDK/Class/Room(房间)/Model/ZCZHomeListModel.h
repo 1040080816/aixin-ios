@@ -56,6 +56,7 @@
 @property (nonatomic,strong) NSString *userId;
 @property (nonatomic,strong) NSString *userName;
 @property (nonatomic,strong) NSString *welfareType;
+@property (nonatomic,strong) NSString *rechargeUrl;
 
 @property (nonatomic,strong) NSString *moneyMax;
 @property (nonatomic,strong) NSString *moneyMin;

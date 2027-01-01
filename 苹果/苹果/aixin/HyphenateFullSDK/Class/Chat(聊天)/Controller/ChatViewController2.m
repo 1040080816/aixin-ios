@@ -1728,6 +1728,9 @@
     [self.chatToolbar endEditing:YES];
     ZCZMianWebViewController *vc = [[ ZCZMianWebViewController alloc]init];
     vc.title = @"充值";
+    if (self.homeListModel.rechargeUrl.length > 0) {
+        vc.customRechargeUrl = self.homeListModel.rechargeUrl;
+    }
     [self.navigationController pushViewController:vc animated:YES];
 }
 
