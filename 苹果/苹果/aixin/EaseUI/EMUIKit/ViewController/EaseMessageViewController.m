@@ -76,6 +76,7 @@
 @property (nonatomic) BOOL isPlayingAudio;
 @property (nonatomic, strong) NSMutableArray *atTargets;
 @property (nonatomic,assign)BOOL isDis;
+@property (nonatomic,copy) NSString *cwLastForegroundMessageId;
 @property (nonatomic, strong) NSMutableArray *arr1;
 @property (nonatomic, strong) NSArray *arr2;
 
@@ -3486,8 +3487,14 @@
 #pragma mark - notifycation
 - (void)didBecomeActive
 {
-    self.dataArray = [[self formatMessages:self.messsagesSource] mutableCopy];
-    [self.tableView reloadData];
+    // 从后台切回来时，只有消息列表发生变化才重新加载，避免秒切也整表刷新
+    EMMessage *lastMessage = self.messsagesSource.lastObject;
+    NSString *lastMessageId = lastMessage ? lastMessage.messageId : @"";
+    if (self.dataArray.count == 0 || ![lastMessageId isEqualToString:self.cwLastForegroundMessageId]) {
+        self.cwLastForegroundMessageId = lastMessageId;
+        self.dataArray = [[self formatMessages:self.messsagesSource] mutableCopy];
+        [self.tableView reloadData];
+    }
     
     if (self.isViewDidAppear)
     {
